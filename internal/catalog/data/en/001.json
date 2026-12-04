@@ -5,7 +5,7 @@
     "title": "Remove an extra letter",
     "task": "Fix the constant name portt so it reads port.",
     "practice": "In Normal mode, press x to delete the character under the cursor.",
-    "hint": "In Zed, press Esc to enter Normal mode. The cursor starts on the last t in portt. Press x to delete it, then type :w and press Enter to save."
+    "hint": "The cursor starts on the second t in portt. Press Esc, then x."
   },
   {
     "id": 2,
@@ -13,7 +13,7 @@
     "title": "Insert before the cursor",
     "task": "Change the status string from \"eady\" to \"ready\".",
     "practice": "Press i to type before the cursor, then Esc to finish.",
-    "hint": "Press i to insert before the current character. Press Esc to return to Normal mode."
+    "hint": "On the e in eady, press i, type r, then press Esc."
   },
   {
     "id": 3,
@@ -27,9 +27,9 @@
     "id": 4,
     "topic": "Modes and small edits",
     "title": "Replace one digit",
-    "task": "Lower the batch limit from 64 to 60.",
-    "practice": "Press r followed by the new character to replace one character in place.",
-    "hint": "Press r followed by the replacement character."
+    "task": "Change batchLimit from 64 to 60.",
+    "practice": "Use r for a one-character fix. You stay in Normal mode.",
+    "hint": "The cursor starts on 4. Press r, then 0."
   },
   {
     "id": 5,
@@ -37,7 +37,7 @@
     "title": "Comment out a setting",
     "task": "Comment out the trace declaration by adding // and one space at the start of the line.",
     "practice": "Press uppercase I to start typing before the first nonblank character.",
-    "hint": "Uppercase I starts inserting before the first nonblank character on the line."
+    "hint": "On the trace line, press I, type // and one space, then press Esc."
   },
   {
     "id": 6,
@@ -45,7 +45,7 @@
     "title": "Finish a comment",
     "task": "Make the comment read exactly “// Retry attempts once.”, including the period.",
     "practice": "Press uppercase A to start typing at the end of the current line.",
-    "hint": "Uppercase A starts inserting at the end of the line."
+    "hint": "On the Retry comment, press A, type a space and “once.”, then press Esc."
   },
   {
     "id": 7,
@@ -53,7 +53,7 @@
     "title": "Open a line below",
     "task": "Add const warm = 80 immediately below the cold declaration.",
     "practice": "Press lowercase o to open a line below and start typing.",
-    "hint": "Lowercase o opens a new line below the cursor and enters Insert mode."
+    "hint": "On the cold line, press o, type const warm = 80, then press Esc."
   },
   {
     "id": 8,
@@ -61,7 +61,7 @@
     "title": "Document a function",
     "task": "Add the comment “// Ping checks liveness.” immediately above the Ping function.",
     "practice": "Press uppercase O to open a line above and start typing.",
-    "hint": "Uppercase O opens a new line above the cursor and enters Insert mode."
+    "hint": "On the Ping line, press O. Type the comment from the task, including the final period, then press Esc."
   },
   {
     "id": 9,
@@ -69,14 +69,14 @@
     "title": "Expand a unit",
     "task": "Change the unit string from \"s\" to \"ms\".",
     "practice": "Press s to replace the current character with as much text as needed.",
-    "hint": "Lowercase s removes the character under the cursor and enters Insert mode."
+    "hint": "The cursor is on s. Press s, type ms, then press Esc."
   },
   {
     "id": 10,
     "topic": "Modes and small edits",
     "title": "Rewrite a return statement",
-    "task": "Make canRetry return true when attempts remain. Rewrite its body as return left > 0.",
+    "task": "In canRetry, change return false to return left > 0.",
     "practice": "Press cc to rewrite a whole line while keeping its indentation.",
-    "hint": "cc replaces the whole line and enters Insert mode. The function body keeps its indentation."
+    "hint": "On return false, press cc, type return left > 0, then press Esc."
   }
 ]

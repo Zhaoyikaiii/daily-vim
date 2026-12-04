@@ -5,7 +5,7 @@
     "title": "向前搜索目标",
     "task": "找到 endpoint 声明，将其名字改为 healthPath。",
     "practice": "按 / 输入名称，按回车跳到下一个匹配位置。",
-    "hint": "/ 加搜索词再按回车定位，cw 改名。"
+    "hint": "输入 /endpoint 并按回车，跳到匹配处后用 cw 改成 healthPath。"
   },
   {
     "id": 32,
@@ -21,15 +21,15 @@
     "title": "单行内找字符",
     "task": "把路径 /api:v1 里的冒号修为斜杠。",
     "practice": "按 f 再按目标字符，就能跳到它在本行右侧首次出现的位置。",
-    "hint": "f 加一个字符会在本行向右找它并停在它上面。"
+    "hint": "光标在 /api:v1 的第一个斜杠上。按 f: 找到冒号，再按 r/ 改成斜杠。"
   },
   {
     "id": 34,
     "topic": "检索 · 查找与重复",
     "title": "删到指定字符之前",
-    "task": "只计算 prefix 的长度，去掉 len 参数里的『 + path』。",
+    "task": "在 prefixSize 中，把 len(prefix + path) 改为 len(prefix)。",
     "practice": "按 dt) 删到右圆括号前，右括号本身会保留。",
-    "hint": "t) 停在右括号前。将 d 与 t) 组合可以保留括号。"
+    "hint": "光标在 prefix 后的空格上。按 dt) 删除这个空格及其后的 + path。"
   },
   {
     "id": 35,
@@ -61,7 +61,7 @@
     "title": "跳到下一个搜索结果",
     "task": "把第二个 queued 字符串改为 ready，保留第一个。",
     "practice": "用 / 搜索后，按 n 跳到下一个匹配处再修改。",
-    "hint": "/ 搜索后按 n 会移到下一个匹配项。"
+    "hint": "输入 /queued 并按回车，再按 n 跳到 active 那一行修改值。"
   },
   {
     "id": 39,

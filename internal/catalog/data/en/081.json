@@ -21,7 +21,7 @@
     "title": "Defer three cleanup calls",
     "task": "Add defer to the unlock(), flush() and closeLog() calls.",
     "practice": "Record I, the prefix and Esc, then j so playback starts on the next call.",
-    "hint": "Record an insertion at the first nonblank character, then exit Insert mode and move down one line."
+    "hint": "In the macro, press I on unlock(), type defer and one space, then Esc and j."
   },
   {
     "id": 84,
@@ -37,7 +37,7 @@
     "title": "Standardize callback arguments",
     "task": "Set the arguments of all three emit calls to tag, n. Keep the function signature unchanged.",
     "practice": "Use ^f( inside the macro to locate the argument list before replacing it with ci(.",
-    "hint": "From the start of each line, find the opening parenthesis and change its contents with ci(."
+    "hint": "During recording, f( finds the first emit call’s opening parenthesis. Use ci( to enter tag, n, then press Esc and j."
   },
   {
     "id": 86,

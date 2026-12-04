@@ -5,7 +5,7 @@
     "title": "Drop a debug line",
     "task": "Delete the println line and keep the emit call.",
     "practice": "Press dd anywhere on a line to cut the whole line at once.",
-    "hint": "dd cuts the entire line, including its indentation."
+    "hint": "The cursor is on println. Press dd to delete that line and land on emit()."
   },
   {
     "id": 42,
@@ -13,7 +13,7 @@
     "title": "Delete several lines at once",
     "task": "Remove both consecutive log lines and leave the send() call.",
     "practice": "Prefix dd with a count to delete that many lines starting with the current one.",
-    "hint": "A count before dd specifies how many lines to delete."
+    "hint": "From the first println, press 2dd to cut both log lines at once."
   },
   {
     "id": 43,
@@ -21,7 +21,7 @@
     "title": "Duplicate a sample",
     "task": "Make tick call sample() twice in a row.",
     "practice": "Press yy to copy a line, then p to put its copy directly below.",
-    "hint": "yy copies the current line. For a copied line, p places a copy directly below."
+    "hint": "On sample(), press yy to copy its line, then p to place the copy below."
   },
   {
     "id": 44,
@@ -29,7 +29,7 @@
     "title": "Swap two calls",
     "task": "Run seed() first, followed by start().",
     "practice": "Use dd then p to move the current line below the following line.",
-    "hint": "dd cuts the current line and moves the cursor to the next line. Use p to put the cut line below it."
+    "hint": "On start(), press dd. The cursor lands on seed(), so p puts start() below it."
   },
   {
     "id": 45,
@@ -53,7 +53,7 @@
     "title": "Select a block of lines",
     "task": "Delete the three-line debug block, from // Debug through the second println. Keep publish().",
     "practice": "Press V to select whole lines, extend the selection with j, then delete with d.",
-    "hint": "V starts Visual Line mode. Extend the selection down two lines with 2j, then press d."
+    "hint": "From // Debug, press V2j to select through the second println, then d."
   },
   {
     "id": 48,
@@ -61,7 +61,7 @@
     "title": "Remove a paragraph",
     "task": "Delete both v0 declarations and the blank line that follows them.",
     "practice": "Use dap on a paragraph to delete it together with an adjacent blank line.",
-    "hint": "Blank lines separate paragraphs. From this paragraph, dap deletes its lines and the adjacent blank line."
+    "hint": "The two v0 declarations form one paragraph. From v0Port, use dap to remove it and the blank line below."
   },
   {
     "id": 49,

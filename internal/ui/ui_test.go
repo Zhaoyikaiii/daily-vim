@@ -127,6 +127,7 @@ func TestLocalizedPanels(t *testing.T) {
 	} {
 		t.Run(tc.locale, func(t *testing.T) {
 			m, _ := newTestModel(t, tc.locale, 1)
+			m.lessons[0].Hint = tc.hint
 			for _, step := range []struct {
 				key  rune
 				want string

@@ -5,7 +5,7 @@
     "title": "Delete a word",
     "task": "Remove wholly and its following space from the comment.",
     "practice": "From the start of a word, dw deletes it and the space before the next word.",
-    "hint": "d takes a motion. From a word's first character, dw deletes up to the start of the next word."
+    "hint": "The cursor is on the w in wholly. Press dw to delete up to empty."
   },
   {
     "id": 22,
@@ -13,7 +13,7 @@
     "title": "Change a whole name",
     "task": "Rename port to listenPort and keep its value.",
     "practice": "At the start of a name, press cw and type its replacement.",
-    "hint": "At the start of the name, press cw, type the new name, and press Esc."
+    "hint": "On the p in port, press cw, type listenPort, then press Esc."
   },
   {
     "id": 23,
@@ -21,7 +21,7 @@
     "title": "Trim a trailing note",
     "task": "End the comment at “records.” and remove the space and draft note that follow.",
     "practice": "Press uppercase D to delete everything from the cursor through the end of the line.",
-    "hint": "Uppercase D is short for d$. It deletes from the current character through the end of the line."
+    "hint": "The cursor is on the space after records. Press D to remove the space and the draft note."
   },
   {
     "id": 24,
@@ -37,7 +37,7 @@
     "title": "Empty a quoted string",
     "task": "Make the default username an empty string and keep the double quotes.",
     "practice": "Use di\" anywhere inside a quoted string to clear its contents and keep both quotes.",
-    "hint": "di\" clears everything between a pair of double quotes, even from the middle of the string."
+    "hint": "From the u in guest-user, press di\" to leave an empty pair of quotes."
   },
   {
     "id": 26,
@@ -45,7 +45,7 @@
     "title": "Replace a call's arguments",
     "task": "Use the key parameter in the call so it reads delete(cache, key).",
     "practice": "Use ci( inside a call to rewrite its arguments and keep the parentheses.",
-    "hint": "ci( replaces everything inside the surrounding parentheses and leaves both parentheses in place."
+    "hint": "From inside \"old\", press ci( and type cache, key. The parentheses stay in place."
   },
   {
     "id": 27,
@@ -53,7 +53,7 @@
     "title": "Change a word from the middle",
     "task": "Return live instead of cached. Keep both parameter declarations.",
     "practice": "Press ciw anywhere inside a word to replace the entire word.",
-    "hint": "ciw changes the entire word from any character inside it."
+    "hint": "The cursor is inside cached. Press ciw, type live, then press Esc."
   },
   {
     "id": 28,
@@ -61,7 +61,7 @@
     "title": "Remove a word with its space",
     "task": "Remove TEMP from the comment and leave one space between Persist and entries.",
     "practice": "Use daw inside a word to remove it together with adjacent whitespace.",
-    "hint": "daw deletes the whole word and adjacent whitespace, even from the middle of the word."
+    "hint": "From the M in TEMP, press daw to remove TEMP and its trailing space."
   },
   {
     "id": 29,
@@ -69,7 +69,7 @@
     "title": "Remove both parentheses",
     "task": "Store the function itself in callback by changing now() to now in the assignment.",
     "practice": "Press da( on an opening parenthesis to delete the pair and its contents.",
-    "hint": "da( deletes the enclosing parentheses together with their contents."
+    "hint": "The cursor is on the ( after now. Press da( to leave just the name."
   },
   {
     "id": 30,
@@ -77,6 +77,6 @@
     "title": "Change slice bounds",
     "task": "Return the first two items by changing the bounds from 1:3 to :2.",
     "practice": "Use ci[ to change the bounds inside square brackets while keeping both brackets.",
-    "hint": "ci[ replaces the contents of a pair of square brackets."
+    "hint": "From the colon in 1:3, press ci[, type :2, then press Esc."
   }
 ]

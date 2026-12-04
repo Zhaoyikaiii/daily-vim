@@ -40,7 +40,6 @@ func (m *model) switchLanguage() {
 	m.lang = m.backend.Language()
 	m.lessons = m.backend.Lessons()
 	m.feedback = m.backend.Feedback()
-	m.revealPanel = m.panel != taskOnly
 }
 
 func (m *model) practiceKey(key string) {
@@ -48,15 +47,13 @@ func (m *model) practiceKey(key string) {
 	case "l", "tab":
 		m.openList()
 	case "h":
-		m.togglePanel(hint)
-	case "a":
-		m.togglePanel(answer)
+		m.jumpToHint = true
 	case "e":
 		m.action(m.backend.Open(m.state.Index), "ui.status.opened")
 	case "r":
 		m.confirmReset = true
 	case "esc":
-		m.panel, m.scroll = taskOnly, 0
+		m.scroll = 0
 	default:
 		if isDigit(key) {
 			m.openList()
@@ -65,14 +62,6 @@ func (m *model) practiceKey(key string) {
 			m.scroll = min(m.maxScroll, max(0, m.scroll+m.moveBy(key)))
 		}
 	}
-}
-
-func (m *model) togglePanel(next panel) {
-	if m.panel == next {
-		next = taskOnly
-	}
-	m.panel, m.scroll = next, 0
-	m.revealPanel = next != taskOnly
 }
 
 func (m *model) openList() {

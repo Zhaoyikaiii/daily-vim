@@ -13,7 +13,7 @@
     "title": "Search backward from the bottom",
     "task": "Change the return value of warm from \"pending\" to \"ready\".",
     "practice": "Use ?pending and Enter to reach the nearest earlier match, then change it with ciw.",
-    "hint": "Use ? to search backward. It reaches the nearest earlier occurrence from the bottom of the file."
+    "hint": "From done, search backward with ?pending and Enter to land inside warm."
   },
   {
     "id": 63,
@@ -21,7 +21,7 @@
     "title": "Skip two occurrences",
     "task": "Change only the third printed string from \"tick\" to \"tock\".",
     "practice": "Press * to find the next copy of this word, then n to skip one more.",
-    "hint": "Use * on the current word to find the next occurrence, then use n to move forward once more."
+    "hint": "From the first tick, press * then n. The cursor lands on tick in the call with 3."
   },
   {
     "id": 64,
@@ -29,7 +29,7 @@
     "title": "Update one checklist item",
     "task": "Change TODO to DONE in the first comment only.",
     "practice": "Run :s/TODO/DONE/ without a range to edit only the current line.",
-    "hint": "A substitute command without a line range applies to the current line."
+    "hint": "The cursor is on the header comment. Type :s/TODO/DONE/ and press Enter."
   },
   {
     "id": 65,
@@ -37,7 +37,7 @@
     "title": "Rename a local and its uses",
     "task": "Change tmp to base in the declaration and both references on the return line.",
     "practice": "Use % for the whole file and a trailing g for repeated matches per line.",
-    "hint": "Use % for the whole file and the g flag for every match on a line."
+    "hint": "The return line has two copies of tmp. Keep the g in :%s/tmp/base/g to change both."
   },
   {
     "id": 66,
@@ -45,7 +45,7 @@
     "title": "Migrate two routes",
     "task": "Change edge to core in the first two routes. Keep the third route unchanged.",
     "practice": "Start with :4,5s to restrict a substitution to lines four and five.",
-    "hint": "Use the first and last line numbers as an inclusive range before the substitute command."
+    "hint": "The lines for edge-a and edge-b are 4 and 5. Start the command with :4,5s."
   },
   {
     "id": 67,
@@ -69,7 +69,7 @@
     "title": "Update trailing markers",
     "task": "Replace DEBUG with INFO wherever it ends a comment. Keep the comment // DEBUG is verbose as written.",
     "practice": "Anchor the pattern with DEBUG$ to match only markers at line endings.",
-    "hint": "End the search pattern with $ to match only at the end of a line."
+    "hint": "Use DEBUG$ to match the final word of the upload and sync comments."
   },
   {
     "id": 70,

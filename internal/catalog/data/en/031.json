@@ -5,7 +5,7 @@
     "title": "Search forward",
     "task": "Find the endpoint declaration and rename it to healthPath.",
     "practice": "Type / followed by a name and press Enter to jump to its next occurrence.",
-    "hint": "Type / and the search term, then press Enter. Use cw at the match."
+    "hint": "Type /endpoint and press Enter. At the match, use cw to type healthPath."
   },
   {
     "id": 32,
@@ -21,15 +21,15 @@
     "title": "Find a character on the line",
     "task": "Fix the path /api:v1 by changing the colon to a slash.",
     "practice": "Press f and a character to land on its next occurrence on this line.",
-    "hint": "Press f and the character to land on its next occurrence on the same line."
+    "hint": "From the first slash in /api:v1, type f: to reach the colon, then r/ to change it."
   },
   {
     "id": 34,
     "topic": "Search and repeat",
     "title": "Delete up to a delimiter",
-    "task": "Measure only prefix by removing the space, plus sign, space, and path from len(prefix + path).",
+    "task": "In prefixSize, change len(prefix + path) to len(prefix).",
     "practice": "Use dt) to delete up to the closing parenthesis and leave it in place.",
-    "hint": "t) lands just before the closing parenthesis. Combine it with d to keep the parenthesis."
+    "hint": "The cursor is on the space after prefix. Press dt) to delete the space and + path."
   },
   {
     "id": 35,
@@ -61,7 +61,7 @@
     "title": "Find the next match",
     "task": "Change the second \"queued\" string to \"ready\". Keep the first string as it is.",
     "practice": "After searching with /, press n to reach the next match before editing.",
-    "hint": "After a forward / search, n moves to the next occurrence."
+    "hint": "Search for /queued and press Enter. Press n to reach active before changing its value."
   },
   {
     "id": 39,

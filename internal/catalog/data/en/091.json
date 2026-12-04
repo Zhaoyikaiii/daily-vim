@@ -13,7 +13,7 @@
     "title": "Remove a nested debug branch",
     "task": "Delete the entire if debug block, including its nested if n < 0 block, and keep return n.",
     "practice": "From the outer opening brace, V% selects complete lines through its matching brace.",
-    "hint": "Start on the outer opening brace and combine V with % to select complete lines through the matching brace."
+    "hint": "On the { after if debug, press V% to select the whole block, then d."
   },
   {
     "id": 93,

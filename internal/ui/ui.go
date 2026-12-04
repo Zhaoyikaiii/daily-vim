@@ -27,14 +27,6 @@ type Backend interface {
 	Feedback() string
 }
 
-type panel int
-
-const (
-	taskOnly panel = iota
-	hint
-	answer
-)
-
 type model struct {
 	backend Backend
 	lessons []Lesson
@@ -45,8 +37,7 @@ type model struct {
 	color         bool
 	browsing      bool
 	confirmReset  bool
-	panel         panel
-	revealPanel   bool
+	jumpToHint    bool
 	selection     int
 	number        string
 	scroll        int
@@ -129,7 +120,7 @@ func (m *model) check() bool {
 
 func (m *model) recordPass(index int, finished bool) {
 	m.state = m.backend.State()
-	m.scroll, m.panel = 0, taskOnly
+	m.scroll, m.jumpToHint = 0, false
 	if finished {
 		m.notice = notice{key: "ui.status.finished"}
 		return
@@ -139,7 +130,7 @@ func (m *model) recordPass(index int, finished bool) {
 
 func (m *model) action(err error, successKey string) {
 	m.state = m.backend.State() // A launch error can occur after the lesson was switched on disk.
-	m.scroll, m.panel = 0, taskOnly
+	m.scroll, m.jumpToHint = 0, false
 	m.feedback, m.notice, m.problem, m.checkErr = m.backend.Feedback(), notice{}, err, nil
 	if err == nil {
 		m.notice = notice{key: successKey}

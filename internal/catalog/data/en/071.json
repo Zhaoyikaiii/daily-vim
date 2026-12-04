@@ -5,7 +5,7 @@
     "title": "Trim an exported comment",
     "task": "Delete old draft temporary and its trailing space from the comment.",
     "practice": "Put a count after d to delete three words with d3w.",
-    "hint": "Give the word motion a count so the delete operator covers three words."
+    "hint": "From old, press d3w to delete through the space before maximum."
   },
   {
     "id": 72,
@@ -21,7 +21,7 @@
     "title": "Emphasize two words",
     "task": "Change read only to READ ONLY in the comment.",
     "practice": "Give gU a counted motion such as 2w to uppercase two words together.",
-    "hint": "The gU operator accepts a motion. Give the word motion a count of two."
+    "hint": "The cursor is on read. Type gU2w to uppercase read and only together."
   },
   {
     "id": 74,
@@ -29,7 +29,7 @@
     "title": "Join a wrapped expression",
     "task": "Join the three lines of the return expression into one line, preserving the calculation.",
     "practice": "Prefix J with the total line count. Here 3J joins all three expression lines.",
-    "hint": "A count before J sets the total number of lines to join, including the current line."
+    "hint": "From return a +, press 3J to pull the b and c lines onto it."
   },
   {
     "id": 75,
@@ -69,7 +69,7 @@
     "title": "Change the third tag separator",
     "task": "Replace the last colon in the tag with an equals sign. Keep the first two colons.",
     "practice": "After f: finds a delimiter, 2; repeats that search twice on the same line.",
-    "hint": "Find the first colon with f:. Repeat that character search with a counted semicolon."
+    "hint": "From service, type f:2; to reach the colon before 8080, then r= to replace it."
   },
   {
     "id": 80,

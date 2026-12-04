@@ -21,13 +21,13 @@
     "title": "Append at the end of a word",
     "task": "Change the metric unit from \"byte\" to \"bytes\".",
     "practice": "Press e to reach a word’s last character, then a to append a suffix.",
-    "hint": "e moves to the last character of the word. Press a there to append."
+    "hint": "From b in byte, press e to reach the final e, then append s with a."
   },
   {
     "id": 14,
     "topic": "Word and line motions",
     "title": "Give a motion a count",
-    "task": "Change the total width to width + 2*margin.",
+    "task": "In total, change width + margin to width + 2*margin.",
     "practice": "Prefix w with a count to cross several words or operators at once.",
     "hint": "w also stops on operators. Starting on width, 2w lands on margin."
   },
@@ -37,15 +37,15 @@
     "title": "Find the indented line start",
     "task": "Comment out the delete call with // and one space, keeping its indentation.",
     "practice": "Press ^ then i to insert at the start of the text, after its indentation.",
-    "hint": "^ lands on the first nonblank character. Press i there to insert after the indent."
+    "hint": "From inside preview, press ^ to reach delete. Use i to insert // and one space."
   },
   {
     "id": 16,
     "topic": "Word and line motions",
     "title": "Reach the end of a line",
-    "task": "Correct the deadline from 30000 milliseconds to 3000.",
+    "task": "Delete one zero from deadlineMS to change 30000 to 3000.",
     "practice": "Press $ to reach the final character, then x to delete it.",
-    "hint": "$ lands on the last character of the line. Use x to remove it."
+    "hint": "From deadlineMS, press $ to reach the last 0, then x to delete it."
   },
   {
     "id": 17,
@@ -67,9 +67,9 @@
     "id": 19,
     "topic": "Word and line motions",
     "title": "Jump by line number",
-    "task": "Delete the obsolete legacy declaration on line 5.",
+    "task": "Delete the line that declares the constant legacy.",
     "practice": "Type the line number and G, then dd to delete that line.",
-    "hint": "A number followed by G jumps to that line. dd removes the current line."
+    "hint": "Type 5G to reach the legacy declaration, then dd to remove it."
   },
   {
     "id": 20,

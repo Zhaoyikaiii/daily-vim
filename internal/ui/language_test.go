@@ -8,23 +8,23 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 )
 
-func TestLanguageSwitchKeepsLessonAndPanels(t *testing.T) {
+func TestLanguageSwitchKeepsLessonGuidanceAndResetPrompt(t *testing.T) {
 	m, backend := newTestModel(t, "en", 12)
 	m.Update(checkTick{}) // Record a pass notice while the UI is still English.
 	m.Update(tea.WindowSizeMsg{Width: 160, Height: 24})
-	press(m, 'h')
 	press(m, 'L')
 	lesson := m.lessons[1]
-	for _, want := range []string{lesson.Task, lesson.Practice, lesson.Hint, "第 001 题已通过", "L English"} {
+	for _, want := range []string{lesson.Task, lesson.Practice, lesson.Hint, lesson.Keys, "第 001 题已通过", "L English"} {
 		if !strings.Contains(m.View(), want) {
 			t.Fatalf("missing translated lesson or status %q:\n%s", want, m.View())
 		}
 	}
-	press(m, 'a')
 	press(m, 'r')
 	press(m, 'L')
-	if !m.confirmReset || m.panel != answer || !strings.Contains(m.View(), "Reset lesson 002?") || !strings.Contains(m.View(), "One possible key sequence") {
-		t.Fatalf("switching dismissed the answer or reset prompt:\n%s", m.View())
+	lesson = m.lessons[1]
+	if !m.confirmReset || !strings.Contains(m.View(), "Reset lesson 002?") ||
+		!strings.Contains(m.View(), lesson.Hint) || !strings.Contains(m.View(), lesson.Keys) {
+		t.Fatalf("switching dismissed the guidance or reset prompt:\n%s", m.View())
 	}
 	press(m, 'n')
 	press(m, 'l')

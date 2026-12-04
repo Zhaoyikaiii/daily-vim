@@ -21,7 +21,7 @@
     "title": "逐行添加 defer",
     "task": "让 unlock()、flush()、closeLog() 三个调用都使用 defer。",
     "practice": "宏中用 I 插入前缀，按 Esc、j 让下一轮从下个调用开始。",
-    "hint": "让宏先跳到第一个非空白字符再插入；离开插入模式后前进一行。"
+    "hint": "录制时，在 unlock() 上按大写 I，输入 defer 和一个空格，再按 Esc、j。"
   },
   {
     "id": 84,
@@ -37,7 +37,7 @@
     "title": "统一回调参数",
     "task": "把三处 emit 的实参都统一为 tag, n，函数签名保留原样。",
     "practice": "宏中用 ^f( 定位调用的左括号，再用 ci( 重写实参。",
-    "hint": "宏从行首找到左圆括号，用 ci( 统一替换实参。"
+    "hint": "录制时按 f( 跳到 emit 的左括号。用 ci( 输入 tag, n，再按 Esc、j。"
   },
   {
     "id": 86,

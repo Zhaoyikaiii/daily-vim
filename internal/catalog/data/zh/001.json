@@ -5,7 +5,7 @@
     "title": "删掉多余的字母",
     "task": "把常量名 portt 修成 port。",
     "practice": "普通模式下，光标已在多余字符上，按 x 即可删除。",
-    "hint": "在 Zed 里按 Esc 进入普通模式。光标已停在 portt 的最后一个 t 上。按 x 删除它，然后输入 :w 并按回车保存。"
+    "hint": "光标在 portt 的第二个 t 上。先按 Esc，再按 x。"
   },
   {
     "id": 2,
@@ -13,7 +13,7 @@
     "title": "在光标前补字",
     "task": "把状态字符串 eady 补成 ready。",
     "practice": "按 i 在光标前插入文字，输入完按 Esc。",
-    "hint": "i 在当前字符前开始输入，Esc 回到普通模式。"
+    "hint": "光标在 eady 的 e 上。按 i，输入 r，再按 Esc。"
   },
   {
     "id": 3,
@@ -27,9 +27,9 @@
     "id": 4,
     "topic": "起步 · 模式与小编辑",
     "title": "替换一位数字",
-    "task": "将批量上限从 64 调到 60。",
-    "practice": "按 r 再输入新字符，即可原地替换光标下的字符。",
-    "hint": "普通模式的 r 会用下一次按键替换当前字符。"
+    "task": "把 batchLimit 从 64 改为 60。",
+    "practice": "只改一个字符时用 r，改完仍在普通模式。",
+    "hint": "光标在 4 上。先按 r，再按 0。"
   },
   {
     "id": 5,
@@ -37,7 +37,7 @@
     "title": "注释掉一项开关",
     "task": "用 // 和一个空格注释掉整个 trace 声明。",
     "practice": "按大写 I 跳到本行首个非空字符前，直接开始输入。",
-    "hint": "I（大写 i）直接在本行首个非空字符前开始输入。"
+    "hint": "在 trace 这一行按大写 I，输入 // 和一个空格，再按 Esc。"
   },
   {
     "id": 6,
@@ -45,7 +45,7 @@
     "title": "补全行尾说明",
     "task": "把注释补成 // Retry attempts once.，包含句号。",
     "practice": "从行内任意位置按大写 A，即可在行尾追加文字。",
-    "hint": "A 从行尾进入插入模式。"
+    "hint": "在 Retry 注释行按大写 A，输入一个空格和“once.”，再按 Esc。"
   },
   {
     "id": 7,
@@ -53,7 +53,7 @@
     "title": "在声明下方开行",
     "task": "在 cold 声明的下一行添加 const warm = 80。",
     "practice": "按小写 o 在当前行下方开一行，可以直接输入。",
-    "hint": "o 在当前行下方新增一行并进入插入模式。"
+    "hint": "在 cold 这一行按小写 o，输入 const warm = 80，再按 Esc。"
   },
   {
     "id": 8,
@@ -61,7 +61,7 @@
     "title": "在函数上方写文档",
     "task": "紧贴函数上方添加注释 // Ping checks liveness.。",
     "practice": "按大写 O 在当前行上方开一行，可以直接输入。",
-    "hint": "O（大写 o）在当前行上方开行。"
+    "hint": "在 Ping 这一行按大写 O。输入题目中的注释，写上末尾的英文句号，再按 Esc。"
   },
   {
     "id": 9,
@@ -69,14 +69,14 @@
     "title": "把一个字符换成两个",
     "task": "将单位字符串 s 改为 ms。",
     "practice": "按 s 删掉当前字符，再输入一个或多个字符。",
-    "hint": "s 会先删除当前字符，再进入插入模式。"
+    "hint": "光标在字符串的 s 上。按 s，输入 ms，再按 Esc。"
   },
   {
     "id": 10,
     "topic": "起步 · 模式与小编辑",
     "title": "重写一条返回语句",
-    "task": "让 canRetry 在剩余次数大于零时返回 true，将整行改为 return left > 0。",
+    "task": "把 canRetry 中的 return false 改为 return left > 0。",
     "practice": "按 cc 改写整行内容，输入时保留原来的缩进。",
-    "hint": "cc 替换整行并进入插入模式。函数体中的缩进会保留。"
+    "hint": "在 return false 这一行按 cc，输入 return left > 0，再按 Esc。"
   }
 ]

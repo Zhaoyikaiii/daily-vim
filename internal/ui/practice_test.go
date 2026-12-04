@@ -10,7 +10,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 )
 
-func TestTaskStaysVisibleAcrossPanelsAndScroll(t *testing.T) {
+func TestTaskStaysVisibleWhileReadingHint(t *testing.T) {
 	m, _ := newTestModel(t, "en", 3)
 	m.lessons[0] = Lesson{
 		Title: "Edit a path", Task: "Remove the extra slash.", Topic: "Small edits",
@@ -20,7 +20,7 @@ func TestTaskStaysVisibleAcrossPanelsAndScroll(t *testing.T) {
 	m.lessons[1] = Lesson{Title: "Fix a port", Task: "Set the port to 80.", Practice: "Replace a digit with r.", Topic: "Small edits"}
 	m.lessons[2] = Lesson{Title: "Rename a field", Task: "Rename size to bytes.", Practice: "Use ciw to change a word.", Topic: "Word motions"}
 	m.Update(tea.WindowSizeMsg{Width: 38, Height: 9})
-	for _, key := range []rune{'a', 'h', 'j', 'j'} {
+	for _, key := range []rune{'h', 'j', 'j'} {
 		press(m, key)
 		if !strings.Contains(m.View(), "What to do · Remove the extra slash.") {
 			t.Fatalf("task vanished after %q:\n%s", key, m.View())
@@ -55,7 +55,10 @@ func TestWrappedPracticeIsFullyReadableInAShortPane(t *testing.T) {
 	}
 	m.lessons[0] = lesson
 	m.Update(tea.WindowSizeMsg{Width: 24, Height: 6})
-	tip := ansi.Wrap(m.lang.T("ui.practice.tip", lesson.Practice), m.width, "")
+	if !strings.Contains(m.View(), m.inline("ui.practice.keys", "x")) {
+		t.Fatal("missing suggested keys on entry", m.View())
+	}
+	tip := ansi.Wrap(m.inline("ui.practice.tip", lesson.Practice), m.width, "")
 	lines := strings.Split(tip, "\n")
 	next := 0
 	for i := 0; i <= m.maxScroll && next < len(lines); i++ {
@@ -68,10 +71,6 @@ func TestWrappedPracticeIsFullyReadableInAShortPane(t *testing.T) {
 	}
 	if len(lines) < 2 || next != len(lines) {
 		t.Fatalf("read %d of %d wrapped teaching lines", next, len(lines))
-	}
-	press(m, 'a')
-	if !strings.Contains(m.View(), "\nx\n") {
-		t.Fatal("the key sequence did not come into view on demand", m.View())
 	}
 }
 
@@ -92,16 +91,17 @@ func TestRealExercisesShowTasksWithoutCodePreviews(t *testing.T) {
 				if !strings.Contains(m.View(), lesson.Task) {
 					t.Fatalf("missing current %s task for lesson %d", locale, i+1)
 				}
-				renderedTip := ansi.Wrap(m.lang.T("ui.practice.tip", lesson.Practice), m.width, "")
-				if lesson.Practice == "" || !strings.Contains(m.View(), lesson.Task+"\n"+renderedTip+"\n"+m.practiceStatus().text) {
-					t.Fatalf("missing %s teaching text between task and status for lesson %d:\n%s", locale, i+1, m.View())
+				for _, want := range []string{lesson.Practice, m.lang.T("ui.practice.hint"), m.practiceStatus().text} {
+					if !strings.Contains(m.View(), want) {
+						t.Fatalf("missing %q for %s lesson %d:\n%s", want, locale, i+1, m.View())
+					}
 				}
 				initial := m.View()
 				press(m, 'g')
 				if m.View() != initial {
 					t.Fatal("g changed the exercise view")
 				}
-				for _, key := range []rune{'g', 'h', 'a'} {
+				for _, key := range []rune{'g', 'h'} {
 					press(m, key)
 					for _, source := range []string{lesson.Start, lesson.Goal} {
 						for _, line := range strings.Split(strings.TrimSpace(source), "\n") {
@@ -125,7 +125,7 @@ func TestProgressAndSavedFeedback(t *testing.T) {
 	}
 	m.feedback = "第 3 行仍与目标不同。"
 	m.draw()
-	if !strings.Contains(m.View(), m.lessons[0].Practice+"\n已检查 · 第 3 行") || strings.Contains(m.View(), "等待保存") {
+	if !strings.Contains(m.View(), m.lessons[0].Practice) || !strings.Contains(m.View(), "已检查 · 第 3 行") || strings.Contains(m.View(), "等待保存") {
 		t.Fatal("did not distinguish a checked draft from a new exercise")
 	}
 	m.state.Done[10] = true

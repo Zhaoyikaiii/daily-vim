@@ -12,7 +12,7 @@ Open a terminal at the repository root and run `make` (or `go run .`). A new wor
 
 On Windows, the trainer looks for `zed` on `PATH` first, then for `bin\Zed.exe` under standard per-user and system-wide Zed installations. For a custom install, run `go run . -zed "C:\path with spaces\Zed\bin\Zed.exe"` in PowerShell, using your actual path. If an older trainer is running, press `q` in its terminal and restart it with `make`.
 
-Each task comes with a one-line Vim tip in your chosen language. It names the keys and explains when to use them. Press `h` for a hint or `a` for the full key sequence. Keep the terminal open while you edit in Zed. When your saved file matches the target, the trainer records the pass and opens the next lesson.
+Each lesson shows the edit to make and a complete suggested key sequence. In a wide terminal, the goal and keys appear on the left. The Vim technique and a hint for the starting cursor appear on the right. Narrow panes stack the same content and support scrolling with `j/k`. Edit the Go file in Zed and save it to advance.
 
 ## Try lesson 001
 
@@ -30,7 +30,7 @@ Focus the terminal for these keys. Focus the Go file for Vim commands.
 
 | Key | Action |
 | --- | --- |
-| `h` / `a` | Show a written hint (`h`) or a suggested key sequence (`a`). Press the same key again to hide it. |
+| `h` | Jump to the lesson hint in a short pane. |
 | `l` or `Tab` | Open or close the lesson list. Press `Enter` to open its selection. |
 | `L` (Shift+L) | Switch the course and interface language in place and save the preference. |
 | Number, then `Enter` | Go directly to a lesson, including from the practice screen. |

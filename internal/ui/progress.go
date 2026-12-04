@@ -19,26 +19,29 @@ func (m *model) completed() int {
 }
 
 func (m *model) header() row {
+	width := m.contentWidth()
 	done, total := m.completed(), len(m.lessons)
 	title := m.lang.T("ui.header.practice")
 	if m.browsing {
 		title = m.lang.T("ui.header.catalog")
+	} else if m.twoColumns() {
+		title += "   /   " + m.stage()
 	}
 	count := m.lang.T("ui.header.count", done, total)
 	compact := title + "  " + count
-	if ansi.StringWidth(compact) > m.width {
+	if ansi.StringWidth(compact) > width {
 		return row{count, titleStyle}
 	}
-	width := min(24, m.width-ansi.StringWidth(compact)-4)
-	if width < 4 {
+	barWidth := min(24, width-ansi.StringWidth(compact)-4)
+	if barWidth < 4 {
 		return row{compact, titleStyle}
 	}
-	fill := done * width / total
+	fill := done * barWidth / total
 	if done > 0 && fill == 0 {
 		fill = 1
 	}
-	bar := "[" + strings.Repeat("=", fill) + strings.Repeat("-", width-fill) + "]"
-	return row{title + "  " + bar + "  " + count, titleStyle}
+	bar := "[" + strings.Repeat("=", fill) + strings.Repeat("-", barWidth-fill) + "]"
+	return row{alignEnds(title, bar+"  "+count, width), titleStyle}
 }
 
 // Consecutive lessons with the same localized topic form a learning stage.
