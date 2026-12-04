@@ -63,15 +63,19 @@ func (m *model) openList() {
 }
 
 func (m *model) moveBy(key string) int {
+	page := m.pageSize
+	if !m.browsing {
+		page = max(1, m.previewSize)
+	}
 	switch key {
 	case "down", "j":
 		return 1
 	case "up", "k":
 		return -1
 	case "pgdown", "ctrl+d":
-		return m.pageSize
+		return page
 	case "pgup", "ctrl+u":
-		return -m.pageSize
+		return -page
 	}
 	return 0
 }

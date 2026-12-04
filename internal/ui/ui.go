@@ -50,6 +50,7 @@ type model struct {
 	scroll        int
 	maxScroll     int
 	pageSize      int
+	previewSize   int
 
 	notice   string
 	problem  string
@@ -128,11 +129,11 @@ func (m *model) check() bool {
 func (m *model) recordPass(index int, finished bool) {
 	m.state = m.backend.State()
 	m.scroll, m.panel, m.problem = 0, startCode, ""
-	key := "ui.status.passed"
 	if finished {
-		key = "ui.status.finished"
+		m.notice = m.lang.T("ui.status.finished")
+		return
 	}
-	m.notice = m.lang.T(key, index+1)
+	m.notice = m.lang.T("ui.status.passed", index+1, m.state.Index+1)
 }
 
 func (m *model) action(err error, successKey string) {

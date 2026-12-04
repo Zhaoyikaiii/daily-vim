@@ -8,12 +8,9 @@ Learn Vim in Zed with 100 Go editing exercises. The terminal gives you a task. E
 
 Install Go 1.24 or later and put the Zed CLI (`zed`) on your PATH. In Zed's command palette, run `workspace: toggle vim mode` if Vim mode is off. [Zed Vim mode guide](https://zed.dev/docs/vim)
 
-From the repository root, choose one way to start.
+Open a regular terminal or Zed’s integrated terminal at the repository root. With GNU Make, run `make` (or `make run`) to start in English, or `make run ARGS="-lang zh"` for Chinese. Without GNU Make, use `go run .` or `go run . -lang zh`. Both languages share your progress.
 
-| Where to train | What to run |
-| --- | --- |
-| Inside Zed | Run `zed .` to open the entire repository. In the command palette, run `task: spawn` and choose **Daily Vim (English)** or **Daily Vim (中文)**. The tasks are defined in [.zed/tasks.json](.zed/tasks.json). |
-| From a terminal | Run `go run .` for English or `go run . -lang zh` for Chinese. Both languages share your progress. Use `-zed "/path/to/zed"` to specify the CLI location if needed. |
+Keep the terminal open. Its trainer shows the current task, offers hints and target code, and checks your saved work. Edit and save the Go file in Zed. After a pass, the trainer records your progress and opens the next lesson in Zed.
 
 ## Try lesson 001
 

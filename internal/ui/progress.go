@@ -1,0 +1,75 @@
+package ui
+
+import (
+	"strings"
+
+	"github.com/charmbracelet/x/ansi"
+)
+
+func (m *model) completed() int {
+	count := 0
+	for _, done := range m.state.Done {
+		if done {
+			count++
+		}
+	}
+	return count
+}
+
+func (m *model) header() row {
+	done, total := m.completed(), len(m.lessons)
+	title := m.lang.T("ui.header.practice")
+	if m.browsing {
+		title = m.lang.T("ui.header.catalog")
+	}
+	count := m.lang.T("ui.header.count", done, total)
+	compact := title + "  " + count
+	if ansi.StringWidth(compact) > m.width {
+		return row{count, titleStyle}
+	}
+	width := min(24, m.width-ansi.StringWidth(compact)-4)
+	if width < 4 {
+		return row{compact, titleStyle}
+	}
+	fill := done * width / total
+	if done > 0 && fill == 0 {
+		fill = 1
+	}
+	bar := "[" + strings.Repeat("=", fill) + strings.Repeat("-", width-fill) + "]"
+	return row{title + "  " + bar + "  " + count, titleStyle}
+}
+
+// Consecutive lessons with the same localized topic form a learning stage.
+func (m *model) stage() string {
+	stage, total := 0, 0
+	for i, lesson := range m.lessons {
+		if i == 0 || lesson.Topic != m.lessons[i-1].Topic {
+			total++
+		}
+		if i == m.state.Index {
+			stage = total
+		}
+	}
+	return m.lang.T("ui.practice.stage", stage, total, m.lessons[m.state.Index].Topic)
+}
+
+func (m *model) practiceStatus() row {
+	switch {
+	case m.problem != "":
+		return row{m.problem, warnStyle}
+	case m.checkErr != "":
+		return row{m.checkErr, warnStyle}
+	case m.feedback != "":
+		return row{m.lang.T("ui.status.mismatch", m.feedback), warnStyle}
+	case m.state.Done[m.state.Index] && m.completed() == len(m.lessons):
+		return row{m.lang.T("ui.status.finished"), okStyle}
+	case m.state.Done[m.state.Index]:
+		return row{m.lang.T("ui.practice.replay"), okStyle}
+	case m.notice != "":
+		return row{m.notice, okStyle}
+	case m.width < 55:
+		return row{m.lang.T("ui.status.waitingShort"), mutedStyle}
+	default:
+		return row{m.lang.T("ui.status.waiting"), mutedStyle}
+	}
+}

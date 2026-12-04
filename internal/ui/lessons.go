@@ -35,25 +35,43 @@ func (m *model) listItem(index int) row {
 
 func (m *model) practiceRows() []row {
 	lesson := m.lessons[m.state.Index]
-	b := block{width: m.width}
-	b.add(fmt.Sprintf("%03d  %s", m.state.Index+1, lesson.Title), titleStyle)
-	if m.problem != "" {
-		b.add(m.problem, warnStyle)
+	task := block{width: m.width}
+	task.rows = append(task.rows, row{fmt.Sprintf("%03d  %s", m.state.Index+1, plainText(lesson.Title)), titleStyle})
+	task.add(m.lang.T("ui.practice.task", lesson.Task), "1")
+	preview := block{width: m.width}
+	m.lessonPanel(&preview, lesson)
+	return m.layoutPractice(task.rows, preview.rows)
+}
+
+// The task stays above the scrolling preview. When the terminal cannot hold
+// an entire long task, its remaining lines become the first scrollable rows.
+func (m *model) layoutPractice(task, preview []row) []row {
+	n := min(len(task), max(1, m.pageSize-1))
+	pinned := task[:n:n]
+	status := m.practiceStatus()
+	context := block{width: m.width}
+	context.add(status.text, status.style)
+	context.add(m.stage(), mutedStyle)
+	body := append([]row{}, task[n:]...)
+	for _, line := range context.rows {
+		if len(pinned)+2 <= m.pageSize && n == len(task) {
+			pinned = append(pinned, line)
+		} else {
+			// Keep the panel content accessible on the smallest screens.
+			preview = append(preview, line)
+		}
 	}
-	if m.checkErr != "" && m.checkErr != m.problem {
-		b.add(m.checkErr, warnStyle)
-	}
-	m.lessonPanel(&b, lesson)
-	m.maxScroll = max(0, len(b.rows)-m.pageSize)
+	body = append(body, preview...)
+	m.previewSize = m.pageSize - len(pinned)
+	m.maxScroll = max(0, len(body)-m.previewSize)
 	m.scroll = min(m.maxScroll, m.scroll)
-	return b.rows[m.scroll:min(len(b.rows), m.scroll+m.pageSize)]
+	return append(pinned, body[m.scroll:min(len(body), m.scroll+m.previewSize)]...)
 }
 
 func (m *model) lessonPanel(b *block, lesson Lesson) {
 	switch m.panel {
 	case hint:
-		b.add(m.lang.T("ui.practice.hint"), titleStyle)
-		b.add(lesson.Hint, "")
+		b.add(m.lang.T("ui.practice.hint")+"  "+lesson.Hint, "")
 	case answer:
 		b.add(m.lang.T("ui.practice.answer"), titleStyle)
 		b.add(lesson.Keys, "")
@@ -61,27 +79,9 @@ func (m *model) lessonPanel(b *block, lesson Lesson) {
 		b.add(m.lang.T("ui.practice.goal"), titleStyle)
 		b.code(lesson.Goal)
 	default:
-		m.instructions(b, lesson)
 		b.add(m.lang.T("ui.practice.start", lesson.Line, lesson.Column), titleStyle)
 		b.code(lesson.Start)
 	}
-}
-
-func (m *model) instructions(b *block, lesson Lesson) {
-	b.add(lesson.Topic, mutedStyle)
-	b.add(lesson.Task, "")
-	if m.feedback != "" {
-		b.add(m.feedback, warnStyle)
-	}
-	if m.notice != "" {
-		b.add(m.notice, okStyle)
-	}
-	if m.state.Done[m.state.Index] {
-		b.add(m.lang.T("ui.practice.replay"), okStyle)
-	} else {
-		b.add(m.lang.T("ui.practice.save"), mutedStyle)
-	}
-	b.rows = append(b.rows, row{})
 }
 
 func (b *block) code(code string) {

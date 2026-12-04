@@ -63,20 +63,6 @@ func (m *model) draw() {
 	m.frame = m.render(rows[:min(len(rows), m.height)])
 }
 
-func (m *model) header() row {
-	completed := 0
-	for _, done := range m.state.Done {
-		if done {
-			completed++
-		}
-	}
-	key := "ui.header.practice"
-	if m.browsing {
-		key = "ui.header.catalog"
-	}
-	return row{m.lang.T(key, completed, len(m.lessons)), titleStyle}
-}
-
 func (m *model) render(rows []row) string {
 	lines := make([]string, len(rows))
 	for i, row := range rows {
@@ -101,6 +87,9 @@ func (m *model) footer() []row {
 		}
 		b.add(m.lang.T("ui.list.navigation"), mutedStyle)
 		b.add(m.lang.T("ui.list.actions"), mutedStyle)
+	case m.width < 55 || m.height < 12:
+		// One row of controls leaves room for the task in a split terminal.
+		b.rows = append(b.rows, row{m.lang.T("ui.practice.compactKeys"), mutedStyle})
 	default:
 		b.add(m.lang.T("ui.practice.details"), mutedStyle)
 		b.add(m.lang.T("ui.practice.actions"), mutedStyle)

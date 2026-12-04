@@ -8,12 +8,9 @@
 
 安装 Go 1.24 或更高版本，确保终端可以运行 `zed`。如果尚未开启 Vim 模式，在 Zed 命令面板运行 `workspace: toggle vim mode`。[Zed Vim 模式文档](https://zed.dev/docs/vim)
 
-在仓库根目录选择一种启动方式。
+打开普通终端或 Zed 内置终端，进入仓库根目录。使用 GNU Make 时，运行 `make`（也可以用 `make run`）启动默认英文版，运行 `make run ARGS="-lang zh"` 启动中文版。如果没有 GNU Make，可用 `go run .` 或 `go run . -lang zh`。两种语言共用进度。
 
-| 练习位置 | 启动方式 |
-| --- | --- |
-| Zed 内置终端 | 运行 `zed .` 打开整个仓库。在命令面板运行 `task: spawn`，选择 **Daily Vim (中文)** 或 **Daily Vim (English)**。任务定义在 [.zed/tasks.json](.zed/tasks.json)。 |
-| 独立终端 | 运行 `go run . -lang zh` 启动中文版，或运行 `go run .` 启动默认的英文版。两种语言共用进度。需要指定 Zed CLI 时，可加上 `-zed "Zed CLI 的完整路径"`。 |
+练习时保持终端打开。在终端训练器里看本题任务、按需查看提示和目标代码，在 Zed 里编辑并保存 Go 文件。训练器检查保存结果，通过后记录进度，并在 Zed 打开下一题。
 
 ## 动手做第一题
 

@@ -59,7 +59,7 @@
     "id": 69,
     "topic": "搜索与范围替换",
     "title": "只更新行尾标记",
-    "task": "只把注释末尾的 DEBUG 改成 INFO；句子中间的 DEBUG 保持原样。",
+    "task": "把出现在注释行尾的 DEBUG 改成 INFO，保留原注释 // DEBUG is verbose。",
     "hint": "在搜索模式结尾放一个 $，要求匹配发生在行尾。"
   },
   {

@@ -1,11 +1,11 @@
 {
   "ui.error.progress": "Cannot open the course. The saved progress does not match the lesson catalog.",
-  "ui.header.practice": "Daily Vim    %d/%d passed",
-  "ui.header.catalog": "Daily Vim / Lessons    %d/%d passed",
-  "ui.status.reset": "Starting code restored",
-  "ui.status.passed": "✓ Lesson %03d passed",
-  "ui.status.finished": "✓ Lesson %03d passed · Course complete",
-  "ui.status.opened": "Lesson opened in Zed",
+  "ui.header.practice": "Daily Vim",
+  "ui.header.catalog": "Daily Vim / Lessons",
+  "ui.status.reset": "Starting code restored · Waiting for a save",
+  "ui.status.passed": "✓ Lesson %03d passed → Now practicing %03d",
+  "ui.status.finished": "✓ Course complete · Press r to repeat this lesson.",
+  "ui.status.opened": "Lesson opened in Zed · Waiting for a save",
   "ui.reset.prompt": "Reset lesson %03d? This overwrites your practice file and clears its completion record.",
   "ui.reset.keys": "y confirm   any other key cancel",
   "ui.list.jump": "Go to #%s  (1–%d)",
@@ -19,5 +19,11 @@
   "ui.practice.goal": "Target code",
   "ui.practice.start": "Starting code  ·  Cursor at line %d, column %d",
   "ui.practice.replay": "Passed. Press r to try again from the starting code.",
-  "ui.practice.save": "In Zed, press Esc for Normal mode. Type :w and press Enter to save. When the code matches, the next lesson opens automatically."
+  "ui.header.count": "%d/%d passed",
+  "ui.status.waiting": "Waiting for a save · In Zed, press Esc, type :w and press Enter.",
+  "ui.status.waitingShort": "Waiting for a save · :w then Enter",
+  "ui.status.mismatch": "Checked · %s",
+  "ui.practice.task": "What to do · %s",
+  "ui.practice.stage": "Stage %d/%d · %s",
+  "ui.practice.compactKeys": "h hint  a keys  g goal  l list  q quit"
 }

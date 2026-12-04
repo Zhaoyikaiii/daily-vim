@@ -59,7 +59,7 @@
     "id": 69,
     "topic": "Search and ranged substitution",
     "title": "Update trailing markers",
-    "task": "Replace DEBUG with INFO at the end of each comment. Keep DEBUG in the middle of the other comment.",
+    "task": "Replace DEBUG with INFO wherever it ends a comment. Keep the comment // DEBUG is verbose as written.",
     "hint": "End the search pattern with $ to match only at the end of a line."
   },
   {

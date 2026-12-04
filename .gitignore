@@ -1,4 +1,3 @@
-/.daily/*
-!/.daily/.zed/
+/.daily/
 /daily-vim
 /daily-vim.exe
