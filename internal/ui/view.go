@@ -64,7 +64,6 @@ func (m *model) draw() {
 		if m.height >= 12 {
 			rule := row{strings.Repeat("─", width), mutedStyle}
 			rows = append(rows, rule)
-			footer = append([]row{rule}, footer...)
 		}
 		status := m.practiceStatus()
 		b := block{width: width}
@@ -122,6 +121,7 @@ func (m *model) footer(width int) []row {
 	if m.languageErr != nil {
 		b.add(m.lang.T("ui.language.error", i18n.LocalizeError(m.languageErr, m.lang)), warnStyle)
 	}
+	b.rows = append(b.rows, m.terminalFocusHint(width))
 	switch {
 	case m.browsing:
 		if m.number != "" {
@@ -146,6 +146,15 @@ func (m *model) footer(width int) []row {
 		b.add(m.lang.T("ui.practice.actions"), mutedStyle)
 	}
 	return b.rows
+}
+
+func (m *model) terminalFocusHint(width int) row {
+	for _, key := range []string{"ui.focus.terminal", "ui.focus.terminalShort"} {
+		if hint := m.lang.T(key); ansi.StringWidth(hint) <= width {
+			return row{hint, guideStyle}
+		}
+	}
+	return row{m.lang.T("ui.focus.terminalTiny"), guideStyle}
 }
 
 func alignEnds(left, right string, width int) string {

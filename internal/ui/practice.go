@@ -15,7 +15,11 @@ func (m *model) practiceRows(width int, docked bool) []row {
 		return m.sideBySide(title.rows, lesson, width, docked)
 	}
 	goal := block{width: width, rows: title.rows}
-	goal.add(m.inline("ui.practice.task", lesson.Task), "1")
+	task := lesson.Task
+	if m.pageSize > 3 {
+		task = m.inline("ui.practice.task", task)
+	}
+	goal.add(task, "1")
 	guide, focus := m.guidance(width, lesson, false)
 	keys := block{width: width}
 	m.addKeys(&keys, lesson.Keys, false)

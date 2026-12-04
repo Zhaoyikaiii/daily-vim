@@ -26,7 +26,7 @@
 
 ## 终端快捷键
 
-使用下列按键时，把焦点切到终端。要输入 Vim 命令时，把焦点切回 Go 文件。
+当训练终端紧邻 Go 编辑区下方时，在编辑区按 `Esc` 回到普通模式，按 `Ctrl+W`，松开两个键，再按方向键 `↓`。焦点回到终端后，就可以使用下面的训练快捷键。[Zed 默认 Vim 键位](https://github.com/zed-industries/zed/blob/main/assets/keymaps/vim.json)
 
 | 按键 | 用途 |
 | --- | --- |

@@ -84,6 +84,24 @@ func TestFullKeySequenceReadableByScrollingNarrowTerminal(t *testing.T) {
 	}
 }
 
+func TestEditorFocusHintStaysVisible(t *testing.T) {
+	m, _ := newTestModel(t, "en", 2)
+	for _, size := range []struct {
+		width, height int
+		resource      string
+	}{{160, 16, "ui.focus.terminal"}, {38, 9, "ui.focus.terminalShort"}, {24, 6, "ui.focus.terminalTiny"}} {
+		for _, key := range []rune{'L', 'l', 'L', 'l'} {
+			press(m, key)
+			lines := renderAtSize(t, m, size.width, size.height)
+			want := m.lang.T(size.resource)
+			if !strings.Contains(want, "Ctrl+W") || !strings.Contains(want, "↓") {
+				t.Fatalf("missing editor key sequence in %q", want)
+			}
+			locateText(t, lines, want)
+		}
+	}
+}
+
 func renderAtSize(t *testing.T, m *model, width, height int) []string {
 	t.Helper()
 	m.Update(tea.WindowSizeMsg{Width: width, Height: height})

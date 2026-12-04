@@ -26,7 +26,7 @@ Checks accept LF or CRLF and one optional final newline. Other whitespace counts
 
 ## Terminal controls
 
-Focus the terminal for these keys. Focus the Go file for Vim commands.
+When the trainer is in the pane directly below the Go editor, press `Esc` for Normal mode, press `Ctrl+W`, release both keys, then press `↓` to focus the terminal. You can now use the trainer shortcuts below. [Zed Vim keymap](https://github.com/zed-industries/zed/blob/main/assets/keymaps/vim.json)
 
 | Key | Action |
 | --- | --- |
