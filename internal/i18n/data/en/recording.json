@@ -1,0 +1,11 @@
+{
+  "ui.recording.starting": "Starting recorder · Wait for ● Vim in the menu bar · Zed-wide keys are recorded, including its terminal.",
+  "ui.recording.recording": "● Recording lesson %03d · %d key events · R stop · Editor focus, cursor and Vim mode are unverified",
+  "ui.recording.paused": "Ⅱ Recording paused outside Zed · Lesson %03d · %d key events · R stop",
+  "ui.recording.stopping": "Finishing recording…",
+  "ui.recording.saved": "Recording saved for lesson %03d · Ask Codex to review this attempt",
+  "ui.recording.error": "Recorder · %s",
+  "ui.recording.failure.input_monitoring_required": "Allow Daily Vim Recorder in macOS System Settings → Privacy & Security → Input Monitoring, then press R to retry.",
+  "ui.recording.failure.event_tap_denied": "macOS denied Zed input capture. Check Daily Vim Recorder's Input Monitoring permission, then press R to retry.",
+  "ui.recording.failure.zed_not_running": "Open the official Zed app and focus the practice window, then press R to retry."
+}

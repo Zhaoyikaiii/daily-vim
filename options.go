@@ -10,8 +10,8 @@ import (
 )
 
 type options struct {
-	dir, zed, locale string
-	mcp              bool
+	dir, zed, locale, recorderApp string
+	mcp                           bool
 }
 
 func optionSet(opts *options, lang i18n.Bundle) *flag.FlagSet {
@@ -20,6 +20,7 @@ func optionSet(opts *options, lang i18n.Bundle) *flag.FlagSet {
 	f.StringVar(&opts.zed, "zed", "zed", lang.T("cli.zed"))
 	f.StringVar(&opts.locale, "lang", "", lang.T("cli.lang"))
 	f.BoolVar(&opts.mcp, "mcp", false, lang.T("cli.mcp"))
+	f.StringVar(&opts.recorderApp, "recorder-app", "", lang.T("cli.recorder"))
 	f.Usage = func() {
 		fmt.Fprintln(f.Output(), lang.T("cli.usage"))
 		f.PrintDefaults()

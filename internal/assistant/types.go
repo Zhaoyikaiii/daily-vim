@@ -2,6 +2,7 @@
 package assistant
 
 import (
+	"daily-vim/internal/recording"
 	"daily-vim/internal/training"
 	"daily-vim/internal/zedkeys"
 )
@@ -75,6 +76,8 @@ type Context struct {
 	SeenHints       []string            `json:"requested_hints"`
 	History         []Message           `json:"history"`
 	TUIHintsVisible bool                `json:"tui_shows_suggested_keys"`
+	Recording       *recording.Status   `json:"recording,omitempty"`
+	LatestAttemptID string              `json:"latest_attempt_id,omitempty"`
 
 	hint, keys string
 }

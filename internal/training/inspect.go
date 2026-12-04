@@ -26,13 +26,18 @@ func (s *Session) Inspect(index int) (Inspection, error) {
 		return Inspection{}, err
 	}
 	lesson := s.lessons[index]
-	got, goal := normalized(string(data)), normalized(lesson.Goal)
+	return InspectContent(path, data, lesson.Start, lesson.Goal), nil
+}
+
+// InspectContent 允许录制器对保存时捕获的内容使用同一套验题规则。
+func InspectContent(path string, data []byte, start, target string) Inspection {
+	got, goal := normalized(string(data)), normalized(target)
 	result := Inspection{
 		Path: path, Answer: string(data), AnswerSHA256: fmt.Sprintf("%x", sha256.Sum256(data)),
-		Passed: got == goal, Unchanged: got == normalized(lesson.Start),
+		Passed: got == goal, Unchanged: got == normalized(start),
 	}
 	if !result.Passed {
 		result.DifferenceLine = firstDifference(got, goal)
 	}
-	return result, nil
+	return result
 }

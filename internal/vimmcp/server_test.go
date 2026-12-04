@@ -101,7 +101,7 @@ func TestMCPToolsUseTheLiveSessionOverStdio(t *testing.T) {
 	})
 	session := connectMCP(t, root)
 	tools, err := session.ListTools(t.Context(), nil)
-	if err != nil || len(tools.Tools) != 6 {
+	if err != nil || len(tools.Tools) != 9 {
 		t.Fatalf("MCP 工具发现失败：%+v, %v", tools, err)
 	}
 	for _, tool := range tools.Tools {
@@ -161,7 +161,7 @@ func TestMCPToolsUseTheLiveSessionOverStdio(t *testing.T) {
 
 func TestMCPListsToolsBeforeTrainerStarts(t *testing.T) {
 	session := connectMCP(t, t.TempDir())
-	if tools, err := session.ListTools(t.Context(), nil); err != nil || len(tools.Tools) != 6 {
+	if tools, err := session.ListTools(t.Context(), nil); err != nil || len(tools.Tools) != 9 {
 		t.Fatal("训练器未启动时仍应能发现工具", tools, err)
 	}
 	result, err := session.CallTool(t.Context(), &mcp.CallToolParams{Name: "daily_vim_get_context", Arguments: map[string]any{}})

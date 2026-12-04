@@ -4,6 +4,7 @@
   "cli.zed": "Zed CLI command or full path",
   "cli.lang": "Set and remember the course and interface language (en or zh)",
   "cli.mcp": "Serve MCP over stdin/stdout and connect to the running trainer in -dir",
+  "cli.recorder": "Path to Daily Vim Recorder.app (macOS; defaults to the app built by make recorder)",
   "cli.usage": "Usage: daily-vim [options]",
   "cli.extra": "Unexpected argument %q. Use -h to see the options.",
   "zed.missing": "Cannot find the Zed CLI %q. Add it to PATH or pass its path with -zed.",

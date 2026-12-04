@@ -31,7 +31,7 @@
   "ui.list.actions": "Enter open   n next   N prev   Esc back   q quit",
   "ui.list.current": "current",
   "ui.practice.details": "n next  N prev  h to hint  j/k scroll",
-  "ui.practice.actions": "L 中文   a Codex   l lessons   e open in Zed   r reset   q quit",
+  "ui.practice.actions": "L 中文   a Codex   R record   l lessons   e open in Zed   r reset   q quit",
   "ui.practice.hint": "Hint",
   "ui.practice.keys": "Suggested keys",
   "ui.practice.replay": "Passed. Press r to try again from the starting code.",

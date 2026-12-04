@@ -22,7 +22,7 @@ Each lesson shows the edit to make and a complete suggested key sequence. In a w
 2. Press `Esc` for Normal mode, then `x` to delete that character.
 3. Type `:w` and press `Enter`. The saved line now reads `const port = 8080`. The trainer marks lesson 001 complete and opens lesson 002.
 
-**What counts as a pass?** The trainer reads the saved file for the lesson selected in the terminal. Any editing sequence can pass. Zed's other tabs, unsaved edits and actual keystrokes are outside the trainer's view. Use the terminal to switch lessons. Clicking another editor tab leaves the selected lesson active.
+**What counts as a pass?** The trainer reads the saved file for the lesson selected in the terminal. Any editing sequence can pass. Zed's other tabs and unsaved edits are outside the trainer's view; actual keys are available only when the optional recorder below is running. Use the terminal to switch lessons. Clicking another editor tab leaves the selected lesson active.
 
 Checks accept LF or CRLF and one optional final newline. Other whitespace counts. After you change the starter, a mismatch shows the first differing line.
 
@@ -36,6 +36,7 @@ The footer prefers your shortcut for focusing the terminal. For example, `Esc �
 | --- | --- |
 | `h` | Jump to the lesson hint in a short pane. |
 | `a` | Open Codex guidance and ask about the current lesson. |
+| `R` (Shift+R) | Start or stop a Zed key recording for the current lesson (macOS). |
 | `n` / `N` | Open the next / previous lesson in Zed from either screen. Navigation wraps at both ends and includes completed and unfinished lessons. Your saved drafts and completion marks are preserved. |
 | `l` or `Tab` | Open or close the lesson list. Press `Enter` to open its selection. |
 | `L` (Shift+L) | Switch the course and interface language in place and save the preference. |
@@ -66,10 +67,35 @@ Start the trainer with `make` or `go run .`. Restart an older trainer to enable 
 | `daily_vim_get_progress` | Read completion counts and progress by topic. |
 | `daily_vim_reply` | Send guidance to a question using its `session_id`, `request_id` and `revision`. Repeated identical replies return the same receipt. |
 | `daily_vim_submit_attempt` | Check the specified revision, mark a correct answer complete and open the next unfinished lesson. Requires `session_id`, `lesson_id` and `revision`. |
+| `daily_vim_list_attempts` | List saved recordings by lesson, including after the trainer exits. |
+| `daily_vim_get_attempt` | Read starting/ending saved code, keymap, key counts, repeated-chord runs and data limitations. |
+| `daily_vim_get_trace` | Page through timestamped raw events using `after_seq` and `limit`. |
 
 The TUI continues checking saves automatically. Pin checks to the `lesson_id` and `revision` returned by context when inspecting a particular answer. Delayed replies stay attached to their original question; the guidance panel labels answers that refer to an earlier saved file or another lesson.
 
-MCP reads saved files and the lesson's initial cursor. Unsaved editor buffers, the live cursor, Vim mode and actual keystrokes are unavailable. The trainer shares its session through an authenticated loopback connection; its temporary credentials are stored in `.daily/.mcp-session.json` and removed on exit. The MCP process uses stdin/stdout and does not open another training session. [Codex MCP documentation](https://developers.openai.com/codex/mcp/)
+MCP reads saved files and the lesson's initial cursor. Actual key events can be supplied by the independent recorder below. Unsaved editor buffers, the live cursor and Vim mode are not directly observed. The trainer shares its session through an authenticated loopback connection; its temporary credentials are stored in `.daily/.mcp-session.json` and removed on exit. The MCP process uses stdin/stdout and does not open another training session. [Codex MCP documentation](https://developers.openai.com/codex/mcp/)
+
+## Record keys in the official Zed app (macOS, experimental)
+
+Run from the repository root:
+
+```sh
+make recorder mcp
+```
+
+This builds an independent `Daily Vim Recorder.app` under `.daily/bin/` using the system Swift compiler and updates the project MCP configuration. Go and Xcode Command Line Tools are required. Continue using the official Zed installation.
+
+Start or restart the trainer, then press uppercase `R` in its terminal. On first use, allow Daily Vim Recorder in macOS System Settings → Privacy & Security → Input Monitoring, then press `R` again. Wait for the red `● Vim` menu-bar indicator before editing. Press `R` again or choose `Stop Recording` from that menu to stop. Saving the correct answer, changing lessons, resetting or exiting also ends the attempt. Reset a completed lesson with `r` before recording it again.
+
+The scope is the **Zed process**, including its editor, search, Agent inputs and embedded terminal. Recording pauses outside Zed and resumes on return. The recorder cannot identify focus within Zed; avoid unrelated sensitive input while recording. This limitation is included in the data sent to Codex.
+
+Each attempt stores raw events, starting/ending saved code and a keymap snapshot under `.daily/recordings/<attempt_id>/`, with owner-only permissions. Git ignores these files. MCP omits events after the attempt boundary from its trace and metrics; the original log is retained for diagnosing boundary issues. If the trainer exits before finalizing metadata, MCP recovers the boundary from the helper's final event and flags the incomplete metadata; an ending snapshot may be unavailable.
+
+Ask Codex: **Review my latest recording for lesson 1, suggest simpler actions, and distinguish observations from inference.** It can inspect key-event counts, autorepeats, application pauses, mouse clicks, repeated-chord runs and paginated events. A repeated chord may be inserted text, so the counts alone do not establish inefficiency.
+
+Events are raw input delivered by macOS to Zed; `text` is the Unicode string attached to a keyboard event. Actual cursor position, Vim mode, IME commits, completions, formatting and macro expansion are unobserved. The initial cursor is a lesson hint. Mouse input, pasting, capture interruptions and incomplete writes are flagged. Alternative sequences remain suggestions until verified by replay in a matching environment.
+
+To inspect permission without starting capture, run `.daily/bin/"Daily Vim Recorder.app"/Contents/MacOS/DailyVimRecorder --check`. Recordings follow the trainer's `-dir`; use `-recorder-app` to override the recorder application path.
 
 ## Lessons and progress
 

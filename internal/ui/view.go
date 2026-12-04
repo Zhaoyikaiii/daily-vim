@@ -120,6 +120,7 @@ func (m *model) render(rows []row) string {
 
 func (m *model) footer(width int) []row {
 	b := block{width: width}
+	m.addRecordingStatus(&b)
 	if m.assistantOpen {
 		m.questionInput.Width = max(1, width-1)
 		m.questionInput.Placeholder = m.lang.T("ui.assistant.placeholder")

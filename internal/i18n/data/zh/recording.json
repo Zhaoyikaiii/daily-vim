@@ -1,0 +1,11 @@
+{
+  "ui.recording.starting": "正在启动录制器 · 等待菜单栏出现 ● Vim · 会记录 Zed 内按键，包含其内嵌终端。",
+  "ui.recording.recording": "● 正在录制第 %03d 题 · %d 次按键事件 · R 停止 · 编辑区焦点、光标与 Vim 模式未经确认",
+  "ui.recording.paused": "Ⅱ 已在 Zed 外暂停录制 · 第 %03d 题 · %d 次按键事件 · R 停止",
+  "ui.recording.stopping": "正在结束录制…",
+  "ui.recording.saved": "已保存第 %03d 题的录制 · 可以让 Codex 复盘本次操作",
+  "ui.recording.error": "录制器 · %s",
+  "ui.recording.failure.input_monitoring_required": "请在 macOS「系统设置 → 隐私与安全性 → 输入监控」允许 Daily Vim Recorder，随后按 R 重试。",
+  "ui.recording.failure.event_tap_denied": "macOS 拒绝读取 Zed 输入。请检查 Daily Vim Recorder 的输入监控权限，随后按 R 重试。",
+  "ui.recording.failure.zed_not_running": "请打开官方 Zed 并聚焦练习窗口，随后按 R 重试。"
+}

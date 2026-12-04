@@ -44,6 +44,7 @@ type model struct {
 	questionIndex  int
 	assistantError error
 	readReplies    map[int]bool
+	recordingError error
 
 	width, height int
 	color         bool
@@ -114,12 +115,24 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		msg.Respond(value, err)
 		return m, m.nextAssistant()
 	case checkTick:
+		recordChanged := false
+		if m.coach != nil && m.coach.Recorder != nil {
+			var err error
+			recordChanged, err = m.coach.Recorder.Poll()
+			if err != nil {
+				m.recordingError = err
+				recordChanged = true
+			}
+		}
 		if !m.state.Done[m.state.Index] {
 			changed, animation := m.check()
-			if changed {
+			if changed || recordChanged {
 				m.draw()
 			}
 			return m, tea.Batch(nextCheck(), animation)
+		}
+		if recordChanged {
+			m.draw()
 		}
 		return m, nextCheck()
 	case transitionTick:
@@ -174,6 +187,9 @@ func (m *model) check() (bool, tea.Cmd) {
 }
 
 func (m *model) recordPass(index int, finished bool) {
+	if m.coach != nil && m.coach.Recorder != nil && m.coach.Recorder.Status().LessonID == index+1 {
+		m.recordingError = m.coach.StopRecording("passed")
+	}
 	m.state = m.backend.State()
 	m.scroll, m.jumpToHint = 0, false
 	if finished {

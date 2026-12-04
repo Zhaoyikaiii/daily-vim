@@ -11,6 +11,7 @@ import (
 
 	"daily-vim/internal/assistant"
 	"daily-vim/internal/catalog"
+	"daily-vim/internal/recording"
 	"daily-vim/internal/training"
 	"daily-vim/internal/ui"
 	"daily-vim/internal/vimmcp"
@@ -48,13 +49,18 @@ func run(args []string) error {
 		return err
 	}
 	coach := assistant.New(s, zedkeys.LoadUser())
+	helper := opts.recorderApp
+	if helper == "" {
+		helper = filepath.Join(project, ".daily", "bin", "Daily Vim Recorder.app")
+	}
+	coach.Recorder = recording.NewManager(drafts, helper)
 	bridge, err := assistant.Listen(drafts, coach.SessionID)
 	if err != nil {
 		return err
 	}
 	initialErr := s.Open(s.State().Index)
 	err = ui.Run(s, initialErr, coach, bridge)
-	return errors.Join(err, bridge.Close())
+	return errors.Join(err, coach.Recorder.Close(), bridge.Close())
 }
 
 func main() {

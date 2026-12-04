@@ -8,6 +8,7 @@ import (
 	"strings"
 	"unicode"
 
+	"daily-vim/internal/recording"
 	"daily-vim/internal/training"
 	"daily-vim/internal/zedkeys"
 )
@@ -16,6 +17,7 @@ import (
 type Coach struct {
 	SessionID string
 	Keymap    zedkeys.Keymap
+	Recorder  *recording.Manager
 	session   *training.Session
 	hints     map[int]int
 	questions []*Question
@@ -85,6 +87,17 @@ func (c *Coach) snapshot(index int) (Context, error) {
 	if len(result.History) > 12 {
 		result.History = result.History[len(result.History)-12:]
 	}
+	if c.Recorder != nil {
+		status := c.Recorder.Status()
+		result.Recording = &status
+		attempts, err := c.Recorder.Store.List(recording.ListInput{LessonID: index + 1, Limit: 1})
+		if err != nil {
+			return Context{}, err
+		}
+		if len(attempts.Attempts) != 0 {
+			result.LatestAttemptID = attempts.Attempts[0].AttemptID
+		}
+	}
 	return result, nil
 }
 
@@ -108,6 +121,7 @@ func (c *Coach) GetContext(t Target) (Context, error) {
 	result := q.Snapshot
 	result.AlreadyReplied = q.Reply != ""
 	result.CurrentLessonID = current.CurrentLessonID
+	result.Recording = current.Recording
 	result.Stale = current.Revision != result.Revision || current.CurrentLessonID != result.LessonID
 	return result, nil
 }
@@ -270,3 +284,28 @@ func (c *Coach) Submit(input CheckInput) (Submission, error) {
 }
 
 func (c *Coach) Questions() []*Question { return c.questions }
+
+func (c *Coach) StartRecording() (recording.Status, error) {
+	if c.Recorder == nil {
+		return recording.Status{}, errors.New("recording is not enabled; start the trainer and run make recorder")
+	}
+	index := c.session.State().Index
+	answer, err := c.session.Inspect(index)
+	if err != nil {
+		return recording.Status{}, err
+	}
+	lesson := c.session.Lessons()[index]
+	attempt := recording.Attempt{
+		SessionID: c.SessionID, LessonID: index + 1, Title: lesson.Title, Topic: lesson.Topic, Language: c.session.Language().Locale,
+		ExpectedCursor: recording.Cursor{Line: lesson.Line, Column: lesson.Column}, Start: answer,
+		SuggestedKeys: lesson.Keys, StarterCode: lesson.Start, Keymap: c.Keymap.Overview(),
+	}
+	return c.Recorder.Start(attempt, lesson.Goal)
+}
+
+func (c *Coach) StopRecording(reason string) error {
+	if c.Recorder == nil {
+		return nil
+	}
+	return c.Recorder.Stop(reason)
+}

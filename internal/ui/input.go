@@ -19,6 +19,8 @@ func (m *model) handleKey(key string) tea.Cmd {
 		m.openLesson((m.state.Index + len(m.lessons) - 1) % len(m.lessons))
 	case key == "q":
 		return tea.Quit
+	case key == "R" && m.coach != nil:
+		m.toggleRecording()
 	case key == "a" && m.coach != nil:
 		m.assistantOpen, m.scroll = true, 0
 		m.questionIndex = len(m.coach.Questions()) - 1
@@ -54,6 +56,9 @@ func (m *model) practiceKey(key string) {
 	case "e":
 		m.openLesson(m.state.Index)
 	case "r":
+		if m.coach != nil {
+			m.recordingError = m.coach.StopRecording("reset")
+		}
 		m.action(m.backend.Reset(), "ui.status.reset")
 	case "esc":
 		m.scroll = 0
@@ -72,6 +77,9 @@ func (m *model) openList() {
 }
 
 func (m *model) openLesson(index int) {
+	if m.coach != nil {
+		m.recordingError = m.coach.StopRecording("lesson_changed")
+	}
 	m.action(m.backend.Open(index), "ui.status.opened")
 	m.browsing, m.number = false, ""
 }
