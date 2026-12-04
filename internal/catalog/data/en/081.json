@@ -58,10 +58,10 @@
   {
     "id": 88,
     "topic": "Recording and replaying macros",
-    "title": "Record a search in a macro",
+    "title": "Replay an edit at search matches",
     "task": "Change all three \"legacy\" strings to \"compat\", preserving the other codec names.",
-    "practice": "Record /legacy and Enter before ciw so each replay finds the next matching word.",
-    "hint": "Begin each iteration by searching for legacy, then change the word. The next search starts from the edit."
+    "practice": "Search once before recording. Inside the macro, n finds the next match and . repeats the edit.",
+    "hint": "Find the first legacy with /legacy and Enter. Change it with ciwcompat<Esc>. Record n. in register a for the second match, then use @a for the third."
   },
   {
     "id": 89,

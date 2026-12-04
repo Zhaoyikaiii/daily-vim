@@ -59,7 +59,7 @@
     "id": 88,
     "line": 3,
     "column": 1,
-    "keys": "qa/legacy<Enter>ciwcompat<Esc>q2@a",
+    "keys": "/legacy<Enter>ciwcompat<Esc>qan.q@a",
     "start": "package practice\n\nvar codecs = []string{\n\t\"legacy\", \"binary\",\n\t\"native\",\n\t\"text\", \"legacy\",\n\t\"legacy\",\n}\n",
     "goal": "package practice\n\nvar codecs = []string{\n\t\"compat\", \"binary\",\n\t\"native\",\n\t\"text\", \"compat\",\n\t\"compat\",\n}\n"
   },

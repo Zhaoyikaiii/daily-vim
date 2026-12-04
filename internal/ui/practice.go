@@ -23,6 +23,7 @@ func (m *model) practiceRows(width int, docked bool) []row {
 	guide, focus := m.guidance(width, lesson, false)
 	keys := block{width: width}
 	m.addKeys(&keys, lesson.Keys, false)
+	m.addKeymapHints(&keys, lesson)
 	guide.rows = append(keys.rows, guide.rows...)
 	focus += len(keys.rows)
 	if !docked {
@@ -50,6 +51,7 @@ func (m *model) sideBySide(title []row, lesson Lesson, width int, docked bool) [
 		goal.rows = append(goal.rows, row{})
 	}
 	m.addKeys(&goal, lesson.Keys, m.pageSize >= 8)
+	m.addKeymapHints(&goal, lesson)
 	guide, focus := m.guidance(rightWidth, lesson, true)
 	if !docked {
 		status := m.practiceStatus()

@@ -8,7 +8,7 @@ import (
 	"path"
 )
 
-//go:embed data/*/*.json
+//go:embed data/*/*.json data/bindings.json
 var resources embed.FS
 
 // Lesson includes an initial cursor position, measured in 1-based characters.
@@ -17,6 +17,13 @@ type Lesson struct {
 	Practice, Hint, Keys string
 	Start, Goal          string
 	Line, Column         int
+	KeyChecks            []KeyCheck
+}
+
+// KeyCheck describes a personal Zed binding that changes this lesson's solution.
+// The alternative is a complete sequence from the lesson's starting cursor.
+type KeyCheck struct {
+	Key, Action, Alternative string
 }
 
 type exercise struct {
@@ -29,16 +36,16 @@ type description struct {
 	Title, Topic, Task, Practice, Hint string
 }
 
-func readGroup[T any](name string) ([]T, error) {
+func readJSON[T any](name string) (T, error) {
+	var value T
 	data, err := resources.ReadFile(name)
 	if err != nil {
-		return nil, err
+		return value, err
 	}
-	var items []T
-	if err := json.Unmarshal(data, &items); err != nil {
-		return nil, fmt.Errorf("%s: %w", name, err)
+	if err := json.Unmarshal(data, &value); err != nil {
+		return value, fmt.Errorf("%s: %w", name, err)
 	}
-	return items, nil
+	return value, nil
 }
 
 // Load pairs locale-independent Go buffers with descriptions in course order.
@@ -55,15 +62,25 @@ func Load(locale string) ([]Lesson, error) {
 		}
 		lessons = append(lessons, group...)
 	}
+	bindings, err := readJSON[map[int][]KeyCheck]("data/bindings.json")
+	if err != nil {
+		return nil, err
+	}
+	for id, checks := range bindings {
+		if id < 1 || id > len(lessons) {
+			return nil, fmt.Errorf("data/bindings.json: unknown lesson %d", id)
+		}
+		lessons[id-1].KeyChecks = checks
+	}
 	return lessons, nil
 }
 
 func loadGroup(name, locale string, firstID int) ([]Lesson, error) {
-	cases, err := readGroup[exercise](name)
+	cases, err := readJSON[[]exercise](name)
 	if err != nil {
 		return nil, err
 	}
-	texts, err := readGroup[description](path.Join("data", locale, path.Base(name)))
+	texts, err := readJSON[[]description](path.Join("data", locale, path.Base(name)))
 	if err != nil {
 		return nil, err
 	}

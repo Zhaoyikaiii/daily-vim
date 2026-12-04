@@ -1,0 +1,21 @@
+{
+  "9":   [{"key": "s", "action": "vim::PushSneak", "alternative": "im<Esc>"}],
+  "10":  [{"key": "c c", "action": "editor::ToggleComments", "alternative": "Cleft > 0<Esc>"}],
+  "12":  [{"key": "b", "action": "vim::PreviousSubwordStart", "alternative": "BrM"}],
+  "17":  [{"key": "g g", "action": "git_panel::ToggleFocus", "alternative": "1G2j$r2"}],
+  "31":  [{"key": "/", "action": "buffer_search::Deploy", "alternative": "G$?endpoint<Enter>cwhealthPath<Esc>"}],
+  "38":  [{"key": "/", "action": "buffer_search::Deploy", "alternative": "G$?queued<Enter>cwready<Esc>"}],
+  "57":  [{"key": "ctrl-v", "action": "editor::Paste", "alternative": "<Ctrl-q>2jI// <Esc>"}],
+  "58":  [{"key": "ctrl-v", "action": "editor::Paste", "alternative": "<Ctrl-q>2j2ld"}],
+  "59":  [{"key": "ctrl-v", "action": "editor::Paste", "alternative": "<Ctrl-q>2jr-"}],
+  "60":  [{"key": "ctrl-v", "action": "editor::Paste", "alternative": "<Ctrl-q>2jA_ms<Esc>"}],
+  "61":  [{"key": "/", "action": "buffer_search::Deploy", "alternative": "G?reject<Enter>ciwdenied<Esc>"}],
+  "76":  [{"key": "/", "action": "buffer_search::Deploy", "alternative": "\"ayiwG$?MISSING<Enter>viw\"ap"}],
+  "78":  [{"key": "/", "action": "buffer_search::Deploy", "alternative": "maG?audit<Enter>yy'ap"}],
+  "80":  [{"key": "/", "action": "buffer_search::Deploy", "alternative": "ciwcontinue<Esc>G?discard<Enter>."}],
+  "88":  [{"key": "/", "action": "buffer_search::Deploy", "alternative": "G?legacy<Enter>ciwcompat<Esc>qan.q@a"}],
+  "95":  [{"key": "/", "action": "buffer_search::Deploy", "alternative": ":%s/capacity/limit/g<Enter>4Gdd"}],
+  "97":  [{"key": "/", "action": "buffer_search::Deploy", "alternative": "2ddfOciwID<Esc>"}],
+  "99":  [{"key": "/", "action": "buffer_search::Deploy", "alternative": "i!<Esc>5G^f\"lciwretry<Esc>7G^f\"lciwdone<Esc>"}],
+  "100": [{"key": "/", "action": "buffer_search::Deploy", "alternative": "ciwtotalBytes<Esc>:%s/size/bytes/g<Enter>10Gdd"}]
+}

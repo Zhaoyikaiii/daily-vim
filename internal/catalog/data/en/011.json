@@ -3,7 +3,7 @@
     "id": 11,
     "topic": "Word and line motions",
     "title": "Jump to the next word",
-    "task": "Change the return expression to !stale so fresh accepts only fresh data.",
+    "task": "Make fresh return !stale so it reports true when the data is fresh.",
     "practice": "Press w to reach the next word, then i to insert before it.",
     "hint": "w moves to the next word. Use i there to insert the negation operator."
   },

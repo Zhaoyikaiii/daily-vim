@@ -9,6 +9,7 @@ import (
 	"daily-vim/internal/catalog"
 	"daily-vim/internal/i18n"
 	"daily-vim/internal/training"
+	"daily-vim/internal/zedkeys"
 
 	tea "github.com/charmbracelet/bubbletea"
 )
@@ -32,6 +33,7 @@ type model struct {
 	lessons []Lesson
 	state   State
 	lang    i18n.Bundle
+	keymap  zedkeys.Keymap
 
 	width, height int
 	color         bool
@@ -59,7 +61,7 @@ type notice struct {
 
 func Run(b Backend, initialErr error) error {
 	lang := b.Language()
-	m := &model{backend: b, lessons: b.Lessons(), state: b.State(), lang: lang, problem: initialErr, width: 80, height: 24}
+	m := &model{backend: b, lessons: b.Lessons(), state: b.State(), lang: lang, keymap: zedkeys.LoadUser(), problem: initialErr, width: 80, height: 24}
 	if m.state.Index < 0 || m.state.Index >= len(m.lessons) || len(m.state.Done) != len(m.lessons) {
 		return errors.New(lang.T("ui.error.progress"))
 	}

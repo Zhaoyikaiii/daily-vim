@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"testing"
 	"time"
@@ -80,7 +81,7 @@ func TestLanguageSwitchPreservesDraftAndLocalizesFeedback(t *testing.T) {
 		t.Fatal(err)
 	}
 	after := s.State()
-	if before.Index != after.Index || !slices.Equal(before.Done, after.Done) || s.Lessons()[1] != zh[1] {
+	if before.Index != after.Index || !slices.Equal(before.Done, after.Done) || !reflect.DeepEqual(s.Lessons()[1], zh[1]) {
 		t.Fatal("the language switch changed progress or left the exercise in English")
 	}
 	if s.Feedback() != s.lang.T("check.difference", 3) || !slices.Equal(opened, []string{"en", "en"}) {
@@ -113,7 +114,7 @@ func TestLanguageSaveFailureKeepsDisplayedCourse(t *testing.T) {
 		t.Fatal(err)
 	}
 	original := s.Lessons()[0]
-	if err := s.SetLanguage("zh"); err == nil || s.Language().Locale != "en" || s.Lessons()[0] != original {
+	if err := s.SetLanguage("zh"); err == nil || s.Language().Locale != "en" || !reflect.DeepEqual(s.Lessons()[0], original) {
 		t.Fatal("failed preference write changed the active language or course", err)
 	}
 }

@@ -93,7 +93,7 @@ func TestEditorFocusHintStaysVisible(t *testing.T) {
 		for _, key := range []rune{'L', 'l', 'L', 'l'} {
 			press(m, key)
 			lines := renderAtSize(t, m, size.width, size.height)
-			want := m.lang.T(size.resource)
+			want := m.lang.T(size.resource, "Ctrl+W → ↓")
 			if !strings.Contains(want, "Ctrl+W") || !strings.Contains(want, "↓") {
 				t.Fatalf("missing editor key sequence in %q", want)
 			}

@@ -27,7 +27,7 @@
     "id": 24,
     "topic": "Operators and text objects",
     "title": "Change to the end of the line",
-    "task": "Make full include the boundary by returning count >= limit.",
+    "task": "Make full return true when count reaches or exceeds limit. Change < to >=.",
     "practice": "Press uppercase C to replace everything from the cursor through the end of the line.",
     "hint": "With the cursor on <, uppercase C replaces the rest of the line."
   },

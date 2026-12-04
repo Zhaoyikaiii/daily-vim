@@ -27,7 +27,7 @@
     "id": 24,
     "topic": "组合 · 操作符与文本对象",
     "title": "从表达式改到行尾",
-    "task": "为了包含边界，将返回值改为 count >= limit。",
+    "task": "让 full 在 count 达到或超过 limit 时返回 true。把 < 改为 >=。",
     "practice": "按大写 C 改写光标到行尾的内容，按 Esc 结束输入。",
     "hint": "光标在 < 上，大写 C 会替换到行尾。"
   },

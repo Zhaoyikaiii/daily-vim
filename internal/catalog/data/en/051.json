@@ -3,7 +3,7 @@
     "id": 51,
     "topic": "Visual selections and blocks",
     "title": "Capitalize an environment key",
-    "task": "Change the eight characters inside the string app_port to APP_PORT.",
+    "task": "Uppercase the letters in app_port so the string reads APP_PORT.",
     "practice": "Select a quoted value with vi\", then press U to uppercase it.",
     "hint": "Inside app_port, press vi\" to select the value, then uppercase it with U."
   },

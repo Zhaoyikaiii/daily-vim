@@ -148,15 +148,6 @@ func (m *model) footer(width int) []row {
 	return b.rows
 }
 
-func (m *model) terminalFocusHint(width int) row {
-	for _, key := range []string{"ui.focus.terminal", "ui.focus.terminalShort"} {
-		if hint := m.lang.T(key); ansi.StringWidth(hint) <= width {
-			return row{hint, guideStyle}
-		}
-	}
-	return row{m.lang.T("ui.focus.terminalTiny"), guideStyle}
-}
-
 func alignEnds(left, right string, width int) string {
 	gap := width - ansi.StringWidth(left) - ansi.StringWidth(right)
 	return left + strings.Repeat(" ", max(1, gap)) + right

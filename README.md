@@ -26,7 +26,9 @@ Checks accept LF or CRLF and one optional final newline. Other whitespace counts
 
 ## Terminal controls
 
-When the trainer is in the pane directly below the Go editor, press `Esc` for Normal mode, press `Ctrl+W`, release both keys, then press `↓` to focus the terminal. You can now use the trainer shortcuts below. [Zed Vim keymap](https://github.com/zed-industries/zed/blob/main/assets/keymaps/vim.json)
+Lessons use Zed's default Vim bindings. At startup the trainer reads the current user's `keymap.json` (Windows: `%APPDATA%\Zed\keymap.json`, macOS/Linux: usually `~/.config/zed/keymap.json`). For recognized Normal-mode conflicts, the lesson explains the configured action and shows an alternative sequence. Restart the trainer after editing your bindings. [Zed key bindings](https://zed.dev/docs/key-bindings)
+
+The footer prefers your shortcut for focusing the terminal. For example, `Esc → g → t` means press Esc in the editor, then g, then t. With default bindings and the terminal immediately below the editor, press `Esc`, press `Ctrl+W`, release both keys, then press `↓`. Once the terminal has focus, the trainer accepts the shortcuts below.
 
 | Key | Action |
 | --- | --- |
@@ -45,5 +47,7 @@ When the trainer is in the pane directly below the Go editor, press `Esc` for No
 Every ten lessons introduces a new topic, from modes, motions and text objects through search, line editing, visual blocks, substitutions, registers and macros to Go refactoring.
 
 The [embedded case files](internal/catalog/data/cases/) contain the starter, target, starting cursor and suggested keys. Each lesson has an [English](internal/catalog/data/en/) and a [Chinese](internal/catalog/data/zh/) description. To add a lesson, append the next consecutive ID in all three sets and run `go test ./...` from the repository root.
+
+When `nvim` is available, the tests replay the standard keys and each recorded alternative on a temporary copy of the lesson and compare the resulting buffer with its goal.
 
 Each lesson keeps its own saved draft under `.daily/`. Ent and a pure-Go SQLite driver store the selected lesson number and completed lesson IDs in `.daily/progress.sqlite`. You can return to an unfinished draft from the list, or reset a completed lesson to practice it again.

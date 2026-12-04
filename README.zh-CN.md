@@ -26,7 +26,9 @@
 
 ## 终端快捷键
 
-当训练终端紧邻 Go 编辑区下方时，在编辑区按 `Esc` 回到普通模式，按 `Ctrl+W`，松开两个键，再按方向键 `↓`。焦点回到终端后，就可以使用下面的训练快捷键。[Zed 默认 Vim 键位](https://github.com/zed-industries/zed/blob/main/assets/keymaps/vim.json)
+题目使用 Zed 默认 Vim 键位。训练器启动时会读取当前用户的 `keymap.json`（Windows 为 `%APPDATA%\Zed\keymap.json`，macOS/Linux 通常为 `~/.config/zed/keymap.json`）。遇到题库已知的普通模式键位冲突时，题目旁会说明该键在你的配置里做什么，并显示替代按法。修改键位后重启训练器即可刷新提示。[Zed 键位配置](https://zed.dev/docs/key-bindings)
+
+底部优先显示你为「切换终端焦点」绑定的快捷键。例如 `Esc → g → t` 表示在编辑区按 Esc，再依次按 g 和 t。使用默认键位时，如果训练终端紧邻编辑区下方，按 `Esc`、`Ctrl+W`，松开后按 `↓`。焦点回到终端后，就可以使用下面的训练快捷键。
 
 | 按键 | 用途 |
 | --- | --- |
@@ -45,5 +47,7 @@
 每 10 题进入一个新阶段，从模式切换、移动和文本对象开始，逐步练习搜索、行编辑、可视块、范围替换、寄存器和宏，最后用于 Go 代码重构。
 
 [内嵌题库](internal/catalog/data/cases/)保存起始代码、目标代码、光标起点和参考按键。题目说明分别存放在[英文目录](internal/catalog/data/en/)和[中文目录](internal/catalog/data/zh/)。新增练习时，在这三组数据末尾追加同一个连续编号，然后从仓库根目录运行 `go test ./...`。
+
+如果系统能找到 `nvim`，测试会在临时文件中逐题回放标准按键和已收录的替代按法，检查编辑结果是否与目标代码一致。
 
 每道题在 `.daily/` 下保留独立草稿。训练器通过 Ent 和纯 Go 的 SQLite 驱动，将当前题号和已完成的题号存入 `.daily/progress.sqlite`。从题目列表可以继续之前的草稿，也可以选中已完成的题并重置后再练一次。

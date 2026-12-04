@@ -43,7 +43,7 @@
     "id": 66,
     "topic": "搜索与范围替换",
     "title": "只迁移两条线路",
-    "task": "把数组头两项的 edge 改成 core，第三项保留 edge。",
+    "task": "把切片前两项的 edge 改成 core，第三项保留 edge。",
     "practice": "用 :4,5s/edge/core/g 把替换限制在第 4 至 5 行。",
     "hint": "edge-a 和 edge-b 分别在第 4、5 行。用 :4,5s 开始替换命令。"
   },

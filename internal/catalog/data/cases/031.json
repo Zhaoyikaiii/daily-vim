@@ -3,7 +3,7 @@
     "id": 31,
     "line": 3,
     "column": 7,
-    "keys": "/endpoint<CR>cwhealthPath<Esc>",
+    "keys": "/endpoint<Enter>cwhealthPath<Esc>",
     "start": "package practice\n\nconst prefix = \"/v1\"\n\nconst endpoint = \"/health\"\n",
     "goal": "package practice\n\nconst prefix = \"/v1\"\n\nconst healthPath = \"/health\"\n"
   },
@@ -11,7 +11,7 @@
     "id": 32,
     "line": 5,
     "column": 7,
-    "keys": "?jitter<CR>$r4",
+    "keys": "?jitter<Enter>$r4",
     "start": "package practice\n\nconst jitter = 2\n\nconst timeout = 30\n",
     "goal": "package practice\n\nconst jitter = 4\n\nconst timeout = 30\n"
   },
@@ -59,7 +59,7 @@
     "id": 38,
     "line": 3,
     "column": 7,
-    "keys": "/queued<CR>ncwready<Esc>",
+    "keys": "/queued<Enter>ncwready<Esc>",
     "start": "package practice\n\nconst pending = \"queued\"\nconst active = \"queued\"\n",
     "goal": "package practice\n\nconst pending = \"queued\"\nconst active = \"ready\"\n"
   },
