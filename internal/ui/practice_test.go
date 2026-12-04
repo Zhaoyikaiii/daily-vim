@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"daily-vim/internal/catalog"
+
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/ansi"
 )
@@ -12,12 +14,12 @@ func TestTaskStaysVisibleAcrossPanelsAndScroll(t *testing.T) {
 	m, _ := newTestModel(t, "en", 3)
 	m.lessons[0] = Lesson{
 		Title: "Edit a path", Task: "Remove the extra slash.", Topic: "Small edits",
-		Hint: "Use x.", Keys: "x", Goal: strings.Repeat("// path\n", 20),
+		Hint: "Use x. " + strings.Repeat("Delete the character. ", 20), Keys: "x",
 	}
 	m.lessons[1] = Lesson{Title: "Fix a port", Task: "Set the port to 80.", Topic: "Small edits"}
 	m.lessons[2] = Lesson{Title: "Rename a field", Task: "Rename size to bytes.", Topic: "Word motions"}
 	m.Update(tea.WindowSizeMsg{Width: 38, Height: 9})
-	for _, key := range []rune{'h', 'a', 'g', 'j', 'j'} {
+	for _, key := range []rune{'a', 'h', 'j', 'j'} {
 		press(m, key)
 		if !strings.Contains(m.View(), "What to do · Remove the extra slash.") {
 			t.Fatalf("task vanished after %q:\n%s", key, m.View())
@@ -27,7 +29,7 @@ func TestTaskStaysVisibleAcrossPanelsAndScroll(t *testing.T) {
 		}
 	}
 	if m.scroll == 0 {
-		t.Fatal("the preview did not scroll")
+		t.Fatal("the hint did not scroll")
 	}
 	press(m, '2')
 	m.Update(tea.KeyMsg{Type: tea.KeyEnter})
@@ -40,6 +42,43 @@ func TestTaskStaysVisibleAcrossPanelsAndScroll(t *testing.T) {
 	}
 	if !strings.Contains(m.View(), "Lesson 002 passed") || !strings.Contains(m.View(), "Stage 2/2") {
 		t.Fatal("stage or pass status did not advance", m.View())
+	}
+}
+
+func TestRealExercisesShowTasksWithoutCodePreviews(t *testing.T) {
+	for _, locale := range []string{"en", "zh"} {
+		t.Run(locale, func(t *testing.T) {
+			lessons, err := catalog.Load(locale)
+			if err != nil {
+				t.Fatal(err)
+			}
+			m, _ := newTestModel(t, locale, len(lessons))
+			m.lessons = lessons
+			m.Update(tea.WindowSizeMsg{Width: 160, Height: 24})
+			for i, lesson := range lessons[:2] {
+				if i > 0 {
+					m.Update(checkTick{})
+				}
+				if !strings.Contains(m.View(), lesson.Task) {
+					t.Fatalf("missing current %s task for lesson %d", locale, i+1)
+				}
+				initial := m.View()
+				press(m, 'g')
+				if m.View() != initial {
+					t.Fatal("g changed the exercise view")
+				}
+				for _, key := range []rune{'g', 'h', 'a'} {
+					press(m, key)
+					for _, source := range []string{lesson.Start, lesson.Goal} {
+						for _, line := range strings.Split(strings.TrimSpace(source), "\n") {
+							if line != "" && strings.Contains(m.View(), line) {
+								t.Fatalf("unexpected code line %q after pressing %c", line, key)
+							}
+						}
+					}
+				}
+			}
+		})
 	}
 }
 

@@ -6,11 +6,13 @@
 
 ## 开始练习
 
-安装 Go 1.24 或更高版本，确保终端可以运行 `zed`。如果尚未开启 Vim 模式，在 Zed 命令面板运行 `workspace: toggle vim mode`。[Zed Vim 模式文档](https://zed.dev/docs/vim)
+安装 Go 1.24 或更高版本和 Zed。如果尚未开启 Vim 模式，在 Zed 命令面板运行 `workspace: toggle vim mode`。[Zed Vim 模式文档](https://zed.dev/docs/vim)
 
 打开普通终端或 Zed 内置终端，进入仓库根目录。使用 GNU Make 时，运行 `make`（也可以用 `make run`）启动默认英文版，运行 `make run ARGS="-lang zh"` 启动中文版。如果没有 GNU Make，可用 `go run .` 或 `go run . -lang zh`。两种语言共用进度。
 
-练习时保持终端打开。在终端训练器里看本题任务、按需查看提示和目标代码，在 Zed 里编辑并保存 Go 文件。训练器检查保存结果，通过后记录进度，并在 Zed 打开下一题。
+在 Windows 上，训练器先从 `PATH` 查找 `zed`，再到当前用户和系统的常规 Zed 安装目录查找 `bin\Zed.exe`。如果 Zed 装在其他位置，可在 PowerShell 运行 `go run . -zed "C:\path with spaces\Zed\bin\Zed.exe"`，把引号内的路径换成实际路径。如果旧版训练器仍在运行，在它的终端按 `q` 退出，再运行 `make`。
+
+练习时保持终端打开。训练器默认用你选择的语言说明本题要改什么，并显示本题状态和已完成题数。在 Zed 中编辑并保存 Go 文件。训练器检查保存结果，通过后记录进度，并在 Zed 打开下一题。
 
 ## 动手做第一题
 
@@ -28,7 +30,7 @@
 
 | 按键 | 用途 |
 | --- | --- |
-| `h` / `a` / `g` | 查看提示、一种参考按法或目标代码，再按一次收起。 |
+| `h` / `a` | 按 `h` 查看文字提示，按 `a` 查看一种参考按法。再按同一个键收起。 |
 | `l` 或 `Tab` | 打开或关闭题目列表，按回车打开选中的题。 |
 | 数字 + 回车 | 按编号跳题，在训练页也可以直接输入。 |
 | `j` / `k` 或上下键 | 滚动内容或移动选中项。`PgDn` / `PgUp` 用于翻页。 |

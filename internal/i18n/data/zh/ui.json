@@ -12,12 +12,10 @@
   "ui.list.navigation": "数字 定位   j/k 选择   PgUp/PgDn 翻页",
   "ui.list.actions": "Enter 打开   Esc 返回   q 退出",
   "ui.list.current": "当前",
-  "ui.practice.details": "h 提示   a 参考按键   g 目标代码   j/k 滚动",
+  "ui.practice.details": "h 提示   a 参考按键   j/k 滚动",
   "ui.practice.actions": "l 题库   e 打开 Zed   r 重置   q 退出",
   "ui.practice.hint": "提示",
   "ui.practice.answer": "一种参考按法",
-  "ui.practice.goal": "目标代码",
-  "ui.practice.start": "起始代码  ·  光标在第 %d 行，第 %d 列",
   "ui.practice.replay": "本题已通过。按 r 可从起始代码再练一次。",
   "ui.header.count": "%d/%d 已通过",
   "ui.status.waiting": "等待保存 · 在 Zed 按 Esc，输入 :w，再按回车。",
@@ -25,5 +23,5 @@
   "ui.status.mismatch": "已检查 · %s",
   "ui.practice.task": "本题任务 · %s",
   "ui.practice.stage": "第 %d/%d 阶段 · %s",
-  "ui.practice.compactKeys": "h 提示  a 按键  g 目标  l 题库  q 退出"
+  "ui.practice.compactKeys": "h 提示  a 按键  l 题库  q 退出"
 }

@@ -33,14 +33,12 @@ func (m *model) practiceKey(key string) {
 		m.togglePanel(hint)
 	case "a":
 		m.togglePanel(answer)
-	case "g":
-		m.togglePanel(goalCode)
 	case "e":
 		m.action(m.backend.Open(m.state.Index), "ui.status.opened")
 	case "r":
 		m.confirmReset = true
 	case "esc":
-		m.panel, m.scroll = startCode, 0
+		m.panel, m.scroll = taskOnly, 0
 	default:
 		if isDigit(key) {
 			m.openList()
@@ -53,7 +51,7 @@ func (m *model) practiceKey(key string) {
 
 func (m *model) togglePanel(next panel) {
 	if m.panel == next {
-		next = startCode
+		next = taskOnly
 	}
 	m.panel, m.scroll = next, 0
 }
@@ -65,7 +63,7 @@ func (m *model) openList() {
 func (m *model) moveBy(key string) int {
 	page := m.pageSize
 	if !m.browsing {
-		page = max(1, m.previewSize)
+		page = max(1, m.detailSize)
 	}
 	switch key {
 	case "down", "j":

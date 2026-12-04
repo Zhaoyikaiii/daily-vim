@@ -12,12 +12,10 @@
   "ui.list.navigation": "0–9 jump   j/k select   PgUp/PgDn page",
   "ui.list.actions": "Enter open   Esc back   q quit",
   "ui.list.current": "current",
-  "ui.practice.details": "h hint   a solution   g target   j/k scroll",
+  "ui.practice.details": "h hint   a keys   j/k scroll",
   "ui.practice.actions": "l lessons   e open in Zed   r reset   q quit",
   "ui.practice.hint": "Hint",
   "ui.practice.answer": "One possible key sequence",
-  "ui.practice.goal": "Target code",
-  "ui.practice.start": "Starting code  ·  Cursor at line %d, column %d",
   "ui.practice.replay": "Passed. Press r to try again from the starting code.",
   "ui.header.count": "%d/%d passed",
   "ui.status.waiting": "Waiting for a save · In Zed, press Esc, type :w and press Enter.",
@@ -25,5 +23,5 @@
   "ui.status.mismatch": "Checked · %s",
   "ui.practice.task": "What to do · %s",
   "ui.practice.stage": "Stage %d/%d · %s",
-  "ui.practice.compactKeys": "h hint  a keys  g goal  l list  q quit"
+  "ui.practice.compactKeys": "h hint  a keys  l list  q quit"
 }

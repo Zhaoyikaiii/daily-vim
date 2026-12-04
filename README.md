@@ -6,11 +6,13 @@ Learn Vim in Zed with 100 Go editing exercises. The terminal gives you a task. E
 
 ## Start training
 
-Install Go 1.24 or later and put the Zed CLI (`zed`) on your PATH. In Zed's command palette, run `workspace: toggle vim mode` if Vim mode is off. [Zed Vim mode guide](https://zed.dev/docs/vim)
+Install Go 1.24 or later and Zed. In Zed's command palette, run `workspace: toggle vim mode` if Vim mode is off. [Zed Vim mode guide](https://zed.dev/docs/vim)
 
 Open a regular terminal or Zed’s integrated terminal at the repository root. With GNU Make, run `make` (or `make run`) to start in English, or `make run ARGS="-lang zh"` for Chinese. Without GNU Make, use `go run .` or `go run . -lang zh`. Both languages share your progress.
 
-Keep the terminal open. Its trainer shows the current task, offers hints and target code, and checks your saved work. Edit and save the Go file in Zed. After a pass, the trainer records your progress and opens the next lesson in Zed.
+On Windows, the trainer looks for `zed` on `PATH` first, then for `bin\Zed.exe` under standard per-user and system-wide Zed installations. For a custom install, run `go run . -zed "C:\path with spaces\Zed\bin\Zed.exe"` in PowerShell, using your actual path. If an older trainer is running, press `q` in its terminal and restart it with `make`.
+
+Keep the terminal open. By default it shows what to change in your chosen language, the lesson’s status and how many lessons you’ve completed. Edit the Go file in Zed and save it. The trainer checks your work, records a pass and opens the next lesson in Zed.
 
 ## Try lesson 001
 
@@ -28,7 +30,7 @@ Focus the terminal for these keys. Focus the Go file for Vim commands.
 
 | Key | Action |
 | --- | --- |
-| `h` / `a` / `g` | Toggle a hint, one suggested key sequence, or the target code. |
+| `h` / `a` | Show a written hint (`h`) or a suggested key sequence (`a`). Press the same key again to hide it. |
 | `l` or `Tab` | Open or close the lesson list. Press `Enter` to open its selection. |
 | Number, then `Enter` | Go directly to a lesson, including from the practice screen. |
 | `j` / `k`, `↓` / `↑` | Scroll or move the selection. Use `PgDn` / `PgUp` to move by a page. |

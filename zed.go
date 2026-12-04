@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"os/exec"
 	"strings"
 	"time"
@@ -18,14 +19,21 @@ import (
 func zedOpener(binary, project string, lang i18n.Bundle) training.OpenFile {
 	projectReady := false
 	return func(path string, line, column int) error {
+		cli, err := resolveZedCLI(binary)
+		if err != nil {
+			if errors.Is(err, exec.ErrNotFound) || errors.Is(err, os.ErrNotExist) {
+				return errors.New(lang.T("zed.missing", binary))
+			}
+			return errors.New(lang.T("zed.failed", err))
+		}
 		if !projectReady {
-			if err := runZed(binary, lang, project); err != nil {
+			if err := runZed(cli, lang, project); err != nil {
 				return err
 			}
 			projectReady = true
 		}
 		target := fmt.Sprintf("%s:%d:%d", path, line, column)
-		return runZed(binary, lang, "--add", project, target)
+		return runZed(cli, lang, "--add", project, target)
 	}
 }
 
@@ -40,8 +48,6 @@ func runZed(binary string, lang i18n.Bundle, args ...string) error {
 	switch {
 	case err == nil:
 		return nil
-	case errors.Is(err, exec.ErrNotFound):
-		return errors.New(lang.T("zed.missing", binary))
 	case ctx.Err() != nil:
 		return errors.New(lang.T("zed.timeout"))
 	default:

@@ -56,7 +56,7 @@ func (m *model) draw() {
 	} else {
 		rows = append(rows, m.practiceRows()...)
 	}
-	for len(rows) < m.height-len(footer) {
+	if len(rows)+len(footer) < m.height {
 		rows = append(rows, row{})
 	}
 	rows = append(rows, footer...)

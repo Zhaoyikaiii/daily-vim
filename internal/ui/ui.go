@@ -28,10 +28,9 @@ type Backend interface {
 type panel int
 
 const (
-	startCode panel = iota
+	taskOnly panel = iota
 	hint
 	answer
-	goalCode
 )
 
 type model struct {
@@ -50,7 +49,7 @@ type model struct {
 	scroll        int
 	maxScroll     int
 	pageSize      int
-	previewSize   int
+	detailSize    int
 
 	notice   string
 	problem  string
@@ -128,7 +127,7 @@ func (m *model) check() bool {
 
 func (m *model) recordPass(index int, finished bool) {
 	m.state = m.backend.State()
-	m.scroll, m.panel, m.problem = 0, startCode, ""
+	m.scroll, m.panel, m.problem = 0, taskOnly, ""
 	if finished {
 		m.notice = m.lang.T("ui.status.finished")
 		return
@@ -138,7 +137,7 @@ func (m *model) recordPass(index int, finished bool) {
 
 func (m *model) action(err error, successKey string) {
 	m.state = m.backend.State() // A launch error can occur after the lesson was switched on disk.
-	m.scroll, m.panel = 0, startCode
+	m.scroll, m.panel = 0, taskOnly
 	m.feedback, m.notice, m.problem, m.checkErr = m.backend.Feedback(), "", "", ""
 	if err != nil {
 		m.problem = err.Error()

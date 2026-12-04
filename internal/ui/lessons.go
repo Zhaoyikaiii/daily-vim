@@ -1,11 +1,6 @@
 package ui
 
-import (
-	"fmt"
-	"strings"
-
-	"github.com/charmbracelet/x/ansi"
-)
+import "fmt"
 
 func (m *model) listRows() []row {
 	top := (m.selection / m.pageSize) * m.pageSize
@@ -38,14 +33,20 @@ func (m *model) practiceRows() []row {
 	task := block{width: m.width}
 	task.rows = append(task.rows, row{fmt.Sprintf("%03d  %s", m.state.Index+1, plainText(lesson.Title)), titleStyle})
 	task.add(m.lang.T("ui.practice.task", lesson.Task), "1")
-	preview := block{width: m.width}
-	m.lessonPanel(&preview, lesson)
-	return m.layoutPractice(task.rows, preview.rows)
+	details := block{width: m.width}
+	switch m.panel {
+	case hint:
+		details.add(m.lang.T("ui.practice.hint")+"  "+lesson.Hint, "")
+	case answer:
+		details.add(m.lang.T("ui.practice.answer"), titleStyle)
+		details.add(lesson.Keys, "")
+	}
+	return m.layoutPractice(task.rows, details.rows)
 }
 
-// The task stays above the scrolling preview. When the terminal cannot hold
+// The task stays above the scrolling details. When the terminal cannot hold
 // an entire long task, its remaining lines become the first scrollable rows.
-func (m *model) layoutPractice(task, preview []row) []row {
+func (m *model) layoutPractice(task, details []row) []row {
 	n := min(len(task), max(1, m.pageSize-1))
 	pinned := task[:n:n]
 	status := m.practiceStatus()
@@ -58,35 +59,12 @@ func (m *model) layoutPractice(task, preview []row) []row {
 			pinned = append(pinned, line)
 		} else {
 			// Keep the panel content accessible on the smallest screens.
-			preview = append(preview, line)
+			details = append(details, line)
 		}
 	}
-	body = append(body, preview...)
-	m.previewSize = m.pageSize - len(pinned)
-	m.maxScroll = max(0, len(body)-m.previewSize)
+	body = append(body, details...)
+	m.detailSize = m.pageSize - len(pinned)
+	m.maxScroll = max(0, len(body)-m.detailSize)
 	m.scroll = min(m.maxScroll, m.scroll)
-	return append(pinned, body[m.scroll:min(len(body), m.scroll+m.previewSize)]...)
-}
-
-func (m *model) lessonPanel(b *block, lesson Lesson) {
-	switch m.panel {
-	case hint:
-		b.add(m.lang.T("ui.practice.hint")+"  "+lesson.Hint, "")
-	case answer:
-		b.add(m.lang.T("ui.practice.answer"), titleStyle)
-		b.add(lesson.Keys, "")
-	case goalCode:
-		b.add(m.lang.T("ui.practice.goal"), titleStyle)
-		b.code(lesson.Goal)
-	default:
-		b.add(m.lang.T("ui.practice.start", lesson.Line, lesson.Column), titleStyle)
-		b.code(lesson.Start)
-	}
-}
-
-func (b *block) code(code string) {
-	for index, line := range strings.Split(strings.TrimSuffix(code, "\n"), "\n") {
-		numbered := fmt.Sprintf("%3d  %s", index+1, plainText(line))
-		b.lines(ansi.Hardwrap(numbered, b.width, true), "")
-	}
+	return append(pinned, body[m.scroll:min(len(body), m.scroll+m.detailSize)]...)
 }
