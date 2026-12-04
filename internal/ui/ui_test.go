@@ -81,19 +81,20 @@ func press(m *model, key rune) {
 	m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{key}})
 }
 
-func TestResetConfirmationPinsLessonAndStopsFinishedChecks(t *testing.T) {
-	m, b := newTestModel(t, "en", 2)
+func TestResetImmediatelyRestartsCurrentLesson(t *testing.T) {
+	m, b := newTestModel(t, "en", 3)
+	b.state.Index = 1
+	b.state.Done[0], b.state.Done[1] = true, true
+	m.state = b.State()
 	press(m, 'r')
-	m.Update(checkTick{})
-	if b.checks != 0 {
-		t.Fatal("save check changed the lesson during reset confirmation")
+	if b.resets != 1 || m.state.Index != 1 || !m.state.Done[0] || m.state.Done[1] || m.state.Done[2] {
+		t.Fatalf("single reset changed unexpected progress: %+v, resets %d", m.state, b.resets)
 	}
-	press(m, 'y')
-	if b.resets != 1 || m.confirmReset {
-		t.Fatal("reset confirmation did not finish")
+	if !strings.Contains(m.View(), m.lang.T("ui.status.reset")) {
+		t.Fatal("missing reset status", m.View())
 	}
 	m.Update(checkTick{})
-	if m.state.Index != 1 || !strings.Contains(m.View(), "Lesson 001 passed") {
+	if m.state.Index != 2 || !strings.Contains(m.View(), "Lesson 002 passed") {
 		t.Fatal("did not advance to the next lesson")
 	}
 	m.Update(checkTick{})
@@ -122,8 +123,8 @@ func TestLocalizedPanels(t *testing.T) {
 	for _, tc := range []struct {
 		locale, hint, catalog, reset string
 	}{
-		{"en", "Hint", "Lessons", "Reset lesson 001?"},
-		{"zh", "提示", "题库", "重置第 001 题？"},
+		{"en", "Hint", "Lessons", "Starting code restored"},
+		{"zh", "提示", "题库", "已恢复起始代码"},
 	} {
 		t.Run(tc.locale, func(t *testing.T) {
 			m, _ := newTestModel(t, tc.locale, 1)

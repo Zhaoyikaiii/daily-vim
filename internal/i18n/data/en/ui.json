@@ -7,13 +7,11 @@
   "ui.status.passed": "✓ Lesson %03d passed → Now practicing %03d",
   "ui.status.finished": "✓ Course complete · Press r to repeat this lesson.",
   "ui.status.opened": "Lesson opened in Zed · Waiting for a save",
-  "ui.reset.prompt": "Reset lesson %03d? This overwrites your practice file and clears its completion record.",
-  "ui.reset.keys": "L 中文   y confirm   any other key cancel",
   "ui.list.jump": "Go to #%s  (1–%d)",
   "ui.list.navigation": "L 中文   0–9 jump   j/k select   PgUp/PgDn page",
-  "ui.list.actions": "Enter open   Esc back   q quit",
+  "ui.list.actions": "Enter open   n next   N prev   Esc back   q quit",
   "ui.list.current": "current",
-  "ui.practice.details": "h jump to hint   j/k scroll",
+  "ui.practice.details": "n next  N prev  h to hint  j/k scroll",
   "ui.practice.actions": "L 中文   l lessons   e open in Zed   r reset   q quit",
   "ui.practice.hint": "Hint",
   "ui.practice.keys": "Suggested keys",
@@ -26,6 +24,6 @@
   "ui.practice.tip": "Vim tip",
   "ui.practice.inline": "%s · %s",
   "ui.practice.stage": "Stage %d/%d · %s",
-  "ui.practice.compactKeys": "L 中文  j/k scroll  l list  q quit",
-  "ui.practice.tinyKeys": "L 中文  j/k ↕  q quit"
+  "ui.practice.compactKeys": "L 中文  n next  N prev  j/k scroll  l list  q quit",
+  "ui.practice.tinyKeys": "L 中文  n→ N←  j/k↕ q"
 }

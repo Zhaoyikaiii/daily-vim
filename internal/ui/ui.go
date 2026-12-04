@@ -36,7 +36,6 @@ type model struct {
 	width, height int
 	color         bool
 	browsing      bool
-	confirmReset  bool
 	jumpToHint    bool
 	selection     int
 	number        string
@@ -83,7 +82,7 @@ func (m *model) View() string  { return m.frame }
 func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case checkTick:
-		if !m.confirmReset && !m.state.Done[m.state.Index] && m.check() {
+		if !m.state.Done[m.state.Index] && m.check() {
 			m.draw()
 		}
 		return m, nextCheck()

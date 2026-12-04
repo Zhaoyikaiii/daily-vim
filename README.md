@@ -31,12 +31,13 @@ Focus the terminal for these keys. Focus the Go file for Vim commands.
 | Key | Action |
 | --- | --- |
 | `h` | Jump to the lesson hint in a short pane. |
+| `n` / `N` | Open the next / previous lesson in Zed from either screen. Navigation wraps at both ends and includes completed and unfinished lessons. Your saved drafts and completion marks are preserved. |
 | `l` or `Tab` | Open or close the lesson list. Press `Enter` to open its selection. |
 | `L` (Shift+L) | Switch the course and interface language in place and save the preference. |
 | Number, then `Enter` | Go directly to a lesson, including from the practice screen. |
 | `j` / `k`, `↓` / `↑` | Scroll or move the selection. Use `PgDn` / `PgUp` to move by a page. |
 | `e` | Reopen the selected exercise in Zed at its starting cursor position. |
-| `r`, then `y` | Restore the starting code and clear this lesson's completion mark. |
+| `r` | Immediately restore the current lesson's starting code and clear its completion mark. |
 | `q` | Quit. On restart, resume the selected lesson. |
 
 ## Lessons and progress

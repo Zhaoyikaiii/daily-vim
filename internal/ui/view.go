@@ -123,9 +123,6 @@ func (m *model) footer(width int) []row {
 		b.add(m.lang.T("ui.language.error", i18n.LocalizeError(m.languageErr, m.lang)), warnStyle)
 	}
 	switch {
-	case m.confirmReset:
-		b.add(m.lang.T("ui.reset.prompt", m.state.Index+1), warnStyle)
-		b.add(m.lang.T("ui.reset.keys"), titleStyle)
 	case m.browsing:
 		if m.number != "" {
 			b.add(m.lang.T("ui.list.jump", m.number, len(m.lessons)), titleStyle)

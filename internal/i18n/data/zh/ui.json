@@ -7,13 +7,11 @@
   "ui.status.passed": "✓ 第 %03d 题已通过 → 当前第 %03d 题",
   "ui.status.finished": "✓ 全部课程已完成 · 按 r 可重练本题。",
   "ui.status.opened": "已在 Zed 打开题目 · 等待保存",
-  "ui.reset.prompt": "重置第 %03d 题？将覆盖练习文件并清除本题通过记录。",
-  "ui.reset.keys": "L English   y 确认   其他键 取消",
   "ui.list.jump": "跳至 #%s  （1–%d）",
   "ui.list.navigation": "L English   数字 定位   j/k 选择   PgUp/PgDn 翻页",
-  "ui.list.actions": "Enter 打开   Esc 返回   q 退出",
+  "ui.list.actions": "Enter 打开   n 下一题   N 上一题   Esc 返回   q 退出",
   "ui.list.current": "当前",
-  "ui.practice.details": "h 定位提示   j/k 滚动",
+  "ui.practice.details": "n 下一题  N 上一题  h 定位提示  j/k 滚动",
   "ui.practice.actions": "L English   l 题库   e 打开 Zed   r 重置   q 退出",
   "ui.practice.hint": "提示",
   "ui.practice.keys": "参考按键",
@@ -26,6 +24,6 @@
   "ui.practice.tip": "Vim 用法",
   "ui.practice.inline": "%s · %s",
   "ui.practice.stage": "第 %d/%d 阶段 · %s",
-  "ui.practice.compactKeys": "L English  j/k 滚动  l 题库  q 退出",
-  "ui.practice.tinyKeys": "L English  j/k ↕  q 退出"
+  "ui.practice.compactKeys": "L English  n 下一题  N 上一题  j/k 滚动  l 题库  q 退出",
+  "ui.practice.tinyKeys": "L English  n→ N←  j/k↕ q"
 }

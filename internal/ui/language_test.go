@@ -8,7 +8,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 )
 
-func TestLanguageSwitchKeepsLessonGuidanceAndResetPrompt(t *testing.T) {
+func TestLanguageSwitchKeepsLessonGuidanceAndResetStatus(t *testing.T) {
 	m, backend := newTestModel(t, "en", 12)
 	m.Update(checkTick{}) // Record a pass notice while the UI is still English.
 	m.Update(tea.WindowSizeMsg{Width: 160, Height: 24})
@@ -22,11 +22,10 @@ func TestLanguageSwitchKeepsLessonGuidanceAndResetPrompt(t *testing.T) {
 	press(m, 'r')
 	press(m, 'L')
 	lesson = m.lessons[1]
-	if !m.confirmReset || !strings.Contains(m.View(), "Reset lesson 002?") ||
+	if m.lang.Locale != "en" || !strings.Contains(m.View(), m.lang.T("ui.status.reset")) ||
 		!strings.Contains(m.View(), lesson.Hint) || !strings.Contains(m.View(), lesson.Keys) {
-		t.Fatalf("switching dismissed the guidance or reset prompt:\n%s", m.View())
+		t.Fatalf("missing English guidance or status after reset:\n%s", m.View())
 	}
-	press(m, 'n')
 	press(m, 'l')
 	press(m, '1')
 	press(m, '2')
@@ -34,7 +33,7 @@ func TestLanguageSwitchKeepsLessonGuidanceAndResetPrompt(t *testing.T) {
 	if !m.browsing || m.selection != 11 || m.number != "12" || !strings.Contains(m.View(), m.lessons[11].Title) {
 		t.Fatalf("switching disturbed list selection or typed number:\n%s", m.View())
 	}
-	if m.state.Index != 1 || !m.state.Done[0] || backend.opens != 0 || backend.resets != 0 || backend.checks != 1 {
+	if m.state.Index != 1 || !m.state.Done[0] || backend.opens != 0 || backend.resets != 1 || backend.checks != 1 {
 		t.Fatalf("switching edited the session: index %d, %d opens, %d resets, %d checks", m.state.Index, backend.opens, backend.resets, backend.checks)
 	}
 }

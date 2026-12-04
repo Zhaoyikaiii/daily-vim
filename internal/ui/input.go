@@ -13,11 +13,10 @@ func (m *model) handleKey(key string) tea.Cmd {
 		return tea.Quit
 	case key == "L":
 		m.switchLanguage()
-	case m.confirmReset:
-		m.confirmReset = false
-		if key == "y" || key == "Y" {
-			m.action(m.backend.Reset(), "ui.status.reset")
-		}
+	case key == "n":
+		m.openLesson((m.state.Index + 1) % len(m.lessons))
+	case key == "N":
+		m.openLesson((m.state.Index + len(m.lessons) - 1) % len(m.lessons))
 	case key == "q":
 		return tea.Quit
 	case m.browsing:
@@ -49,9 +48,9 @@ func (m *model) practiceKey(key string) {
 	case "h":
 		m.jumpToHint = true
 	case "e":
-		m.action(m.backend.Open(m.state.Index), "ui.status.opened")
+		m.openLesson(m.state.Index)
 	case "r":
-		m.confirmReset = true
+		m.action(m.backend.Reset(), "ui.status.reset")
 	case "esc":
 		m.scroll = 0
 	default:
@@ -66,6 +65,11 @@ func (m *model) practiceKey(key string) {
 
 func (m *model) openList() {
 	m.browsing, m.selection, m.number = true, m.state.Index, ""
+}
+
+func (m *model) openLesson(index int) {
+	m.action(m.backend.Open(index), "ui.status.opened")
+	m.browsing, m.number = false, ""
 }
 
 func (m *model) moveBy(key string) int {
@@ -92,8 +96,7 @@ func (m *model) browseKey(key string) {
 		m.browsing = false
 	case "enter":
 		if m.number == "" || m.validNumber() {
-			m.action(m.backend.Open(m.selection), "ui.status.opened")
-			m.browsing = false
+			m.openLesson(m.selection)
 		}
 	case "backspace", "ctrl+h":
 		if len(m.number) > 0 {
