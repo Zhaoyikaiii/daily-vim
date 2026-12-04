@@ -54,6 +54,7 @@ func (m *model) togglePanel(next panel) {
 		next = taskOnly
 	}
 	m.panel, m.scroll = next, 0
+	m.revealPanel = next != taskOnly
 }
 
 func (m *model) openList() {

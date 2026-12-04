@@ -4,6 +4,7 @@
     "topic": "Go refactoring",
     "title": "Collapse a boolean return",
     "task": "Replace the entire if statement and the final return false with a single return ready.",
+    "practice": "Use 3dd to remove the branch and land on the return statement to edit.",
     "hint": "Delete the three-line branch with a count. The cursor lands on the return line you still need to edit."
   },
   {
@@ -11,6 +12,7 @@
     "topic": "Go refactoring",
     "title": "Remove a nested debug branch",
     "task": "Delete the entire if debug block, including its nested if n < 0 block, and keep return n.",
+    "practice": "From the outer opening brace, V% selects complete lines through its matching brace.",
     "hint": "Start on the outer opening brace and combine V with % to select complete lines through the matching brace."
   },
   {
@@ -18,6 +20,7 @@
     "topic": "Go refactoring",
     "title": "Move a complete switch case",
     "task": "Place case 1 before case 2. Preserve each case's return value and keep the default branch.",
+    "practice": "Cut a case and its return with 2dd, then put both below their destination with p.",
     "hint": "Cut case 2 and its return line together. Put both lines after the return belonging to case 1."
   },
   {
@@ -25,6 +28,7 @@
     "topic": "Go refactoring",
     "title": "Correct the slice bounds",
     "task": "Change values[0:end] to values[:end-1] to drop the final sample.",
+    "practice": "After x removes the lower bound, use f]i to insert just before the closing bracket.",
     "hint": "Delete the lower bound at the cursor, then find the closing bracket and insert the subtraction before it."
   },
   {
@@ -32,6 +36,7 @@
     "topic": "Go refactoring",
     "title": "Clean up a growth function",
     "task": "Rename capacity and its references to limit, then remove the entire debug print statement.",
+    "practice": "Use :%s/capacity/limit/g for the rename, then search for the print call before deleting its line.",
     "hint": "After a file-wide substitution, search for the only print statement and delete its line."
   },
   {
@@ -39,6 +44,7 @@
     "topic": "Go refactoring",
     "title": "Schedule cleanup before the read",
     "task": "Change close() to defer close() and move it above n := read().",
+    "practice": "After editing the call, cut it with dd and use P above the read.",
     "hint": "Edit the call, then cut its line. From return, move up and use uppercase P to put the cleanup above the read."
   },
   {
@@ -46,6 +52,7 @@
     "topic": "Go refactoring",
     "title": "Remove a compatibility alias",
     "task": "Delete the OldID alias declaration and the blank line below it. Change the function parameter type from OldID to ID.",
+    "practice": "Use 2dd for the declaration and blank line, then search /OldID for the remaining use.",
     "hint": "Cut two lines starting at the alias. Search for the remaining OldID and change that word."
   },
   {
@@ -53,6 +60,7 @@
     "topic": "Go refactoring",
     "title": "Inline a string literal",
     "task": "Remove the prefix declaration and replace its use in the return statement with the string literal \"hello\".",
+    "practice": "From the opening quote, \"ayf\" copies the whole literal into register a before deleting its declaration.",
     "hint": "Use F to reach the opening quote and yank through the closing quote into register a. Delete the declaration, select the reference, and put the saved literal."
   },
   {
@@ -60,6 +68,7 @@
     "topic": "Go refactoring",
     "title": "Invert a status check",
     "task": "Change the condition to !ok. Return \"retry\" inside the branch and \"done\" after it.",
+    "practice": "Use ciw on each searched return value to rewrite its text while preserving the quotes.",
     "hint": "Insert the exclamation mark before the condition, then use separate searches to find and change the return values."
   },
   {
@@ -67,6 +76,7 @@
     "topic": "Go refactoring",
     "title": "Finish the byte-count refactor",
     "task": "Rename count to totalBytes and rename the size field and its reference to bytes. Remove the loop's debug print.",
+    "practice": "Rename the function with ciw, then use :%s/size/bytes/g to update field and reference together.",
     "hint": "Change the function name at the cursor, substitute the field name throughout the file, then find println and delete its line."
   }
 ]

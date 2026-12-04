@@ -12,7 +12,7 @@ Open a regular terminal or Zed’s integrated terminal at the repository root. W
 
 On Windows, the trainer looks for `zed` on `PATH` first, then for `bin\Zed.exe` under standard per-user and system-wide Zed installations. For a custom install, run `go run . -zed "C:\path with spaces\Zed\bin\Zed.exe"` in PowerShell, using your actual path. If an older trainer is running, press `q` in its terminal and restart it with `make`.
 
-Keep the terminal open. By default it shows what to change in your chosen language, the lesson’s status and how many lessons you’ve completed. Edit the Go file in Zed and save it. The trainer checks your work, records a pass and opens the next lesson in Zed.
+Each task comes with a one-line Vim tip in your chosen language. It names the keys and explains when to use them. Press `h` for a hint or `a` for the full key sequence. Keep the terminal open while you edit in Zed. When your saved file matches the target, the trainer records the pass and opens the next lesson.
 
 ## Try lesson 001
 

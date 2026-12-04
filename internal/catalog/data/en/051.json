@@ -4,6 +4,7 @@
     "topic": "Visual selections and blocks",
     "title": "Capitalize an environment key",
     "task": "Change the eight characters inside the string app_port to APP_PORT.",
+    "practice": "Select a quoted value with vi\", then press U to uppercase it.",
     "hint": "Select the text inside the double quotes, then uppercase the selection."
   },
   {
@@ -11,6 +12,7 @@
     "topic": "Visual selections and blocks",
     "title": "Replace a route prefix",
     "task": "Change /api/legacy/users to /v2/users.",
+    "practice": "In Visual mode, 2t/ stops just before the second slash, preserving the delimiter.",
     "hint": "From the a in api, use Visual mode to select up to the second slash, leaving that slash in place."
   },
   {
@@ -18,6 +20,7 @@
     "topic": "Visual selections and blocks",
     "title": "Count bytes directly",
     "task": "Simplify len([]byte(name)) to len(name).",
+    "practice": "From [, use vf( to select through the opening parenthesis, then delete with d.",
     "hint": "Select from the opening square bracket through the first opening parenthesis. Delete that selection, then remove the extra closing parenthesis at the end."
   },
   {
@@ -25,6 +28,7 @@
     "topic": "Visual selections and blocks",
     "title": "Remove diagnostic output",
     "task": "Delete both println statements and keep the return statement.",
+    "practice": "Use Vj to select two complete lines, then d to remove both.",
     "hint": "Press V to select the current line, extend the selection by one line, then delete it."
   },
   {
@@ -32,6 +36,7 @@
     "topic": "Visual selections and blocks",
     "title": "Log after the error check",
     "task": "Move both print statements below the error check, keeping their original order.",
+    "practice": "Cut both lines with Vjd. On the closing brace, press p to paste below it.",
     "hint": "Cut both lines together. Move to the closing brace of the if statement and put the lines below it."
   },
   {
@@ -39,6 +44,7 @@
     "topic": "Visual selections and blocks",
     "title": "Sort the region list",
     "task": "Sort the three region names alphabetically.",
+    "practice": "Select three element lines with V2j, then run :sort on that range.",
     "hint": "Select the three complete element lines and run :sort on the selection."
   },
   {
@@ -46,6 +52,7 @@
     "topic": "Visual selections and blocks",
     "title": "Comment out three calls",
     "task": "Insert // followed by a space before each of the three println calls.",
+    "practice": "Select aligned calls with Ctrl-v and 2j, then use I to prepend comment markers.",
     "hint": "Select the column of three p characters in Visual Block mode and insert at the left edge."
   },
   {
@@ -53,6 +60,7 @@
     "topic": "Visual selections and blocks",
     "title": "Strip a column of prefixes",
     "task": "Remove the v1_ prefix from all three feature-flag strings.",
+    "practice": "From the first v, Ctrl-v 2j 2l selects a three-by-three rectangle for d.",
     "hint": "Start at the first v and select a rectangle three characters wide and three lines high."
   },
   {
@@ -60,6 +68,7 @@
     "topic": "Visual selections and blocks",
     "title": "Fix the date separators",
     "task": "Replace the slash after the year in each date with a hyphen.",
+    "practice": "Select aligned slashes with Ctrl-v and 2j, then r- replaces them together.",
     "hint": "Select the vertical column containing the three slashes and replace the selection with r."
   },
   {
@@ -67,6 +76,7 @@
     "topic": "Visual selections and blocks",
     "title": "Append units to metric names",
     "task": "Change the three strings to cpu_ms, net_ms and ioq_ms.",
+    "practice": "Block-select the final letters, then A appends a suffix across the selected rows.",
     "hint": "Make a block selection over the last letter of each name, then append the suffix at its right edge."
   }
 ]

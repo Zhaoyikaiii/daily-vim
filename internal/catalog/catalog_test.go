@@ -28,6 +28,9 @@ func checkCourse(t *testing.T, locale string) {
 			t.Errorf("exercise %d: incomplete or duplicate lesson", i+1)
 		}
 		titles[l.Title] = true
+		if strings.TrimSpace(l.Practice) == "" {
+			t.Errorf("exercise %d: missing %s Vim tip", i+1, locale)
+		}
 		lines := strings.Split(strings.TrimSuffix(l.Start, "\n"), "\n")
 		if l.Line < 1 || l.Line > len(lines) || l.Column < 1 || l.Column > max(1, utf8.RuneCountInString(lines[l.Line-1])) {
 			t.Errorf("exercise %d: invalid cursor %d:%d", i+1, l.Line, l.Column)

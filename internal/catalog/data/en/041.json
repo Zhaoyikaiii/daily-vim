@@ -4,6 +4,7 @@
     "topic": "Lines and paragraphs",
     "title": "Drop a debug line",
     "task": "Delete the println line and keep the emit call.",
+    "practice": "Press dd anywhere on a line to cut the whole line at once.",
     "hint": "dd cuts the entire line, including its indentation."
   },
   {
@@ -11,6 +12,7 @@
     "topic": "Lines and paragraphs",
     "title": "Delete several lines at once",
     "task": "Remove both consecutive log lines and leave the send() call.",
+    "practice": "Prefix dd with a count to delete that many lines starting with the current one.",
     "hint": "A count before dd specifies how many lines to delete."
   },
   {
@@ -18,6 +20,7 @@
     "topic": "Lines and paragraphs",
     "title": "Duplicate a sample",
     "task": "Make tick call sample() twice in a row.",
+    "practice": "Press yy to copy a line, then p to put its copy directly below.",
     "hint": "yy copies the current line. For a copied line, p places a copy directly below."
   },
   {
@@ -25,6 +28,7 @@
     "topic": "Lines and paragraphs",
     "title": "Swap two calls",
     "task": "Run seed() first, followed by start().",
+    "practice": "Use dd then p to move the current line below the following line.",
     "hint": "dd cuts the current line and moves the cursor to the next line. Use p to put the cut line below it."
   },
   {
@@ -32,6 +36,7 @@
     "topic": "Lines and paragraphs",
     "title": "Put a copy above a target",
     "task": "Add a second flush() directly above finish(), keeping the original flush().",
+    "practice": "Copy a line with yy, move to the destination, and press P to paste above.",
     "hint": "Copy the line with yy and move to finish() with 2j. Uppercase P puts the copy above the current line."
   },
   {
@@ -39,6 +44,7 @@
     "topic": "Lines and paragraphs",
     "title": "Move a call with its comment",
     "task": "Run verify() before send() and keep the delivery comment immediately above send().",
+    "practice": "Use 2dd to cut two lines together, then p to paste them in order.",
     "hint": "Cut the comment and the call together with 2dd. Use p to put both after verify()."
   },
   {
@@ -46,6 +52,7 @@
     "topic": "Lines and paragraphs",
     "title": "Select a block of lines",
     "task": "Delete the three-line debug block, from // Debug through the second println. Keep publish().",
+    "practice": "Press V to select whole lines, extend the selection with j, then delete with d.",
     "hint": "V starts Visual Line mode. Extend the selection down two lines with 2j, then press d."
   },
   {
@@ -53,6 +60,7 @@
     "topic": "Lines and paragraphs",
     "title": "Remove a paragraph",
     "task": "Delete both v0 declarations and the blank line that follows them.",
+    "practice": "Use dap on a paragraph to delete it together with an adjacent blank line.",
     "hint": "Blank lines separate paragraphs. From this paragraph, dap deletes its lines and the adjacent blank line."
   },
   {
@@ -60,6 +68,7 @@
     "topic": "Lines and paragraphs",
     "title": "Copy a paragraph",
     "task": "Repeat the load() and check() pair immediately before commit(). Keep the blank line after the first pair.",
+    "practice": "Copy a paragraph with yip, then use P to paste it above the destination line.",
     "hint": "yip copies the paragraph between blank lines. } reaches the next blank line, j reaches commit(), and P puts the copy above it."
   },
   {
@@ -67,6 +76,7 @@
     "topic": "Lines and paragraphs",
     "title": "Reorder a save sequence",
     "task": "Move validate() before write() and finish with two consecutive flush() calls.",
+    "practice": "Use dd and P to move one line, then yyp to duplicate another.",
     "hint": "Cut validate() with dd, then use kP to put it above write(). From there, 2j reaches flush() and yyp duplicates it."
   }
 ]

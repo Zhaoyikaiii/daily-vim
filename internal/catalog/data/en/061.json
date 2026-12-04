@@ -4,6 +4,7 @@
     "topic": "Search and ranged substitution",
     "title": "Find the rejection branch",
     "task": "Change the second return value from \"reject\" to \"denied\".",
+    "practice": "Search with /reject and Enter, then use ciw to change the matched word.",
     "hint": "From the function declaration, search forward with /reject and press Enter to reach the word."
   },
   {
@@ -11,6 +12,7 @@
     "topic": "Search and ranged substitution",
     "title": "Search backward from the bottom",
     "task": "Change the return value of warm from \"pending\" to \"ready\".",
+    "practice": "Use ?pending and Enter to reach the nearest earlier match, then change it with ciw.",
     "hint": "Use ? to search backward. It reaches the nearest earlier occurrence from the bottom of the file."
   },
   {
@@ -18,6 +20,7 @@
     "topic": "Search and ranged substitution",
     "title": "Skip two occurrences",
     "task": "Change only the third printed string from \"tick\" to \"tock\".",
+    "practice": "Press * to find the next copy of this word, then n to skip one more.",
     "hint": "Use * on the current word to find the next occurrence, then use n to move forward once more."
   },
   {
@@ -25,6 +28,7 @@
     "topic": "Search and ranged substitution",
     "title": "Update one checklist item",
     "task": "Change TODO to DONE in the first comment only.",
+    "practice": "Run :s/TODO/DONE/ without a range to edit only the current line.",
     "hint": "A substitute command without a line range applies to the current line."
   },
   {
@@ -32,6 +36,7 @@
     "topic": "Search and ranged substitution",
     "title": "Rename a local and its uses",
     "task": "Change tmp to base in the declaration and both references on the return line.",
+    "practice": "Use % for the whole file and a trailing g for repeated matches per line.",
     "hint": "Use % for the whole file and the g flag for every match on a line."
   },
   {
@@ -39,6 +44,7 @@
     "topic": "Search and ranged substitution",
     "title": "Migrate two routes",
     "task": "Change edge to core in the first two routes. Keep the third route unchanged.",
+    "practice": "Start with :4,5s to restrict a substitution to lines four and five.",
     "hint": "Use the first and last line numbers as an inclusive range before the substitute command."
   },
   {
@@ -46,6 +52,7 @@
     "topic": "Search and ranged substitution",
     "title": "Limit a substitution to selected lines",
     "task": "Change x to y in the first two calculations. Keep x in the return statement.",
+    "practice": "Select two lines with Vj before typing :s/x/y/g to limit the replacement.",
     "hint": "Select two lines with Vj. Pressing the colon key supplies the selection range, ready for your substitute command."
   },
   {
@@ -53,6 +60,7 @@
     "topic": "Search and ranged substitution",
     "title": "Migrate mixed API versions",
     "task": "Change v1, v2 and v4 to v5 in the three endpoint strings.",
+    "practice": "In a substitution, v[0-9] matches v followed by one digit.",
     "hint": "Use [0-9] to match one digit so a single pattern covers all the old versions."
   },
   {
@@ -60,6 +68,7 @@
     "topic": "Search and ranged substitution",
     "title": "Update trailing markers",
     "task": "Replace DEBUG with INFO wherever it ends a comment. Keep the comment // DEBUG is verbose as written.",
+    "practice": "Anchor the pattern with DEBUG$ to match only markers at line endings.",
     "hint": "End the search pattern with $ to match only at the end of a line."
   },
   {
@@ -67,6 +76,7 @@
     "topic": "Search and ranged substitution",
     "title": "Keep the worker numbers",
     "task": "Rename worker2, worker5 and worker8 to node-2, node-5 and node-8.",
+    "practice": "Capture a digit with \\([0-9]\\) and reuse it with \\1 in the replacement.",
     "hint": "Capture the digit with escaped parentheses and reuse group 1 in the replacement. Zed's colon substitute command accepts this Vim syntax."
   }
 ]

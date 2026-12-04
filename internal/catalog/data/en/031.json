@@ -4,6 +4,7 @@
     "topic": "Search and repeat",
     "title": "Search forward",
     "task": "Find the endpoint declaration and rename it to healthPath.",
+    "practice": "Type / followed by a name and press Enter to jump to its next occurrence.",
     "hint": "Type / and the search term, then press Enter. Use cw at the match."
   },
   {
@@ -11,6 +12,7 @@
     "topic": "Search and repeat",
     "title": "Search backward",
     "task": "Change jitter from 2 to 4 in the earlier declaration.",
+    "practice": "Type ? followed by a name and press Enter to find the previous occurrence.",
     "hint": "? searches toward the start of the file. Once at the declaration, use $ to reach the value."
   },
   {
@@ -18,6 +20,7 @@
     "topic": "Search and repeat",
     "title": "Find a character on the line",
     "task": "Fix the path /api:v1 by changing the colon to a slash.",
+    "practice": "Press f and a character to land on its next occurrence on this line.",
     "hint": "Press f and the character to land on its next occurrence on the same line."
   },
   {
@@ -25,6 +28,7 @@
     "topic": "Search and repeat",
     "title": "Delete up to a delimiter",
     "task": "Measure only prefix by removing the space, plus sign, space, and path from len(prefix + path).",
+    "practice": "Use dt) to delete up to the closing parenthesis and leave it in place.",
     "hint": "t) lands just before the closing parenthesis. Combine it with d to keep the parenthesis."
   },
   {
@@ -32,6 +36,7 @@
     "topic": "Search and repeat",
     "title": "Find a separator to the left",
     "task": "Change the last hyphen in api-v2-users to a slash.",
+    "practice": "Press uppercase F and a separator to find the nearest one to the left.",
     "hint": "Uppercase F finds a character to the left. Starting near the end lets you find the last hyphen directly."
   },
   {
@@ -39,6 +44,7 @@
     "topic": "Search and repeat",
     "title": "Trim a path from the right",
     "task": "Remove latest from the end of the cache path. Keep its trailing slash and the closing quote.",
+    "practice": "From the closing quote, dT/ deletes back to the slash while keeping both delimiters.",
     "hint": "With the cursor on the closing quote, T/ moves left to just after the slash. dT/ keeps the quote and the slash."
   },
   {
@@ -46,6 +52,7 @@
     "topic": "Search and repeat",
     "title": "Repeat a character search",
     "task": "Replace only the second colon in the route with a slash.",
+    "practice": "After f finds a character, press the semicolon key to find the next one.",
     "hint": "f: finds the first colon. The semicolon repeats that character search in the same direction."
   },
   {
@@ -53,6 +60,7 @@
     "topic": "Search and repeat",
     "title": "Find the next match",
     "task": "Change the second \"queued\" string to \"ready\". Keep the first string as it is.",
+    "practice": "After searching with /, press n to reach the next match before editing.",
     "hint": "After a forward / search, n moves to the next occurrence."
   },
   {
@@ -60,6 +68,7 @@
     "topic": "Search and repeat",
     "title": "Repeat an edit with dot",
     "task": "Change both status strings to \"ok\".",
+    "practice": "After changing one string with ci\", move inside another and press . to repeat.",
     "hint": "Use ci\" to change the first string. Move down with j, then press . to repeat that edit inside the second string."
   },
   {
@@ -67,6 +76,7 @@
     "topic": "Search and repeat",
     "title": "Search for the word under the cursor",
     "task": "Rename msg to text in both the parameter list and the return statement.",
+    "practice": "Press * on a name to find its next whole-word match, then N to search backward.",
     "hint": "* searches for the whole word under the cursor. Change the match in the return statement. Then use N to find the parameter and . to repeat the edit."
   }
 ]

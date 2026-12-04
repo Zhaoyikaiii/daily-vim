@@ -33,6 +33,11 @@ func (m *model) practiceRows() []row {
 	task := block{width: m.width}
 	task.rows = append(task.rows, row{fmt.Sprintf("%03d  %s", m.state.Index+1, plainText(lesson.Title)), titleStyle})
 	task.add(m.lang.T("ui.practice.task", lesson.Task), "1")
+	content := block{width: m.width}
+	content.add(m.lang.T("ui.practice.tip", lesson.Practice), "")
+	status := m.practiceStatus()
+	content.add(status.text, status.style)
+	content.add(m.stage(), mutedStyle)
 	details := block{width: m.width}
 	switch m.panel {
 	case hint:
@@ -41,30 +46,26 @@ func (m *model) practiceRows() []row {
 		details.add(m.lang.T("ui.practice.answer"), titleStyle)
 		details.add(lesson.Keys, "")
 	}
-	return m.layoutPractice(task.rows, details.rows)
+	return m.layoutPractice(task.rows, content.rows, details.rows)
 }
 
-// The task stays above the scrolling details. When the terminal cannot hold
-// an entire long task, its remaining lines become the first scrollable rows.
-func (m *model) layoutPractice(task, details []row) []row {
-	n := min(len(task), max(1, m.pageSize-1))
+// Keep the task visible and allow the complete tip to scroll even in a short
+// split pane. Opening a hint or a key sequence brings its beginning into view.
+func (m *model) layoutPractice(task, content, details []row) []row {
+	// A key sequence has a heading followed by its keys. Leave space for
+	// both while that panel is open, including when the question wraps.
+	panelRows := min(2, len(details))
+	n := min(len(task), max(0, m.pageSize-max(1, panelRows)))
 	pinned := task[:n:n]
-	status := m.practiceStatus()
-	context := block{width: m.width}
-	context.add(status.text, status.style)
-	context.add(m.stage(), mutedStyle)
-	body := append([]row{}, task[n:]...)
-	for _, line := range context.rows {
-		if len(pinned)+2 <= m.pageSize && n == len(task) {
-			pinned = append(pinned, line)
-		} else {
-			// Keep the panel content accessible on the smallest screens.
-			details = append(details, line)
-		}
-	}
+	body := append(task[n:], content...)
+	detailStart := len(body)
 	body = append(body, details...)
 	m.detailSize = m.pageSize - len(pinned)
 	m.maxScroll = max(0, len(body)-m.detailSize)
+	if m.revealPanel {
+		m.scroll = max(0, detailStart+min(m.detailSize, panelRows)-m.detailSize)
+		m.revealPanel = false
+	}
 	m.scroll = min(m.maxScroll, m.scroll)
 	return append(pinned, body[m.scroll:min(len(body), m.scroll+m.detailSize)]...)
 }

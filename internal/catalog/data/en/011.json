@@ -4,6 +4,7 @@
     "topic": "Word and line motions",
     "title": "Jump to the next word",
     "task": "Change the return expression to !stale so fresh accepts only fresh data.",
+    "practice": "Press w to reach the next word, then i to insert before it.",
     "hint": "w moves to the next word. Use i there to insert the negation operator."
   },
   {
@@ -11,6 +12,7 @@
     "topic": "Word and line motions",
     "title": "Move back to a word",
     "task": "Export the cache limit by capitalizing the first letter of maxBytes.",
+    "practice": "Press b to reach the previous word, then r to replace its first letter.",
     "hint": "From the equals sign, b moves back to the start of the name. Use r to replace its first letter."
   },
   {
@@ -18,6 +20,7 @@
     "topic": "Word and line motions",
     "title": "Append at the end of a word",
     "task": "Change the metric unit from \"byte\" to \"bytes\".",
+    "practice": "Press e to reach a word’s last character, then a to append a suffix.",
     "hint": "e moves to the last character of the word. Press a there to append."
   },
   {
@@ -25,6 +28,7 @@
     "topic": "Word and line motions",
     "title": "Give a motion a count",
     "task": "Change the total width to width + 2*margin.",
+    "practice": "Prefix w with a count to cross several words or operators at once.",
     "hint": "w also stops on operators. Starting on width, 2w lands on margin."
   },
   {
@@ -32,6 +36,7 @@
     "topic": "Word and line motions",
     "title": "Find the indented line start",
     "task": "Comment out the delete call with // and one space, keeping its indentation.",
+    "practice": "Press ^ then i to insert at the start of the text, after its indentation.",
     "hint": "^ lands on the first nonblank character. Press i there to insert after the indent."
   },
   {
@@ -39,6 +44,7 @@
     "topic": "Word and line motions",
     "title": "Reach the end of a line",
     "task": "Correct the deadline from 30000 milliseconds to 3000.",
+    "practice": "Press $ to reach the final character, then x to delete it.",
     "hint": "$ lands on the last character of the line. Use x to remove it."
   },
   {
@@ -46,6 +52,7 @@
     "topic": "Word and line motions",
     "title": "Return to the top",
     "task": "Bump schema to 2 and keep minReader at 1.",
+    "practice": "Press gg to jump to the first line, then 2j to move down two lines.",
     "hint": "gg moves to the first line. From there, 2j reaches the first declaration."
   },
   {
@@ -53,6 +60,7 @@
     "topic": "Word and line motions",
     "title": "Append to a line by number",
     "task": "Complete the comment on line 5 so it reads “// TODO: validate lengths”.",
+    "practice": "Type a line number followed by G, then press A to append there.",
     "hint": "Type 5G to jump to line 5. Press A to append a space and the word lengths, then press Esc."
   },
   {
@@ -60,6 +68,7 @@
     "topic": "Word and line motions",
     "title": "Jump by line number",
     "task": "Delete the obsolete legacy declaration on line 5.",
+    "practice": "Type the line number and G, then dd to delete that line.",
     "hint": "A number followed by G jumps to that line. dd removes the current line."
   },
   {
@@ -67,6 +76,7 @@
     "topic": "Word and line motions",
     "title": "Cross punctuation in one motion",
     "task": "Change stdout to stderr at the end of the comment. Keep the path intact.",
+    "practice": "Use W to skip a whole path, including its punctuation, up to the next word.",
     "hint": "Uppercase W treats a run of nonblank characters as a single word. Two W motions take you from the path to stdout. Change the word with cw."
   }
 ]

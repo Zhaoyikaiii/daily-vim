@@ -22,6 +22,7 @@
   "ui.status.waitingShort": "等待保存 · :w 后按回车",
   "ui.status.mismatch": "已检查 · %s",
   "ui.practice.task": "本题任务 · %s",
+  "ui.practice.tip": "Vim 用法 · %s",
   "ui.practice.stage": "第 %d/%d 阶段 · %s",
   "ui.practice.compactKeys": "h 提示  a 按键  l 题库  q 退出"
 }

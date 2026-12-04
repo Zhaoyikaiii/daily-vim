@@ -44,6 +44,7 @@ type model struct {
 	browsing      bool
 	confirmReset  bool
 	panel         panel
+	revealPanel   bool
 	selection     int
 	number        string
 	scroll        int

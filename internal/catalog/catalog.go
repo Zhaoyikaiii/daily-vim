@@ -13,10 +13,10 @@ var resources embed.FS
 
 // Lesson includes an initial cursor position, measured in 1-based characters.
 type Lesson struct {
-	Title, Topic, Task string
-	Hint, Keys         string
-	Start, Goal        string
-	Line, Column       int
+	Title, Topic, Task   string
+	Practice, Hint, Keys string
+	Start, Goal          string
+	Line, Column         int
 }
 
 type exercise struct {
@@ -25,8 +25,8 @@ type exercise struct {
 }
 
 type description struct {
-	ID                       int
-	Title, Topic, Task, Hint string
+	ID                                 int
+	Title, Topic, Task, Practice, Hint string
 }
 
 func readGroup[T any](name string) ([]T, error) {
@@ -77,7 +77,7 @@ func loadGroup(name, locale string, firstID int) ([]Lesson, error) {
 			return nil, fmt.Errorf("%s: %s ID mismatch at %d", name, locale, firstID+i)
 		}
 		lessons[i] = Lesson{
-			Title: t.Title, Topic: t.Topic, Task: t.Task, Hint: t.Hint,
+			Title: t.Title, Topic: t.Topic, Task: t.Task, Practice: t.Practice, Hint: t.Hint,
 			Line: c.Line, Column: c.Column, Start: c.Start, Goal: c.Goal, Keys: c.Keys,
 		}
 	}

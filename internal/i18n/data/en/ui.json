@@ -22,6 +22,7 @@
   "ui.status.waitingShort": "Waiting for a save · :w then Enter",
   "ui.status.mismatch": "Checked · %s",
   "ui.practice.task": "What to do · %s",
+  "ui.practice.tip": "Vim tip · %s",
   "ui.practice.stage": "Stage %d/%d · %s",
   "ui.practice.compactKeys": "h hint  a keys  l list  q quit"
 }

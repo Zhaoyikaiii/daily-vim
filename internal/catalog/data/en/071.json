@@ -4,6 +4,7 @@
     "topic": "Counts and registers",
     "title": "Trim an exported comment",
     "task": "Delete old draft temporary and its trailing space from the comment.",
+    "practice": "Put a count after d to delete three words with d3w.",
     "hint": "Give the word motion a count so the delete operator covers three words."
   },
   {
@@ -11,6 +12,7 @@
     "topic": "Counts and registers",
     "title": "Delete through two separators",
     "task": "Remove the first two slice values and their separators, leaving 40 and 80.",
+    "practice": "Use d2f, to delete through the second comma, then x to clear the space.",
     "hint": "Give f a count to reach the second comma. Delete through that comma, then remove the remaining space."
   },
   {
@@ -18,6 +20,7 @@
     "topic": "Counts and registers",
     "title": "Emphasize two words",
     "task": "Change read only to READ ONLY in the comment.",
+    "practice": "Give gU a counted motion such as 2w to uppercase two words together.",
     "hint": "The gU operator accepts a motion. Give the word motion a count of two."
   },
   {
@@ -25,6 +28,7 @@
     "topic": "Counts and registers",
     "title": "Join a wrapped expression",
     "task": "Join the three lines of the return expression into one line, preserving the calculation.",
+    "practice": "Prefix J with the total line count. Here 3J joins all three expression lines.",
     "hint": "A count before J sets the total number of lines to join, including the current line."
   },
   {
@@ -32,6 +36,7 @@
     "topic": "Counts and registers",
     "title": "Save a reusable statement",
     "task": "Add another println(separator) below println(\"closed\"). Keep the original call.",
+    "practice": "Use \"ayy to keep a reusable line in register a, then paste with \"ap.",
     "hint": "Yank the current line into register a, move to the destination, then put the line from that register."
   },
   {
@@ -39,6 +44,7 @@
     "topic": "Counts and registers",
     "title": "Copy a name from its definition",
     "task": "Replace MISSING in the return statement with the existing name maxUploadBytes.",
+    "practice": "Yank the identifier with \"ayiw, then select its placeholder with viw and put with \"ap.",
     "hint": "Yank the name into a named register, visually select the placeholder, and put from that register."
   },
   {
@@ -46,6 +52,7 @@
     "topic": "Counts and registers",
     "title": "Protect the last yank",
     "task": "Change the fallback string to eu-north, matching primary.",
+    "practice": "Delete with \"_di\" to keep the previously yanked string available for P.",
     "hint": "Yank the text inside the first pair of quotes. Delete the target text into the black-hole register so the unnamed register still holds the source."
   },
   {
@@ -53,6 +60,7 @@
     "topic": "Counts and registers",
     "title": "Return to a marked destination",
     "task": "Insert a copy of the final println(\"audit\") immediately after println(\"begin\").",
+    "practice": "Mark the destination with ma, yank elsewhere, then return to its line with 'a.",
     "hint": "Mark the destination with ma, search for the source and yank its line. Return with 'a before putting it."
   },
   {
@@ -60,6 +68,7 @@
     "topic": "Counts and registers",
     "title": "Change the third tag separator",
     "task": "Replace the last colon in the tag with an equals sign. Keep the first two colons.",
+    "practice": "After f: finds a delimiter, 2; repeats that search twice on the same line.",
     "hint": "Find the first colon with f:. Repeat that character search with a counted semicolon."
   },
   {
@@ -67,6 +76,7 @@
     "topic": "Counts and registers",
     "title": "Repeat an edit across a gap",
     "task": "Change both \"discard\" strings to \"continue\" and keep \"break\" unchanged.",
+    "practice": "After changing one word, find the next with /discard and repeat the edit with dot.",
     "hint": "Change the first word, search for the other occurrence, then repeat the change with the dot command."
   }
 ]

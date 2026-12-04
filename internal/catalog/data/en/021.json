@@ -4,6 +4,7 @@
     "topic": "Operators and text objects",
     "title": "Delete a word",
     "task": "Remove wholly and its following space from the comment.",
+    "practice": "From the start of a word, dw deletes it and the space before the next word.",
     "hint": "d takes a motion. From a word's first character, dw deletes up to the start of the next word."
   },
   {
@@ -11,6 +12,7 @@
     "topic": "Operators and text objects",
     "title": "Change a whole name",
     "task": "Rename port to listenPort and keep its value.",
+    "practice": "At the start of a name, press cw and type its replacement.",
     "hint": "At the start of the name, press cw, type the new name, and press Esc."
   },
   {
@@ -18,6 +20,7 @@
     "topic": "Operators and text objects",
     "title": "Trim a trailing note",
     "task": "End the comment at “records.” and remove the space and draft note that follow.",
+    "practice": "Press uppercase D to delete everything from the cursor through the end of the line.",
     "hint": "Uppercase D is short for d$. It deletes from the current character through the end of the line."
   },
   {
@@ -25,6 +28,7 @@
     "topic": "Operators and text objects",
     "title": "Change to the end of the line",
     "task": "Make full include the boundary by returning count >= limit.",
+    "practice": "Press uppercase C to replace everything from the cursor through the end of the line.",
     "hint": "With the cursor on <, uppercase C replaces the rest of the line."
   },
   {
@@ -32,6 +36,7 @@
     "topic": "Operators and text objects",
     "title": "Empty a quoted string",
     "task": "Make the default username an empty string and keep the double quotes.",
+    "practice": "Use di\" anywhere inside a quoted string to clear its contents and keep both quotes.",
     "hint": "di\" clears everything between a pair of double quotes, even from the middle of the string."
   },
   {
@@ -39,6 +44,7 @@
     "topic": "Operators and text objects",
     "title": "Replace a call's arguments",
     "task": "Use the key parameter in the call so it reads delete(cache, key).",
+    "practice": "Use ci( inside a call to rewrite its arguments and keep the parentheses.",
     "hint": "ci( replaces everything inside the surrounding parentheses and leaves both parentheses in place."
   },
   {
@@ -46,6 +52,7 @@
     "topic": "Operators and text objects",
     "title": "Change a word from the middle",
     "task": "Return live instead of cached. Keep both parameter declarations.",
+    "practice": "Press ciw anywhere inside a word to replace the entire word.",
     "hint": "ciw changes the entire word from any character inside it."
   },
   {
@@ -53,6 +60,7 @@
     "topic": "Operators and text objects",
     "title": "Remove a word with its space",
     "task": "Remove TEMP from the comment and leave one space between Persist and entries.",
+    "practice": "Use daw inside a word to remove it together with adjacent whitespace.",
     "hint": "daw deletes the whole word and adjacent whitespace, even from the middle of the word."
   },
   {
@@ -60,6 +68,7 @@
     "topic": "Operators and text objects",
     "title": "Remove both parentheses",
     "task": "Store the function itself in callback by changing now() to now in the assignment.",
+    "practice": "Press da( on an opening parenthesis to delete the pair and its contents.",
     "hint": "da( deletes the enclosing parentheses together with their contents."
   },
   {
@@ -67,6 +76,7 @@
     "topic": "Operators and text objects",
     "title": "Change slice bounds",
     "task": "Return the first two items by changing the bounds from 1:3 to :2.",
+    "practice": "Use ci[ to change the bounds inside square brackets while keeping both brackets.",
     "hint": "ci[ replaces the contents of a pair of square brackets."
   }
 ]
