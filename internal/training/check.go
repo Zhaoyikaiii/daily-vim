@@ -1,0 +1,69 @@
+package training
+
+import (
+	"os"
+	"slices"
+	"strings"
+)
+
+// Ignore platform line endings and a single optional terminal newline. Indent,
+// blank lines and spaces inside literals and comments are part of the exercise.
+func normalized(text string) string {
+	return strings.TrimSuffix(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+}
+
+func firstDifference(got, want string) int {
+	a, b := strings.Split(got, "\n"), strings.Split(want, "\n")
+	for i := 0; i < min(len(a), len(b)); i++ {
+		if a[i] != b[i] {
+			return i + 1
+		}
+	}
+	return min(len(a), len(b)) + 1
+}
+
+func (s *Session) Check() (passed, finished bool, err error) {
+	i := s.state.Index
+	if s.state.Done[i] {
+		return false, !slices.Contains(s.state.Done, false), nil
+	}
+	data, err := os.ReadFile(s.path(i))
+	if err != nil {
+		return false, false, err
+	}
+	lesson := s.lessons[i]
+	got, goal := normalized(string(data)), normalized(lesson.Goal)
+	if got != goal {
+		s.feedback = ""
+		if got != normalized(lesson.Start) {
+			s.feedback = s.lang.T("check.difference", firstDifference(got, goal))
+		}
+		return false, false, nil
+	}
+
+	return s.advance()
+}
+
+func (s *Session) advance() (passed, finished bool, err error) {
+	next := s.State()
+	next.Done[next.Index] = true
+	finished = !slices.Contains(next.Done, false)
+	if !finished {
+		// Continue in course order, wrapping around to skipped exercises.
+		for next.Done[next.Index] {
+			next.Index = (next.Index + 1) % len(next.Done)
+		}
+		if err := s.prepare(next.Index); err != nil {
+			return false, false, err
+		}
+	}
+	if err := s.save(next); err != nil {
+		return false, false, err
+	}
+	s.feedback = ""
+	if !finished {
+		// The pass is durable even if the editor needs to be reopened.
+		err = s.focus()
+	}
+	return true, finished, err
+}

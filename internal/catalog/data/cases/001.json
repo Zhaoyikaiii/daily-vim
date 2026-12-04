@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "line": 3,
+    "column": 11,
+    "keys": "x",
+    "start": "package practice\n\nconst portt = 8080\n",
+    "goal": "package practice\n\nconst port = 8080\n"
+  },
+  {
+    "id": 2,
+    "line": 3,
+    "column": 17,
+    "keys": "ir<Esc>",
+    "start": "package practice\n\nconst status = \"eady\"\n",
+    "goal": "package practice\n\nconst status = \"ready\"\n"
+  },
+  {
+    "id": 3,
+    "line": 3,
+    "column": 19,
+    "keys": "as<Esc>",
+    "start": "package practice\n\nconst logDir = \"log\"\n",
+    "goal": "package practice\n\nconst logDir = \"logs\"\n"
+  },
+  {
+    "id": 4,
+    "line": 3,
+    "column": 21,
+    "keys": "r0",
+    "start": "package practice\n\nconst batchLimit = 64\n",
+    "goal": "package practice\n\nconst batchLimit = 60\n"
+  },
+  {
+    "id": 5,
+    "line": 3,
+    "column": 7,
+    "keys": "I// <Esc>",
+    "start": "package practice\n\nconst trace = true\n",
+    "goal": "package practice\n\n// const trace = true\n"
+  },
+  {
+    "id": 6,
+    "line": 3,
+    "column": 4,
+    "keys": "A once.<Esc>",
+    "start": "package practice\n\n// Retry attempts\nfunc Retry() {}\n",
+    "goal": "package practice\n\n// Retry attempts once.\nfunc Retry() {}\n"
+  },
+  {
+    "id": 7,
+    "line": 3,
+    "column": 7,
+    "keys": "oconst warm = 80<Esc>",
+    "start": "package practice\n\nconst cold = 20\n",
+    "goal": "package practice\n\nconst cold = 20\nconst warm = 80\n"
+  },
+  {
+    "id": 8,
+    "line": 3,
+    "column": 6,
+    "keys": "O// Ping checks liveness.<Esc>",
+    "start": "package practice\n\nfunc Ping() {}\n",
+    "goal": "package practice\n\n// Ping checks liveness.\nfunc Ping() {}\n"
+  },
+  {
+    "id": 9,
+    "line": 3,
+    "column": 15,
+    "keys": "sms<Esc>",
+    "start": "package practice\n\nconst unit = \"s\"\n",
+    "goal": "package practice\n\nconst unit = \"ms\"\n"
+  },
+  {
+    "id": 10,
+    "line": 4,
+    "column": 9,
+    "keys": "ccreturn left > 0<Esc>",
+    "start": "package practice\n\nfunc canRetry(left int) bool {\n\treturn false\n}\n",
+    "goal": "package practice\n\nfunc canRetry(left int) bool {\n\treturn left > 0\n}\n"
+  }
+]

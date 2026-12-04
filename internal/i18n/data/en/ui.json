@@ -1,0 +1,23 @@
+{
+  "ui.error.progress": "Cannot open the course. The saved progress does not match the lesson catalog.",
+  "ui.header.practice": "Daily Vim    %d/%d passed",
+  "ui.header.catalog": "Daily Vim / Lessons    %d/%d passed",
+  "ui.status.reset": "Starting code restored",
+  "ui.status.passed": "✓ Lesson %03d passed",
+  "ui.status.finished": "✓ Lesson %03d passed · Course complete",
+  "ui.status.opened": "Lesson opened in Zed",
+  "ui.reset.prompt": "Reset lesson %03d? This overwrites your practice file and clears its completion record.",
+  "ui.reset.keys": "y confirm   any other key cancel",
+  "ui.list.jump": "Go to #%s  (1–%d)",
+  "ui.list.navigation": "0–9 jump   j/k select   PgUp/PgDn page",
+  "ui.list.actions": "Enter open   Esc back   q quit",
+  "ui.list.current": "current",
+  "ui.practice.details": "h hint   a solution   g target   j/k scroll",
+  "ui.practice.actions": "l lessons   e open in Zed   r reset   q quit",
+  "ui.practice.hint": "Hint",
+  "ui.practice.answer": "One possible key sequence",
+  "ui.practice.goal": "Target code",
+  "ui.practice.start": "Starting code  ·  Cursor at line %d, column %d",
+  "ui.practice.replay": "Passed. Press r to try again from the starting code.",
+  "ui.practice.save": "In Zed, press Esc for Normal mode. Type :w and press Enter to save. When the code matches, the next lesson opens automatically."
+}

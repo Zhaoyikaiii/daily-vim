@@ -1,0 +1,72 @@
+[
+  {
+    "id": 11,
+    "topic": "Word and line motions",
+    "title": "Jump to the next word",
+    "task": "Change the return expression to !stale so fresh accepts only fresh data.",
+    "hint": "w moves to the next word. Use i there to insert the negation operator."
+  },
+  {
+    "id": 12,
+    "topic": "Word and line motions",
+    "title": "Move back to a word",
+    "task": "Export the cache limit by capitalizing the first letter of maxBytes.",
+    "hint": "From the equals sign, b moves back to the start of the name. Use r to replace its first letter."
+  },
+  {
+    "id": 13,
+    "topic": "Word and line motions",
+    "title": "Append at the end of a word",
+    "task": "Change the metric unit from \"byte\" to \"bytes\".",
+    "hint": "e moves to the last character of the word. Press a there to append."
+  },
+  {
+    "id": 14,
+    "topic": "Word and line motions",
+    "title": "Give a motion a count",
+    "task": "Change the total width to width + 2*margin.",
+    "hint": "w also stops on operators. Starting on width, 2w lands on margin."
+  },
+  {
+    "id": 15,
+    "topic": "Word and line motions",
+    "title": "Find the indented line start",
+    "task": "Comment out the delete call with // and one space, keeping its indentation.",
+    "hint": "^ lands on the first nonblank character. Press i there to insert after the indent."
+  },
+  {
+    "id": 16,
+    "topic": "Word and line motions",
+    "title": "Reach the end of a line",
+    "task": "Correct the deadline from 30000 milliseconds to 3000.",
+    "hint": "$ lands on the last character of the line. Use x to remove it."
+  },
+  {
+    "id": 17,
+    "topic": "Word and line motions",
+    "title": "Return to the top",
+    "task": "Bump schema to 2 and keep minReader at 1.",
+    "hint": "gg moves to the first line. From there, 2j reaches the first declaration."
+  },
+  {
+    "id": 18,
+    "topic": "Word and line motions",
+    "title": "Append to a line by number",
+    "task": "Complete the comment on line 5 so it reads “// TODO: validate lengths”.",
+    "hint": "Type 5G to jump to line 5. Press A to append a space and the word lengths, then press Esc."
+  },
+  {
+    "id": 19,
+    "topic": "Word and line motions",
+    "title": "Jump by line number",
+    "task": "Delete the obsolete legacy declaration on line 5.",
+    "hint": "A number followed by G jumps to that line. dd removes the current line."
+  },
+  {
+    "id": 20,
+    "topic": "Word and line motions",
+    "title": "Cross punctuation in one motion",
+    "task": "Change stdout to stderr at the end of the comment. Keep the path intact.",
+    "hint": "Uppercase W treats a run of nonblank characters as a single word. Two W motions take you from the path to stdout. Change the word with cw."
+  }
+]

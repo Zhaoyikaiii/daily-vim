@@ -1,0 +1,72 @@
+[
+  {
+    "id": 81,
+    "topic": "Recording and replaying macros",
+    "title": "Record your first macro",
+    "task": "Prefix each of the three log strings with trace: followed by a space.",
+    "hint": "Start recording with qa. Find the opening quote, append the prefix, and move to the start of the next line before ending the recording with q."
+  },
+  {
+    "id": 82,
+    "topic": "Recording and replaying macros",
+    "title": "Re-anchor each repetition",
+    "task": "Uppercase the text of all three labels, keeping their quotes and commas.",
+    "hint": "Start each macro iteration at the first nonblank character and select the text inside the quotes. This also works for labels of different lengths."
+  },
+  {
+    "id": 83,
+    "topic": "Recording and replaying macros",
+    "title": "Defer three cleanup calls",
+    "task": "Add defer to the unlock(), flush() and closeLog() calls.",
+    "hint": "Record an insertion at the first nonblank character, then exit Insert mode and move down one line."
+  },
+  {
+    "id": 84,
+    "topic": "Recording and replaying macros",
+    "title": "Remove the leading status",
+    "task": "Strip OK: from the beginning of each check string. Keep the OK at the end of every string.",
+    "hint": "Find the first colon, use F to move back to the uppercase O, then delete through the colon."
+  },
+  {
+    "id": 85,
+    "topic": "Recording and replaying macros",
+    "title": "Standardize callback arguments",
+    "task": "Set the arguments of all three emit calls to tag, n. Keep the function signature unchanged.",
+    "hint": "From the start of each line, find the opening parenthesis and change its contents with ci(."
+  },
+  {
+    "id": 86,
+    "topic": "Recording and replaying macros",
+    "title": "Pair start and stop events",
+    "task": "After each start log, add a copy with the same number and change start to stop in the copy.",
+    "hint": "Yank and put the current line, change the copied string, and move to the next original line before ending the macro."
+  },
+  {
+    "id": 87,
+    "topic": "Recording and replaying macros",
+    "title": "Step between record boundaries",
+    "task": "Delete all three lines that print noise and keep the three lines that print numbers.",
+    "hint": "Each record occupies two lines. Deleting its first line lands on the line to keep, so move down once before replay."
+  },
+  {
+    "id": 88,
+    "topic": "Recording and replaying macros",
+    "title": "Record a search in a macro",
+    "task": "Change all three \"legacy\" strings to \"compat\", preserving the other codec names.",
+    "hint": "Begin each iteration by searching for legacy, then change the word. The next search starts from the edit."
+  },
+  {
+    "id": 89,
+    "topic": "Recording and replaying macros",
+    "title": "Replay the last macro",
+    "task": "Remove the first directory segment and its following slash from each path.",
+    "hint": "From inside the quotes, delete through the first slash. After one playback with @a, use @@ to run the same macro again."
+  },
+  {
+    "id": 90,
+    "topic": "Recording and replaying macros",
+    "title": "Normalize environment entries",
+    "task": "Prefix each key with APP_ and change the colon between its key and value to an equals sign.",
+    "hint": "Insert the prefix inside the quotes, then find and replace the colon. Move to the next line before ending the recording."
+  }
+]

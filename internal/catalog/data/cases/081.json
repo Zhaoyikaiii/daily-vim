@@ -1,0 +1,82 @@
+[
+  {
+    "id": 81,
+    "line": 4,
+    "column": 2,
+    "keys": "qaf\"atrace: <Esc>j^q2@a",
+    "start": "package practice\n\nfunc traceIO() {\n\tprintln(\"open\")\n\tprintln(\"read\")\n\tprintln(\"close\")\n}\n",
+    "goal": "package practice\n\nfunc traceIO() {\n\tprintln(\"trace: open\")\n\tprintln(\"trace: read\")\n\tprintln(\"trace: close\")\n}\n"
+  },
+  {
+    "id": 82,
+    "line": 4,
+    "column": 2,
+    "keys": "qa^vi\"Ujq2@a",
+    "start": "package practice\n\nvar labels = []string{\n\t\"ready\",\n\t\"ok\",\n\t\"unavailable\",\n}\n",
+    "goal": "package practice\n\nvar labels = []string{\n\t\"READY\",\n\t\"OK\",\n\t\"UNAVAILABLE\",\n}\n"
+  },
+  {
+    "id": 83,
+    "line": 4,
+    "column": 2,
+    "keys": "qaIdefer <Esc>jq2@a",
+    "start": "package practice\n\nfunc release(unlock, flush, closeLog func()) {\n\tunlock()\n\tflush()\n\tcloseLog()\n}\n",
+    "goal": "package practice\n\nfunc release(unlock, flush, closeLog func()) {\n\tdefer unlock()\n\tdefer flush()\n\tdefer closeLog()\n}\n"
+  },
+  {
+    "id": 84,
+    "line": 4,
+    "column": 2,
+    "keys": "qa^f:FOdf:jq2@a",
+    "start": "package practice\n\nvar checks = []string{\n\t\"OK:boot OK\",\n\t\"OK:disk OK\",\n\t\"OK:net OK\",\n}\n",
+    "goal": "package practice\n\nvar checks = []string{\n\t\"boot OK\",\n\t\"disk OK\",\n\t\"net OK\",\n}\n"
+  },
+  {
+    "id": 85,
+    "line": 4,
+    "column": 2,
+    "keys": "qa^f(ci(tag, n<Esc>jq2@a",
+    "start": "package practice\n\nfunc events(emit func(int, int), tag, n int) {\n\temit(n, tag)\n\temit(n+1, tag)\n\temit(n-1, tag)\n}\n",
+    "goal": "package practice\n\nfunc events(emit func(int, int), tag, n int) {\n\temit(tag, n)\n\temit(tag, n)\n\temit(tag, n)\n}\n"
+  },
+  {
+    "id": 86,
+    "line": 4,
+    "column": 2,
+    "keys": "qayypf\"lciwstop<Esc>j^q2@a",
+    "start": "package practice\n\nfunc jobs() {\n\tprintln(\"start\", 12)\n\tprintln(\"start\", 45)\n\tprintln(\"start\", 98)\n}\n",
+    "goal": "package practice\n\nfunc jobs() {\n\tprintln(\"start\", 12)\n\tprintln(\"stop\", 12)\n\tprintln(\"start\", 45)\n\tprintln(\"stop\", 45)\n\tprintln(\"start\", 98)\n\tprintln(\"stop\", 98)\n}\n"
+  },
+  {
+    "id": 87,
+    "line": 4,
+    "column": 2,
+    "keys": "qaddjq2@a",
+    "start": "package practice\n\nfunc capture() {\n\tprintln(\"noise\")\n\tprintln(200)\n\tprintln(\"noise\")\n\tprintln(404)\n\tprintln(\"noise\")\n\tprintln(503)\n}\n",
+    "goal": "package practice\n\nfunc capture() {\n\tprintln(200)\n\tprintln(404)\n\tprintln(503)\n}\n"
+  },
+  {
+    "id": 88,
+    "line": 3,
+    "column": 1,
+    "keys": "qa/legacy<Enter>ciwcompat<Esc>q2@a",
+    "start": "package practice\n\nvar codecs = []string{\n\t\"legacy\", \"binary\",\n\t\"native\",\n\t\"text\", \"legacy\",\n\t\"legacy\",\n}\n",
+    "goal": "package practice\n\nvar codecs = []string{\n\t\"compat\", \"binary\",\n\t\"native\",\n\t\"text\", \"compat\",\n\t\"compat\",\n}\n"
+  },
+  {
+    "id": 89,
+    "line": 4,
+    "column": 2,
+    "keys": "qa^ldf/jq@a@@",
+    "start": "package practice\n\nvar paths = []string{\n\t\"cache/user/1\",\n\t\"scratch/job/2\",\n\t\"tmp/run/3\",\n}\n",
+    "goal": "package practice\n\nvar paths = []string{\n\t\"user/1\",\n\t\"job/2\",\n\t\"run/3\",\n}\n"
+  },
+  {
+    "id": 90,
+    "line": 4,
+    "column": 2,
+    "keys": "qa^aAPP_<Esc>f:r=jq2@a",
+    "start": "package practice\n\nvar env = []string{\n\t\"PORT:80\",\n\t\"MODE:dev\",\n\t\"TRACE:off\",\n}\n",
+    "goal": "package practice\n\nvar env = []string{\n\t\"APP_PORT=80\",\n\t\"APP_MODE=dev\",\n\t\"APP_TRACE=off\",\n}\n"
+  }
+]

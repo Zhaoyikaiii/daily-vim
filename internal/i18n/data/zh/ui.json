@@ -1,0 +1,23 @@
+{
+  "ui.error.progress": "无法显示课程，题库与学习记录不一致。",
+  "ui.header.practice": "Daily Vim    %d/%d 已通过",
+  "ui.header.catalog": "Daily Vim / 题库    %d/%d 已通过",
+  "ui.status.reset": "已恢复本题的起始代码",
+  "ui.status.passed": "✓ 第 %03d 题已通过",
+  "ui.status.finished": "✓ 第 %03d 题已通过 · 全部课程已完成",
+  "ui.status.opened": "已在 Zed 打开题目",
+  "ui.reset.prompt": "重置第 %03d 题？将覆盖练习文件并清除本题通过记录。",
+  "ui.reset.keys": "y 确认   其他键 取消",
+  "ui.list.jump": "跳至 #%s  （1–%d）",
+  "ui.list.navigation": "数字 定位   j/k 选择   PgUp/PgDn 翻页",
+  "ui.list.actions": "Enter 打开   Esc 返回   q 退出",
+  "ui.list.current": "当前",
+  "ui.practice.details": "h 提示   a 参考按键   g 目标代码   j/k 滚动",
+  "ui.practice.actions": "l 题库   e 打开 Zed   r 重置   q 退出",
+  "ui.practice.hint": "提示",
+  "ui.practice.answer": "一种参考按法",
+  "ui.practice.goal": "目标代码",
+  "ui.practice.start": "起始代码  ·  光标在第 %d 行，第 %d 列",
+  "ui.practice.replay": "本题已通过。按 r 可从起始代码再练一次。",
+  "ui.practice.save": "在 Zed 中按 Esc 回到普通模式，输入 :w 后按回车保存。通过后自动打开下一题。"
+}

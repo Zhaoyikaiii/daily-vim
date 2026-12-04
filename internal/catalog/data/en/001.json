@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "topic": "Modes and small edits",
+    "title": "Remove an extra letter",
+    "task": "Fix the constant name portt so it reads port.",
+    "hint": "In Zed, press Esc to enter Normal mode. The cursor starts on the last t in portt. Press x to delete it, then type :w and press Enter to save."
+  },
+  {
+    "id": 2,
+    "topic": "Modes and small edits",
+    "title": "Insert before the cursor",
+    "task": "Change the status string from \"eady\" to \"ready\".",
+    "hint": "Press i to insert before the current character. Press Esc to return to Normal mode."
+  },
+  {
+    "id": 3,
+    "topic": "Modes and small edits",
+    "title": "Append after the cursor",
+    "task": "Change the log directory from \"log\" to \"logs\".",
+    "hint": "The cursor is on g. Press a to start typing just after it."
+  },
+  {
+    "id": 4,
+    "topic": "Modes and small edits",
+    "title": "Replace one digit",
+    "task": "Lower the batch limit from 64 to 60.",
+    "hint": "Press r followed by the replacement character."
+  },
+  {
+    "id": 5,
+    "topic": "Modes and small edits",
+    "title": "Comment out a setting",
+    "task": "Comment out the trace declaration by adding // and one space at the start of the line.",
+    "hint": "Uppercase I starts inserting before the first nonblank character on the line."
+  },
+  {
+    "id": 6,
+    "topic": "Modes and small edits",
+    "title": "Finish a comment",
+    "task": "Make the comment read exactly “// Retry attempts once.”, including the period.",
+    "hint": "Uppercase A starts inserting at the end of the line."
+  },
+  {
+    "id": 7,
+    "topic": "Modes and small edits",
+    "title": "Open a line below",
+    "task": "Add const warm = 80 immediately below the cold declaration.",
+    "hint": "Lowercase o opens a new line below the cursor and enters Insert mode."
+  },
+  {
+    "id": 8,
+    "topic": "Modes and small edits",
+    "title": "Document a function",
+    "task": "Add the comment “// Ping checks liveness.” immediately above the Ping function.",
+    "hint": "Uppercase O opens a new line above the cursor and enters Insert mode."
+  },
+  {
+    "id": 9,
+    "topic": "Modes and small edits",
+    "title": "Expand a unit",
+    "task": "Change the unit string from \"s\" to \"ms\".",
+    "hint": "Lowercase s removes the character under the cursor and enters Insert mode."
+  },
+  {
+    "id": 10,
+    "topic": "Modes and small edits",
+    "title": "Rewrite a return statement",
+    "task": "Make canRetry return true when attempts remain. Rewrite its body as return left > 0.",
+    "hint": "cc replaces the whole line and enters Insert mode. The function body keeps its indentation."
+  }
+]

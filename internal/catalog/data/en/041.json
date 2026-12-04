@@ -1,0 +1,72 @@
+[
+  {
+    "id": 41,
+    "topic": "Lines and paragraphs",
+    "title": "Drop a debug line",
+    "task": "Delete the println line and keep the emit call.",
+    "hint": "dd cuts the entire line, including its indentation."
+  },
+  {
+    "id": 42,
+    "topic": "Lines and paragraphs",
+    "title": "Delete several lines at once",
+    "task": "Remove both consecutive log lines and leave the send() call.",
+    "hint": "A count before dd specifies how many lines to delete."
+  },
+  {
+    "id": 43,
+    "topic": "Lines and paragraphs",
+    "title": "Duplicate a sample",
+    "task": "Make tick call sample() twice in a row.",
+    "hint": "yy copies the current line. For a copied line, p places a copy directly below."
+  },
+  {
+    "id": 44,
+    "topic": "Lines and paragraphs",
+    "title": "Swap two calls",
+    "task": "Run seed() first, followed by start().",
+    "hint": "dd cuts the current line and moves the cursor to the next line. Use p to put the cut line below it."
+  },
+  {
+    "id": 45,
+    "topic": "Lines and paragraphs",
+    "title": "Put a copy above a target",
+    "task": "Add a second flush() directly above finish(), keeping the original flush().",
+    "hint": "Copy the line with yy and move to finish() with 2j. Uppercase P puts the copy above the current line."
+  },
+  {
+    "id": 46,
+    "topic": "Lines and paragraphs",
+    "title": "Move a call with its comment",
+    "task": "Run verify() before send() and keep the delivery comment immediately above send().",
+    "hint": "Cut the comment and the call together with 2dd. Use p to put both after verify()."
+  },
+  {
+    "id": 47,
+    "topic": "Lines and paragraphs",
+    "title": "Select a block of lines",
+    "task": "Delete the three-line debug block, from // Debug through the second println. Keep publish().",
+    "hint": "V starts Visual Line mode. Extend the selection down two lines with 2j, then press d."
+  },
+  {
+    "id": 48,
+    "topic": "Lines and paragraphs",
+    "title": "Remove a paragraph",
+    "task": "Delete both v0 declarations and the blank line that follows them.",
+    "hint": "Blank lines separate paragraphs. From this paragraph, dap deletes its lines and the adjacent blank line."
+  },
+  {
+    "id": 49,
+    "topic": "Lines and paragraphs",
+    "title": "Copy a paragraph",
+    "task": "Repeat the load() and check() pair immediately before commit(). Keep the blank line after the first pair.",
+    "hint": "yip copies the paragraph between blank lines. } reaches the next blank line, j reaches commit(), and P puts the copy above it."
+  },
+  {
+    "id": 50,
+    "topic": "Lines and paragraphs",
+    "title": "Reorder a save sequence",
+    "task": "Move validate() before write() and finish with two consecutive flush() calls.",
+    "hint": "Cut validate() with dd, then use kP to put it above write(). From there, 2j reaches flush() and yyp duplicates it."
+  }
+]

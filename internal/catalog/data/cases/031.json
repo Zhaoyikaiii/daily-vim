@@ -1,0 +1,82 @@
+[
+  {
+    "id": 31,
+    "line": 3,
+    "column": 7,
+    "keys": "/endpoint<CR>cwhealthPath<Esc>",
+    "start": "package practice\n\nconst prefix = \"/v1\"\n\nconst endpoint = \"/health\"\n",
+    "goal": "package practice\n\nconst prefix = \"/v1\"\n\nconst healthPath = \"/health\"\n"
+  },
+  {
+    "id": 32,
+    "line": 5,
+    "column": 7,
+    "keys": "?jitter<CR>$r4",
+    "start": "package practice\n\nconst jitter = 2\n\nconst timeout = 30\n",
+    "goal": "package practice\n\nconst jitter = 4\n\nconst timeout = 30\n"
+  },
+  {
+    "id": 33,
+    "line": 3,
+    "column": 18,
+    "keys": "f:r/",
+    "start": "package practice\n\nconst apiPath = \"/api:v1\"\n",
+    "goal": "package practice\n\nconst apiPath = \"/api/v1\"\n"
+  },
+  {
+    "id": 34,
+    "line": 4,
+    "column": 19,
+    "keys": "dt)",
+    "start": "package practice\n\nfunc prefixSize(prefix, path string) int {\n\treturn len(prefix + path)\n}\n",
+    "goal": "package practice\n\nfunc prefixSize(prefix, path string) int {\n\treturn len(prefix)\n}\n"
+  },
+  {
+    "id": 35,
+    "line": 3,
+    "column": 30,
+    "keys": "F-r/",
+    "start": "package practice\n\nconst resource = \"api-v2-users\"\n",
+    "goal": "package practice\n\nconst resource = \"api-v2/users\"\n"
+  },
+  {
+    "id": 36,
+    "line": 3,
+    "column": 33,
+    "keys": "dT/",
+    "start": "package practice\n\nconst cache = \"root/cache/latest\"\n",
+    "goal": "package practice\n\nconst cache = \"root/cache/\"\n"
+  },
+  {
+    "id": 37,
+    "line": 3,
+    "column": 16,
+    "keys": "f:;r/",
+    "start": "package practice\n\nconst route = \"zone:api:users\"\n",
+    "goal": "package practice\n\nconst route = \"zone:api/users\"\n"
+  },
+  {
+    "id": 38,
+    "line": 3,
+    "column": 7,
+    "keys": "/queued<CR>ncwready<Esc>",
+    "start": "package practice\n\nconst pending = \"queued\"\nconst active = \"queued\"\n",
+    "goal": "package practice\n\nconst pending = \"queued\"\nconst active = \"ready\"\n"
+  },
+  {
+    "id": 39,
+    "line": 3,
+    "column": 18,
+    "keys": "ci\"ok<Esc>j.",
+    "start": "package practice\n\nconst stateA = \"wait\"\nconst stateB = \"busy\"\n",
+    "goal": "package practice\n\nconst stateA = \"ok\"\nconst stateB = \"ok\"\n"
+  },
+  {
+    "id": 40,
+    "line": 3,
+    "column": 11,
+    "keys": "*ciwtext<Esc>N.",
+    "start": "package practice\n\nfunc echo(msg string) string {\n\treturn msg\n}\n",
+    "goal": "package practice\n\nfunc echo(text string) string {\n\treturn text\n}\n"
+  }
+]

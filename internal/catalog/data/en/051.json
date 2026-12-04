@@ -1,0 +1,72 @@
+[
+  {
+    "id": 51,
+    "topic": "Visual selections and blocks",
+    "title": "Capitalize an environment key",
+    "task": "Change the eight characters inside the string app_port to APP_PORT.",
+    "hint": "Select the text inside the double quotes, then uppercase the selection."
+  },
+  {
+    "id": 52,
+    "topic": "Visual selections and blocks",
+    "title": "Replace a route prefix",
+    "task": "Change /api/legacy/users to /v2/users.",
+    "hint": "From the a in api, use Visual mode to select up to the second slash, leaving that slash in place."
+  },
+  {
+    "id": 53,
+    "topic": "Visual selections and blocks",
+    "title": "Count bytes directly",
+    "task": "Simplify len([]byte(name)) to len(name).",
+    "hint": "Select from the opening square bracket through the first opening parenthesis. Delete that selection, then remove the extra closing parenthesis at the end."
+  },
+  {
+    "id": 54,
+    "topic": "Visual selections and blocks",
+    "title": "Remove diagnostic output",
+    "task": "Delete both println statements and keep the return statement.",
+    "hint": "Press V to select the current line, extend the selection by one line, then delete it."
+  },
+  {
+    "id": 55,
+    "topic": "Visual selections and blocks",
+    "title": "Log after the error check",
+    "task": "Move both print statements below the error check, keeping their original order.",
+    "hint": "Cut both lines together. Move to the closing brace of the if statement and put the lines below it."
+  },
+  {
+    "id": 56,
+    "topic": "Visual selections and blocks",
+    "title": "Sort the region list",
+    "task": "Sort the three region names alphabetically.",
+    "hint": "Select the three complete element lines and run :sort on the selection."
+  },
+  {
+    "id": 57,
+    "topic": "Visual selections and blocks",
+    "title": "Comment out three calls",
+    "task": "Insert // followed by a space before each of the three println calls.",
+    "hint": "Select the column of three p characters in Visual Block mode and insert at the left edge."
+  },
+  {
+    "id": 58,
+    "topic": "Visual selections and blocks",
+    "title": "Strip a column of prefixes",
+    "task": "Remove the v1_ prefix from all three feature-flag strings.",
+    "hint": "Start at the first v and select a rectangle three characters wide and three lines high."
+  },
+  {
+    "id": 59,
+    "topic": "Visual selections and blocks",
+    "title": "Fix the date separators",
+    "task": "Replace the slash after the year in each date with a hyphen.",
+    "hint": "Select the vertical column containing the three slashes and replace the selection with r."
+  },
+  {
+    "id": 60,
+    "topic": "Visual selections and blocks",
+    "title": "Append units to metric names",
+    "task": "Change the three strings to cpu_ms, net_ms and ioq_ms.",
+    "hint": "Make a block selection over the last letter of each name, then append the suffix at its right edge."
+  }
+]

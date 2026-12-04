@@ -1,0 +1,82 @@
+[
+  {
+    "id": 41,
+    "line": 4,
+    "column": 2,
+    "keys": "dd",
+    "start": "package practice\n\nfunc report(emit func()) {\n\tprintln(\"debug\")\n\temit()\n}\n",
+    "goal": "package practice\n\nfunc report(emit func()) {\n\temit()\n}\n"
+  },
+  {
+    "id": 42,
+    "line": 4,
+    "column": 2,
+    "keys": "2dd",
+    "start": "package practice\n\nfunc notify(send func()) {\n\tprintln(\"begin\")\n\tprintln(\"sending\")\n\tsend()\n}\n",
+    "goal": "package practice\n\nfunc notify(send func()) {\n\tsend()\n}\n"
+  },
+  {
+    "id": 43,
+    "line": 4,
+    "column": 2,
+    "keys": "yyp",
+    "start": "package practice\n\nfunc tick(sample func()) {\n\tsample()\n}\n",
+    "goal": "package practice\n\nfunc tick(sample func()) {\n\tsample()\n\tsample()\n}\n"
+  },
+  {
+    "id": 44,
+    "line": 4,
+    "column": 2,
+    "keys": "ddp",
+    "start": "package practice\n\nfunc run(start, seed func()) {\n\tstart()\n\tseed()\n}\n",
+    "goal": "package practice\n\nfunc run(start, seed func()) {\n\tseed()\n\tstart()\n}\n"
+  },
+  {
+    "id": 45,
+    "line": 4,
+    "column": 2,
+    "keys": "yy2jP",
+    "start": "package practice\n\nfunc cycle(flush, write, finish func()) {\n\tflush()\n\twrite()\n\tfinish()\n}\n",
+    "goal": "package practice\n\nfunc cycle(flush, write, finish func()) {\n\tflush()\n\twrite()\n\tflush()\n\tfinish()\n}\n"
+  },
+  {
+    "id": 46,
+    "line": 4,
+    "column": 2,
+    "keys": "2ddp",
+    "start": "package practice\n\nfunc submit(verify, send func()) {\n\t// Deliver the payload.\n\tsend()\n\tverify()\n}\n",
+    "goal": "package practice\n\nfunc submit(verify, send func()) {\n\tverify()\n\t// Deliver the payload.\n\tsend()\n}\n"
+  },
+  {
+    "id": 47,
+    "line": 4,
+    "column": 2,
+    "keys": "V2jd",
+    "start": "package practice\n\nfunc finish(publish func()) {\n\t// Debug\n\tprintln(\"staged\")\n\tprintln(\"ready\")\n\tpublish()\n}\n",
+    "goal": "package practice\n\nfunc finish(publish func()) {\n\tpublish()\n}\n"
+  },
+  {
+    "id": 48,
+    "line": 3,
+    "column": 1,
+    "keys": "dap",
+    "start": "package practice\n\nconst v0Port = 81\nconst v0Path = \"/old\"\n\nconst port = 80\nconst path = \"/api\"\n",
+    "goal": "package practice\n\nconst port = 80\nconst path = \"/api\"\n"
+  },
+  {
+    "id": 49,
+    "line": 6,
+    "column": 2,
+    "keys": "yip}jP",
+    "start": "package practice\n\nfunc sync(load, check, commit func()) {\n\t// Prepare twice.\n\n\tload()\n\tcheck()\n\n\tcommit()\n}\n",
+    "goal": "package practice\n\nfunc sync(load, check, commit func()) {\n\t// Prepare twice.\n\n\tload()\n\tcheck()\n\n\tload()\n\tcheck()\n\tcommit()\n}\n"
+  },
+  {
+    "id": 50,
+    "line": 5,
+    "column": 2,
+    "keys": "ddkP2jyyp",
+    "start": "package practice\n\nfunc save(write, validate, flush func()) {\n\twrite()\n\tvalidate()\n\tflush()\n}\n",
+    "goal": "package practice\n\nfunc save(write, validate, flush func()) {\n\tvalidate()\n\twrite()\n\tflush()\n\tflush()\n}\n"
+  }
+]

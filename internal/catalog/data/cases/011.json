@@ -1,0 +1,82 @@
+[
+  {
+    "id": 11,
+    "line": 4,
+    "column": 2,
+    "keys": "wi!<Esc>",
+    "start": "package practice\n\nfunc fresh(stale bool) bool {\n\treturn stale\n}\n",
+    "goal": "package practice\n\nfunc fresh(stale bool) bool {\n\treturn !stale\n}\n"
+  },
+  {
+    "id": 12,
+    "line": 3,
+    "column": 16,
+    "keys": "brM",
+    "start": "package practice\n\nconst maxBytes = 1024\n",
+    "goal": "package practice\n\nconst MaxBytes = 1024\n"
+  },
+  {
+    "id": 13,
+    "line": 3,
+    "column": 17,
+    "keys": "eas<Esc>",
+    "start": "package practice\n\nconst metric = \"byte\"\n",
+    "goal": "package practice\n\nconst metric = \"bytes\"\n"
+  },
+  {
+    "id": 14,
+    "line": 4,
+    "column": 9,
+    "keys": "2wi2*<Esc>",
+    "start": "package practice\n\nfunc total(width, margin int) int {\n\treturn width + margin\n}\n",
+    "goal": "package practice\n\nfunc total(width, margin int) int {\n\treturn width + 2*margin\n}\n"
+  },
+  {
+    "id": 15,
+    "line": 4,
+    "column": 17,
+    "keys": "^i// <Esc>",
+    "start": "package practice\n\nfunc clearPreview(cache map[string]int) {\n\tdelete(cache, \"preview\")\n}\n",
+    "goal": "package practice\n\nfunc clearPreview(cache map[string]int) {\n\t// delete(cache, \"preview\")\n}\n"
+  },
+  {
+    "id": 16,
+    "line": 3,
+    "column": 7,
+    "keys": "$x",
+    "start": "package practice\n\nconst deadlineMS = 30000\n",
+    "goal": "package practice\n\nconst deadlineMS = 3000\n"
+  },
+  {
+    "id": 17,
+    "line": 5,
+    "column": 7,
+    "keys": "gg2j$r2",
+    "start": "package practice\n\nconst schema = 1\n\nconst minReader = 1\n",
+    "goal": "package practice\n\nconst schema = 2\n\nconst minReader = 1\n"
+  },
+  {
+    "id": 18,
+    "line": 3,
+    "column": 7,
+    "keys": "5GA lengths<Esc>",
+    "start": "package practice\n\nconst maxSize = 128\n\n// TODO: validate\n",
+    "goal": "package practice\n\nconst maxSize = 128\n\n// TODO: validate lengths\n"
+  },
+  {
+    "id": 19,
+    "line": 3,
+    "column": 7,
+    "keys": "5Gdd",
+    "start": "package practice\n\nconst v1 = 1\nconst v2 = 2\nconst legacy = 0\nconst latest = v2\n",
+    "goal": "package practice\n\nconst v1 = 1\nconst v2 = 2\nconst latest = v2\n"
+  },
+  {
+    "id": 20,
+    "line": 3,
+    "column": 9,
+    "keys": "2Wcwstderr<Esc>",
+    "start": "package practice\n\n// Pipe /api/v1/users to stdout\n",
+    "goal": "package practice\n\n// Pipe /api/v1/users to stderr\n"
+  }
+]

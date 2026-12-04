@@ -1,0 +1,82 @@
+[
+  {
+    "id": 21,
+    "line": 3,
+    "column": 11,
+    "keys": "dw",
+    "start": "package practice\n\n// Reject wholly empty inputs.\n",
+    "goal": "package practice\n\n// Reject empty inputs.\n"
+  },
+  {
+    "id": 22,
+    "line": 3,
+    "column": 7,
+    "keys": "cwlistenPort<Esc>",
+    "start": "package practice\n\nconst port = 8080\n",
+    "goal": "package practice\n\nconst listenPort = 8080\n"
+  },
+  {
+    "id": 23,
+    "line": 3,
+    "column": 17,
+    "keys": "D",
+    "start": "package practice\n\n// Keep records. Remove this draft note.\n",
+    "goal": "package practice\n\n// Keep records.\n"
+  },
+  {
+    "id": 24,
+    "line": 4,
+    "column": 15,
+    "keys": "C>= limit<Esc>",
+    "start": "package practice\n\nfunc full(count, limit int) bool {\n\treturn count < limit\n}\n",
+    "goal": "package practice\n\nfunc full(count, limit int) bool {\n\treturn count >= limit\n}\n"
+  },
+  {
+    "id": 25,
+    "line": 3,
+    "column": 28,
+    "keys": "di\"",
+    "start": "package practice\n\nconst defaultUser = \"guest-user\"\n",
+    "goal": "package practice\n\nconst defaultUser = \"\"\n"
+  },
+  {
+    "id": 26,
+    "line": 4,
+    "column": 17,
+    "keys": "ci(cache, key<Esc>",
+    "start": "package practice\n\nfunc evict(cache map[string]int, key string) {\n\tdelete(cache, \"old\")\n}\n",
+    "goal": "package practice\n\nfunc evict(cache map[string]int, key string) {\n\tdelete(cache, key)\n}\n"
+  },
+  {
+    "id": 27,
+    "line": 4,
+    "column": 11,
+    "keys": "ciwlive<Esc>",
+    "start": "package practice\n\nfunc useLive(cached, live bool) bool {\n\treturn cached\n}\n",
+    "goal": "package practice\n\nfunc useLive(cached, live bool) bool {\n\treturn live\n}\n"
+  },
+  {
+    "id": 28,
+    "line": 3,
+    "column": 14,
+    "keys": "daw",
+    "start": "package practice\n\n// Persist TEMP entries.\n",
+    "goal": "package practice\n\n// Persist entries.\n"
+  },
+  {
+    "id": 29,
+    "line": 5,
+    "column": 19,
+    "keys": "da(",
+    "start": "package practice\n\nfunc now() int { return 0 }\n\nvar callback = now()\n",
+    "goal": "package practice\n\nfunc now() int { return 0 }\n\nvar callback = now\n"
+  },
+  {
+    "id": 30,
+    "line": 4,
+    "column": 16,
+    "keys": "ci[:2<Esc>",
+    "start": "package practice\n\nfunc firstTwo(items []int) []int {\n\treturn items[1:3]\n}\n",
+    "goal": "package practice\n\nfunc firstTwo(items []int) []int {\n\treturn items[:2]\n}\n"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 91,
+    "topic": "Go refactoring",
+    "title": "Collapse a boolean return",
+    "task": "Replace the entire if statement and the final return false with a single return ready.",
+    "hint": "Delete the three-line branch with a count. The cursor lands on the return line you still need to edit."
+  },
+  {
+    "id": 92,
+    "topic": "Go refactoring",
+    "title": "Remove a nested debug branch",
+    "task": "Delete the entire if debug block, including its nested if n < 0 block, and keep return n.",
+    "hint": "Start on the outer opening brace and combine V with % to select complete lines through the matching brace."
+  },
+  {
+    "id": 93,
+    "topic": "Go refactoring",
+    "title": "Move a complete switch case",
+    "task": "Place case 1 before case 2. Preserve each case's return value and keep the default branch.",
+    "hint": "Cut case 2 and its return line together. Put both lines after the return belonging to case 1."
+  },
+  {
+    "id": 94,
+    "topic": "Go refactoring",
+    "title": "Correct the slice bounds",
+    "task": "Change values[0:end] to values[:end-1] to drop the final sample.",
+    "hint": "Delete the lower bound at the cursor, then find the closing bracket and insert the subtraction before it."
+  },
+  {
+    "id": 95,
+    "topic": "Go refactoring",
+    "title": "Clean up a growth function",
+    "task": "Rename capacity and its references to limit, then remove the entire debug print statement.",
+    "hint": "After a file-wide substitution, search for the only print statement and delete its line."
+  },
+  {
+    "id": 96,
+    "topic": "Go refactoring",
+    "title": "Schedule cleanup before the read",
+    "task": "Change close() to defer close() and move it above n := read().",
+    "hint": "Edit the call, then cut its line. From return, move up and use uppercase P to put the cleanup above the read."
+  },
+  {
+    "id": 97,
+    "topic": "Go refactoring",
+    "title": "Remove a compatibility alias",
+    "task": "Delete the OldID alias declaration and the blank line below it. Change the function parameter type from OldID to ID.",
+    "hint": "Cut two lines starting at the alias. Search for the remaining OldID and change that word."
+  },
+  {
+    "id": 98,
+    "topic": "Go refactoring",
+    "title": "Inline a string literal",
+    "task": "Remove the prefix declaration and replace its use in the return statement with the string literal \"hello\".",
+    "hint": "Use F to reach the opening quote and yank through the closing quote into register a. Delete the declaration, select the reference, and put the saved literal."
+  },
+  {
+    "id": 99,
+    "topic": "Go refactoring",
+    "title": "Invert a status check",
+    "task": "Change the condition to !ok. Return \"retry\" inside the branch and \"done\" after it.",
+    "hint": "Insert the exclamation mark before the condition, then use separate searches to find and change the return values."
+  },
+  {
+    "id": 100,
+    "topic": "Go refactoring",
+    "title": "Finish the byte-count refactor",
+    "task": "Rename count to totalBytes and rename the size field and its reference to bytes. Remove the loop's debug print.",
+    "hint": "Change the function name at the cursor, substitute the field name throughout the file, then find println and delete its line."
+  }
+]

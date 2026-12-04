@@ -1,0 +1,72 @@
+[
+  {
+    "id": 71,
+    "topic": "Counts and registers",
+    "title": "Trim an exported comment",
+    "task": "Delete old draft temporary and its trailing space from the comment.",
+    "hint": "Give the word motion a count so the delete operator covers three words."
+  },
+  {
+    "id": 72,
+    "topic": "Counts and registers",
+    "title": "Delete through two separators",
+    "task": "Remove the first two slice values and their separators, leaving 40 and 80.",
+    "hint": "Give f a count to reach the second comma. Delete through that comma, then remove the remaining space."
+  },
+  {
+    "id": 73,
+    "topic": "Counts and registers",
+    "title": "Emphasize two words",
+    "task": "Change read only to READ ONLY in the comment.",
+    "hint": "The gU operator accepts a motion. Give the word motion a count of two."
+  },
+  {
+    "id": 74,
+    "topic": "Counts and registers",
+    "title": "Join a wrapped expression",
+    "task": "Join the three lines of the return expression into one line, preserving the calculation.",
+    "hint": "A count before J sets the total number of lines to join, including the current line."
+  },
+  {
+    "id": 75,
+    "topic": "Counts and registers",
+    "title": "Save a reusable statement",
+    "task": "Add another println(separator) below println(\"closed\"). Keep the original call.",
+    "hint": "Yank the current line into register a, move to the destination, then put the line from that register."
+  },
+  {
+    "id": 76,
+    "topic": "Counts and registers",
+    "title": "Copy a name from its definition",
+    "task": "Replace MISSING in the return statement with the existing name maxUploadBytes.",
+    "hint": "Yank the name into a named register, visually select the placeholder, and put from that register."
+  },
+  {
+    "id": 77,
+    "topic": "Counts and registers",
+    "title": "Protect the last yank",
+    "task": "Change the fallback string to eu-north, matching primary.",
+    "hint": "Yank the text inside the first pair of quotes. Delete the target text into the black-hole register so the unnamed register still holds the source."
+  },
+  {
+    "id": 78,
+    "topic": "Counts and registers",
+    "title": "Return to a marked destination",
+    "task": "Insert a copy of the final println(\"audit\") immediately after println(\"begin\").",
+    "hint": "Mark the destination with ma, search for the source and yank its line. Return with 'a before putting it."
+  },
+  {
+    "id": 79,
+    "topic": "Counts and registers",
+    "title": "Change the third tag separator",
+    "task": "Replace the last colon in the tag with an equals sign. Keep the first two colons.",
+    "hint": "Find the first colon with f:. Repeat that character search with a counted semicolon."
+  },
+  {
+    "id": 80,
+    "topic": "Counts and registers",
+    "title": "Repeat an edit across a gap",
+    "task": "Change both \"discard\" strings to \"continue\" and keep \"break\" unchanged.",
+    "hint": "Change the first word, search for the other occurrence, then repeat the change with the dot command."
+  }
+]

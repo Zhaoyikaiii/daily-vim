@@ -1,0 +1,72 @@
+[
+  {
+    "id": 31,
+    "topic": "Search and repeat",
+    "title": "Search forward",
+    "task": "Find the endpoint declaration and rename it to healthPath.",
+    "hint": "Type / and the search term, then press Enter. Use cw at the match."
+  },
+  {
+    "id": 32,
+    "topic": "Search and repeat",
+    "title": "Search backward",
+    "task": "Change jitter from 2 to 4 in the earlier declaration.",
+    "hint": "? searches toward the start of the file. Once at the declaration, use $ to reach the value."
+  },
+  {
+    "id": 33,
+    "topic": "Search and repeat",
+    "title": "Find a character on the line",
+    "task": "Fix the path /api:v1 by changing the colon to a slash.",
+    "hint": "Press f and the character to land on its next occurrence on the same line."
+  },
+  {
+    "id": 34,
+    "topic": "Search and repeat",
+    "title": "Delete up to a delimiter",
+    "task": "Measure only prefix by removing the space, plus sign, space, and path from len(prefix + path).",
+    "hint": "t) lands just before the closing parenthesis. Combine it with d to keep the parenthesis."
+  },
+  {
+    "id": 35,
+    "topic": "Search and repeat",
+    "title": "Find a separator to the left",
+    "task": "Change the last hyphen in api-v2-users to a slash.",
+    "hint": "Uppercase F finds a character to the left. Starting near the end lets you find the last hyphen directly."
+  },
+  {
+    "id": 36,
+    "topic": "Search and repeat",
+    "title": "Trim a path from the right",
+    "task": "Remove latest from the end of the cache path. Keep its trailing slash and the closing quote.",
+    "hint": "With the cursor on the closing quote, T/ moves left to just after the slash. dT/ keeps the quote and the slash."
+  },
+  {
+    "id": 37,
+    "topic": "Search and repeat",
+    "title": "Repeat a character search",
+    "task": "Replace only the second colon in the route with a slash.",
+    "hint": "f: finds the first colon. The semicolon repeats that character search in the same direction."
+  },
+  {
+    "id": 38,
+    "topic": "Search and repeat",
+    "title": "Find the next match",
+    "task": "Change the second \"queued\" string to \"ready\". Keep the first string as it is.",
+    "hint": "After a forward / search, n moves to the next occurrence."
+  },
+  {
+    "id": 39,
+    "topic": "Search and repeat",
+    "title": "Repeat an edit with dot",
+    "task": "Change both status strings to \"ok\".",
+    "hint": "Use ci\" to change the first string. Move down with j, then press . to repeat that edit inside the second string."
+  },
+  {
+    "id": 40,
+    "topic": "Search and repeat",
+    "title": "Search for the word under the cursor",
+    "task": "Rename msg to text in both the parameter list and the return statement.",
+    "hint": "* searches for the whole word under the cursor. Change the match in the return statement. Then use N to find the parameter and . to repeat the edit."
+  }
+]

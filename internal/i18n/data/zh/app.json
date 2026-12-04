@@ -1,0 +1,17 @@
+{
+  "lang.unsupported": "无法识别语言 %q。可用语言为 en 和 zh。",
+  "cli.dir": "练习文件和进度数据库的存放目录",
+  "cli.zed": "Zed CLI 命令名或完整路径",
+  "cli.lang": "课程和界面语言（en 或 zh）",
+  "cli.usage": "用法：daily-vim [选项]",
+  "cli.extra": "无法识别参数 %q。可用 -h 查看选项。",
+  "zed.missing": "找不到 Zed 命令 %q。请将它加入 PATH，或用 -zed 指定路径。",
+  "zed.timeout": "打开 Zed 超时。可按 e 重试。",
+  "zed.failed": "无法打开 Zed：%s",
+  "session.empty": "题库为空。",
+  "session.locked": "这个练习目录已有训练器在运行，请切换到原来的终端。",
+  "progress.read": "读取 %s 失败：%s",
+  "progress.invalid": "%[2]s 中的题号 %[1]d 超出范围。",
+  "session.range": "题号超出范围。",
+  "check.difference": "第 %d 行仍与目标不同。"
+}

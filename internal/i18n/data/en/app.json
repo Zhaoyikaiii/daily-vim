@@ -1,0 +1,17 @@
+{
+  "lang.unsupported": "Unknown language %q. Choose en or zh.",
+  "cli.dir": "Directory for exercise files and the progress database",
+  "cli.zed": "Zed CLI command or full path",
+  "cli.lang": "Course and interface language (en or zh)",
+  "cli.usage": "Usage: daily-vim [options]",
+  "cli.extra": "Unexpected argument %q. Use -h to see the options.",
+  "zed.missing": "Cannot find the Zed CLI %q. Add it to PATH or pass its path with -zed.",
+  "zed.timeout": "Zed took too long to open. Press e to retry.",
+  "zed.failed": "Could not open Zed: %s",
+  "session.empty": "The course has no exercises.",
+  "session.locked": "A trainer is already running in this workspace. Switch to its terminal to continue.",
+  "progress.read": "Cannot read %s: %s",
+  "progress.invalid": "Exercise number %d in %s is out of range.",
+  "session.range": "Exercise number is out of range.",
+  "check.difference": "Line %d still differs from the target."
+}

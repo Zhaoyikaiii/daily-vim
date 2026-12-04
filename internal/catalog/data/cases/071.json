@@ -1,0 +1,82 @@
+[
+  {
+    "id": 71,
+    "line": 3,
+    "column": 17,
+    "keys": "d3w",
+    "start": "package practice\n\n// Limit is the old draft temporary maximum queue size.\nconst Limit = 8\n",
+    "goal": "package practice\n\n// Limit is the maximum queue size.\nconst Limit = 8\n"
+  },
+  {
+    "id": 72,
+    "line": 3,
+    "column": 21,
+    "keys": "d2f,x",
+    "start": "package practice\n\nvar samples = []int{10, 20, 40, 80}\n",
+    "goal": "package practice\n\nvar samples = []int{40, 80}\n"
+  },
+  {
+    "id": 73,
+    "line": 3,
+    "column": 18,
+    "keys": "gU2w",
+    "start": "package practice\n\n// Access grants read only permissions.\nconst Access = 4\n",
+    "goal": "package practice\n\n// Access grants READ ONLY permissions.\nconst Access = 4\n"
+  },
+  {
+    "id": 74,
+    "line": 4,
+    "column": 2,
+    "keys": "3J",
+    "start": "package practice\n\nfunc total(a, b, c int) int {\n\treturn a +\n\t\tb +\n\t\tc\n}\n",
+    "goal": "package practice\n\nfunc total(a, b, c int) int {\n\treturn a + b + c\n}\n"
+  },
+  {
+    "id": 75,
+    "line": 4,
+    "column": 2,
+    "keys": "\"ayy2j\"ap",
+    "start": "package practice\n\nfunc phases(separator string) {\n\tprintln(separator)\n\tprintln(\"running\")\n\tprintln(\"closed\")\n}\n",
+    "goal": "package practice\n\nfunc phases(separator string) {\n\tprintln(separator)\n\tprintln(\"running\")\n\tprintln(\"closed\")\n\tprintln(separator)\n}\n"
+  },
+  {
+    "id": 76,
+    "line": 3,
+    "column": 7,
+    "keys": "\"ayiw/MISSING<Enter>viw\"ap",
+    "start": "package practice\n\nconst maxUploadBytes = 1 << 20\n\nfunc uploadLimit() int { return MISSING }\n",
+    "goal": "package practice\n\nconst maxUploadBytes = 1 << 20\n\nfunc uploadLimit() int { return maxUploadBytes }\n"
+  },
+  {
+    "id": 77,
+    "line": 3,
+    "column": 18,
+    "keys": "yi\"j^f\"l\"_di\"P",
+    "start": "package practice\n\nconst primary = \"eu-north\"\nconst fallback = \"local\"\n",
+    "goal": "package practice\n\nconst primary = \"eu-north\"\nconst fallback = \"eu-north\"\n"
+  },
+  {
+    "id": 78,
+    "line": 4,
+    "column": 2,
+    "keys": "ma/audit<Enter>yy'ap",
+    "start": "package practice\n\nfunc pipeline() {\n\tprintln(\"begin\")\n\tprintln(\"decode\")\n\tprintln(\"validate\")\n\tprintln(\"audit\")\n}\n",
+    "goal": "package practice\n\nfunc pipeline() {\n\tprintln(\"begin\")\n\tprintln(\"audit\")\n\tprintln(\"decode\")\n\tprintln(\"validate\")\n\tprintln(\"audit\")\n}\n"
+  },
+  {
+    "id": 79,
+    "line": 3,
+    "column": 14,
+    "keys": "f:2;r=",
+    "start": "package practice\n\nconst tag = \"service:region:port:8080\"\n",
+    "goal": "package practice\n\nconst tag = \"service:region:port=8080\"\n"
+  },
+  {
+    "id": 80,
+    "line": 4,
+    "column": 3,
+    "keys": "ciwcontinue<Esc>/discard<Enter>.",
+    "start": "package practice\n\nvar actions = []string{\n\t\"discard\",\n\t\"break\",\n\t\"discard\",\n}\n",
+    "goal": "package practice\n\nvar actions = []string{\n\t\"continue\",\n\t\"break\",\n\t\"continue\",\n}\n"
+  }
+]

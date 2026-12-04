@@ -1,0 +1,82 @@
+[
+  {
+    "id": 61,
+    "line": 3,
+    "column": 1,
+    "keys": "/reject<Enter>ciwdenied<Esc>",
+    "start": "package practice\n\nfunc verdict(ok bool) string {\n\tif ok {\n\t\treturn \"allow\"\n\t}\n\treturn \"reject\"\n}\n",
+    "goal": "package practice\n\nfunc verdict(ok bool) string {\n\tif ok {\n\t\treturn \"allow\"\n\t}\n\treturn \"denied\"\n}\n"
+  },
+  {
+    "id": 62,
+    "line": 5,
+    "column": 6,
+    "keys": "?pending<Enter>ciwready<Esc>",
+    "start": "package practice\n\nfunc cold() string { return \"pending\" }\nfunc warm() string { return \"pending\" }\nfunc done() bool   { return true }\n",
+    "goal": "package practice\n\nfunc cold() string { return \"pending\" }\nfunc warm() string { return \"ready\" }\nfunc done() bool   { return true }\n"
+  },
+  {
+    "id": 63,
+    "line": 4,
+    "column": 11,
+    "keys": "*nciwtock<Esc>",
+    "start": "package practice\n\nfunc beat() {\n\tprintln(\"tick\")\n\tprintln(\"tick\")\n\tprintln(\"tick\", 3)\n}\n",
+    "goal": "package practice\n\nfunc beat() {\n\tprintln(\"tick\")\n\tprintln(\"tick\")\n\tprintln(\"tock\", 3)\n}\n"
+  },
+  {
+    "id": 64,
+    "line": 3,
+    "column": 1,
+    "keys": ":s/TODO/DONE/<Enter>",
+    "start": "package practice\n\n// TODO: parse header\n// TODO: parse body\nconst protocol = 1\n",
+    "goal": "package practice\n\n// DONE: parse header\n// TODO: parse body\nconst protocol = 1\n"
+  },
+  {
+    "id": 65,
+    "line": 4,
+    "column": 2,
+    "keys": ":%s/tmp/base/g<Enter>",
+    "start": "package practice\n\nfunc double(n int) int {\n\ttmp := n + 1\n\treturn tmp + tmp\n}\n",
+    "goal": "package practice\n\nfunc double(n int) int {\n\tbase := n + 1\n\treturn base + base\n}\n"
+  },
+  {
+    "id": 66,
+    "line": 4,
+    "column": 3,
+    "keys": ":4,5s/edge/core/g<Enter>",
+    "start": "package practice\n\nvar routes = []string{\n\t\"edge-a\",\n\t\"edge-b\",\n\t\"edge-c\",\n}\n",
+    "goal": "package practice\n\nvar routes = []string{\n\t\"core-a\",\n\t\"core-b\",\n\t\"edge-c\",\n}\n"
+  },
+  {
+    "id": 67,
+    "line": 4,
+    "column": 2,
+    "keys": "Vj:s/x/y/g<Enter>",
+    "start": "package practice\n\nfunc blend(x, y int) int {\n\ta := x + x\n\tb := x * x\n\treturn a + b + x\n}\n",
+    "goal": "package practice\n\nfunc blend(x, y int) int {\n\ta := y + y\n\tb := y * y\n\treturn a + b + x\n}\n"
+  },
+  {
+    "id": 68,
+    "line": 4,
+    "column": 3,
+    "keys": ":%s/v[0-9]/v5/g<Enter>",
+    "start": "package practice\n\nvar endpoints = []string{\n\t\"/v1/users\",\n\t\"/v2/items\",\n\t\"/v4/jobs\",\n}\n",
+    "goal": "package practice\n\nvar endpoints = []string{\n\t\"/v5/users\",\n\t\"/v5/items\",\n\t\"/v5/jobs\",\n}\n"
+  },
+  {
+    "id": 69,
+    "line": 3,
+    "column": 1,
+    "keys": ":%s/DEBUG$/INFO/g<Enter>",
+    "start": "package practice\n\n// upload: DEBUG\n// DEBUG is verbose\n// sync: DEBUG\nconst verbose = true\n",
+    "goal": "package practice\n\n// upload: INFO\n// DEBUG is verbose\n// sync: INFO\nconst verbose = true\n"
+  },
+  {
+    "id": 70,
+    "line": 3,
+    "column": 25,
+    "keys": ":%s/worker\\([0-9]\\)/node-\\1/g<Enter>",
+    "start": "package practice\n\nvar workers = []string{\"worker2\", \"worker5\", \"worker8\"}\n",
+    "goal": "package practice\n\nvar workers = []string{\"node-2\", \"node-5\", \"node-8\"}\n"
+  }
+]

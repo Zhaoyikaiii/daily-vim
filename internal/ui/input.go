@@ -1,0 +1,125 @@
+package ui
+
+import (
+	"strconv"
+
+	tea "github.com/charmbracelet/bubbletea"
+)
+
+func (m *model) handleKey(key string) tea.Cmd {
+	switch {
+	case key == "ctrl+c":
+		return tea.Quit
+	case m.confirmReset:
+		m.confirmReset = false
+		if key == "y" || key == "Y" {
+			m.action(m.backend.Reset(), "ui.status.reset")
+		}
+	case key == "q":
+		return tea.Quit
+	case m.browsing:
+		m.browseKey(key)
+	default:
+		m.practiceKey(key)
+	}
+	return nil
+}
+
+func (m *model) practiceKey(key string) {
+	switch key {
+	case "l", "tab":
+		m.openList()
+	case "h":
+		m.togglePanel(hint)
+	case "a":
+		m.togglePanel(answer)
+	case "g":
+		m.togglePanel(goalCode)
+	case "e":
+		m.action(m.backend.Open(m.state.Index), "ui.status.opened")
+	case "r":
+		m.confirmReset = true
+	case "esc":
+		m.panel, m.scroll = startCode, 0
+	default:
+		if isDigit(key) {
+			m.openList()
+			m.typeDigit(key)
+		} else {
+			m.scroll = min(m.maxScroll, max(0, m.scroll+m.moveBy(key)))
+		}
+	}
+}
+
+func (m *model) togglePanel(next panel) {
+	if m.panel == next {
+		next = startCode
+	}
+	m.panel, m.scroll = next, 0
+}
+
+func (m *model) openList() {
+	m.browsing, m.selection, m.number = true, m.state.Index, ""
+}
+
+func (m *model) moveBy(key string) int {
+	switch key {
+	case "down", "j":
+		return 1
+	case "up", "k":
+		return -1
+	case "pgdown", "ctrl+d":
+		return m.pageSize
+	case "pgup", "ctrl+u":
+		return -m.pageSize
+	}
+	return 0
+}
+
+func (m *model) browseKey(key string) {
+	switch key {
+	case "esc", "tab", "l":
+		m.browsing = false
+	case "enter":
+		if m.number == "" || m.validNumber() {
+			m.action(m.backend.Open(m.selection), "ui.status.opened")
+			m.browsing = false
+		}
+	case "backspace", "ctrl+h":
+		if len(m.number) > 0 {
+			m.setNumber(m.number[:len(m.number)-1])
+		}
+	case "home":
+		m.selection, m.number = 0, ""
+	case "end":
+		m.selection, m.number = len(m.lessons)-1, ""
+	default:
+		if isDigit(key) {
+			m.typeDigit(key)
+		} else if move := m.moveBy(key); move != 0 {
+			m.selection, m.number = min(len(m.lessons)-1, max(0, m.selection+move)), ""
+		}
+	}
+}
+
+func isDigit(key string) bool { return len(key) == 1 && key[0] >= '0' && key[0] <= '9' }
+
+func (m *model) typeDigit(key string) {
+	if len(m.number) >= len(strconv.Itoa(len(m.lessons))) {
+		m.number = ""
+	}
+	m.setNumber(m.number + key)
+}
+
+func (m *model) validNumber() bool {
+	n, _ := strconv.Atoi(m.number)
+	return n >= 1 && n <= len(m.lessons)
+}
+
+func (m *model) setNumber(s string) {
+	m.number = s
+	if m.validNumber() {
+		n, _ := strconv.Atoi(s)
+		m.selection = n - 1
+	}
+}

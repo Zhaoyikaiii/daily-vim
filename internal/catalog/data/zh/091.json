@@ -1,0 +1,72 @@
+[
+  {
+    "id": 91,
+    "topic": "Go 综合重构",
+    "title": "折叠布尔返回",
+    "task": "把整个 if 和最后的 return false 简化成一条 return ready。",
+    "hint": "先用计数删除三行分支，光标落在原先的最后一条 return 上。"
+  },
+  {
+    "id": 92,
+    "topic": "Go 综合重构",
+    "title": "移除多层调试分支",
+    "task": "删除整个 if debug 块，包括内部的 if n < 0 块，保留 return n。",
+    "hint": "从外层左花括号开始，用 V 和 % 把选区扩展到配对的整行。"
+  },
+  {
+    "id": 93,
+    "topic": "Go 综合重构",
+    "title": "移动一个完整的 case",
+    "task": "让 case 1 出现在 case 2 之前；各自的返回值和 default 保持原样。",
+    "hint": "把 case 2 与其 return 两行一起剪切，粘到 case 1 的 return 之后。"
+  },
+  {
+    "id": 94,
+    "topic": "Go 综合重构",
+    "title": "修正切片边界",
+    "task": "把窗口从 values[0:end] 改为 values[:end-1]，去掉最后一个样本。",
+    "hint": "起点在下界 0；删掉它，再跳到右方括号，在它之前插入减法。"
+  },
+  {
+    "id": 95,
+    "topic": "Go 综合重构",
+    "title": "清理扩容函数",
+    "task": "把参数 capacity 和它的引用改成 limit，并删除打印 debug 的整行。",
+    "hint": "全文件替换完成后，按内容搜索唯一的打印语句并删除。"
+  },
+  {
+    "id": 96,
+    "topic": "Go 综合重构",
+    "title": "把释放操作移到读取前",
+    "task": "把 close() 改成 defer close()，并把它移到 n := read() 之前。",
+    "hint": "先修改调用，再剪切整行。此时光标在 return，上移后用大写 P 粘到读取行上方。"
+  },
+  {
+    "id": 97,
+    "topic": "Go 综合重构",
+    "title": "拆掉兼容层",
+    "task": "删除旧类型的别名声明和它下面的空行，把函数参数类型从 OldID 改成 ID。",
+    "hint": "从别名声明出发剪掉两行，再搜索剩下的 OldID 并改词。"
+  },
+  {
+    "id": 98,
+    "topic": "Go 综合重构",
+    "title": "内联字符串常量",
+    "task": "删除 prefix 的声明，并在 return 原先引用 prefix 的位置写入字符串字面量 \"hello\"。",
+    "hint": "用 F 找到左引号，从这里复制到右引号，存入寄存器 a。删除声明，再覆盖返回语句里的 prefix。"
+  },
+  {
+    "id": 99,
+    "topic": "Go 综合重构",
+    "title": "反转判断并更新状态名",
+    "task": "把 if 条件改为 !ok，分支内返回 \"retry\"，分支外返回 \"done\"。",
+    "hint": "先在条件前插入感叹号，再用搜索逐一定位返回值，保持控制流结构。"
+  },
+  {
+    "id": 100,
+    "topic": "Go 综合重构",
+    "title": "交付一个字节汇总函数",
+    "task": "把函数 count 改名为 totalBytes，把字段 size 及引用都改成 bytes，删除循环中的调试打印。",
+    "hint": "先从函数名做局部改词，再做全文件字段替换；最后搜索 println 并删除它所在的行。"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": 51,
+    "line": 3,
+    "column": 18,
+    "keys": "vi\"U",
+    "start": "package practice\n\nconst portKey = \"app_port\"\n",
+    "goal": "package practice\n\nconst portKey = \"APP_PORT\"\n"
+  },
+  {
+    "id": 52,
+    "line": 3,
+    "column": 21,
+    "keys": "v2t/cv2<Esc>",
+    "start": "package practice\n\nconst usersPath = \"/api/legacy/users\"\n",
+    "goal": "package practice\n\nconst usersPath = \"/v2/users\"\n"
+  },
+  {
+    "id": 53,
+    "line": 4,
+    "column": 13,
+    "keys": "vf(d$x",
+    "start": "package practice\n\nfunc byteCount(name string) int {\n\treturn len([]byte(name))\n}\n",
+    "goal": "package practice\n\nfunc byteCount(name string) int {\n\treturn len(name)\n}\n"
+  },
+  {
+    "id": 54,
+    "line": 4,
+    "column": 2,
+    "keys": "Vjd",
+    "start": "package practice\n\nfunc square(n int) int {\n\tprintln(\"input\", n)\n\tprintln(\"output\", n*n)\n\treturn n * n\n}\n",
+    "goal": "package practice\n\nfunc square(n int) int {\n\treturn n * n\n}\n"
+  },
+  {
+    "id": 55,
+    "line": 4,
+    "column": 2,
+    "keys": "Vjd2jp",
+    "start": "package practice\n\nfunc report(err error) {\n\tprintln(\"request complete\")\n\tprintln(\"checking result\")\n\tif err != nil {\n\t\treturn\n\t}\n}\n",
+    "goal": "package practice\n\nfunc report(err error) {\n\tif err != nil {\n\t\treturn\n\t}\n\tprintln(\"request complete\")\n\tprintln(\"checking result\")\n}\n"
+  },
+  {
+    "id": 56,
+    "line": 4,
+    "column": 2,
+    "keys": "V2j:sort<Enter>",
+    "start": "package practice\n\nvar regions = []string{\n\t\"west\",\n\t\"east\",\n\t\"north\",\n}\n",
+    "goal": "package practice\n\nvar regions = []string{\n\t\"east\",\n\t\"north\",\n\t\"west\",\n}\n"
+  },
+  {
+    "id": 57,
+    "line": 4,
+    "column": 2,
+    "keys": "<Ctrl-v>2jI// <Esc>",
+    "start": "package practice\n\nfunc trace() {\n\tprintln(\"open\")\n\tprintln(\"read\")\n\tprintln(\"close\")\n}\n",
+    "goal": "package practice\n\nfunc trace() {\n\t// println(\"open\")\n\t// println(\"read\")\n\t// println(\"close\")\n}\n"
+  },
+  {
+    "id": 58,
+    "line": 4,
+    "column": 3,
+    "keys": "<Ctrl-v>2j2ld",
+    "start": "package practice\n\nvar flags = []string{\n\t\"v1_cache\",\n\t\"v1_trace\",\n\t\"v1_probe\",\n}\n",
+    "goal": "package practice\n\nvar flags = []string{\n\t\"cache\",\n\t\"trace\",\n\t\"probe\",\n}\n"
+  },
+  {
+    "id": 59,
+    "line": 4,
+    "column": 7,
+    "keys": "<Ctrl-v>2jr-",
+    "start": "package practice\n\nvar days = []string{\n\t\"2025/10-01\",\n\t\"2025/11-05\",\n\t\"2025/12-09\",\n}\n",
+    "goal": "package practice\n\nvar days = []string{\n\t\"2025-10-01\",\n\t\"2025-11-05\",\n\t\"2025-12-09\",\n}\n"
+  },
+  {
+    "id": 60,
+    "line": 4,
+    "column": 5,
+    "keys": "<Ctrl-v>2jA_ms<Esc>",
+    "start": "package practice\n\nvar metrics = []string{\n\t\"cpu\",\n\t\"net\",\n\t\"ioq\",\n}\n",
+    "goal": "package practice\n\nvar metrics = []string{\n\t\"cpu_ms\",\n\t\"net_ms\",\n\t\"ioq_ms\",\n}\n"
+  }
+]

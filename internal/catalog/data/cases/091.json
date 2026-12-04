@@ -1,0 +1,82 @@
+[
+  {
+    "id": 91,
+    "line": 4,
+    "column": 2,
+    "keys": "3dd^wciwready<Esc>",
+    "start": "package practice\n\nfunc available(ready bool) bool {\n\tif ready {\n\t\treturn true\n\t}\n\treturn false\n}\n",
+    "goal": "package practice\n\nfunc available(ready bool) bool {\n\treturn ready\n}\n"
+  },
+  {
+    "id": 92,
+    "line": 4,
+    "column": 11,
+    "keys": "V%d",
+    "start": "package practice\n\nfunc inspect(n int, debug bool) int {\n\tif debug {\n\t\tif n < 0 {\n\t\t\tprintln(\"negative\")\n\t\t}\n\t\tprintln(n)\n\t}\n\treturn n\n}\n",
+    "goal": "package practice\n\nfunc inspect(n int, debug bool) int {\n\treturn n\n}\n"
+  },
+  {
+    "id": 93,
+    "line": 5,
+    "column": 2,
+    "keys": "2ddjp",
+    "start": "package practice\n\nfunc level(code int) string {\n\tswitch code {\n\tcase 2:\n\t\treturn \"warn\"\n\tcase 1:\n\t\treturn \"info\"\n\tdefault:\n\t\treturn \"unknown\"\n\t}\n}\n",
+    "goal": "package practice\n\nfunc level(code int) string {\n\tswitch code {\n\tcase 1:\n\t\treturn \"info\"\n\tcase 2:\n\t\treturn \"warn\"\n\tdefault:\n\t\treturn \"unknown\"\n\t}\n}\n"
+  },
+  {
+    "id": 94,
+    "line": 4,
+    "column": 16,
+    "keys": "xf]i-1<Esc>",
+    "start": "package practice\n\nfunc window(values []int, end int) []int {\n\treturn values[0:end]\n}\n",
+    "goal": "package practice\n\nfunc window(values []int, end int) []int {\n\treturn values[:end-1]\n}\n"
+  },
+  {
+    "id": 95,
+    "line": 3,
+    "column": 1,
+    "keys": ":%s/capacity/limit/g<Enter>/println<Enter>dd",
+    "start": "package practice\n\nfunc grow(capacity int) int {\n\tprintln(\"debug\", capacity)\n\treturn capacity * 2\n}\n",
+    "goal": "package practice\n\nfunc grow(limit int) int {\n\treturn limit * 2\n}\n"
+  },
+  {
+    "id": 96,
+    "line": 5,
+    "column": 2,
+    "keys": "Idefer <Esc>ddkP",
+    "start": "package practice\n\nfunc consume(read func() int, close func()) int {\n\tn := read()\n\tclose()\n\treturn n\n}\n",
+    "goal": "package practice\n\nfunc consume(read func() int, close func()) int {\n\tdefer close()\n\tn := read()\n\treturn n\n}\n"
+  },
+  {
+    "id": 97,
+    "line": 5,
+    "column": 1,
+    "keys": "2dd/OldID<Enter>ciwID<Esc>",
+    "start": "package practice\n\ntype ID int\n\ntype OldID = ID\n\nfunc number(id OldID) int { return int(id) }\n",
+    "goal": "package practice\n\ntype ID int\n\nfunc number(id ID) int { return int(id) }\n"
+  },
+  {
+    "id": 98,
+    "line": 4,
+    "column": 13,
+    "keys": "F\"\"ayf\"dd^wviw\"ap",
+    "start": "package practice\n\nfunc greet(id string) string {\n\tprefix := \"hello\"\n\treturn prefix + \", \" + id\n}\n",
+    "goal": "package practice\n\nfunc greet(id string) string {\n\treturn \"hello\" + \", \" + id\n}\n"
+  },
+  {
+    "id": 99,
+    "line": 4,
+    "column": 5,
+    "keys": "i!<Esc>/success<Enter>ciwretry<Esc>/failure<Enter>ciwdone<Esc>",
+    "start": "package practice\n\nfunc label(ok bool) string {\n\tif ok {\n\t\treturn \"success\"\n\t}\n\treturn \"failure\"\n}\n",
+    "goal": "package practice\n\nfunc label(ok bool) string {\n\tif !ok {\n\t\treturn \"retry\"\n\t}\n\treturn \"done\"\n}\n"
+  },
+  {
+    "id": 100,
+    "line": 7,
+    "column": 6,
+    "keys": "ciwtotalBytes<Esc>:%s/size/bytes/g<Enter>/println<Enter>dd",
+    "start": "package practice\n\ntype item struct {\n\tsize int\n}\n\nfunc count(items []item) int {\n\tn := 0\n\tfor _, v := range items {\n\t\tprintln(\"debug\", v)\n\t\tn += v.size\n\t}\n\treturn n\n}\n",
+    "goal": "package practice\n\ntype item struct {\n\tbytes int\n}\n\nfunc totalBytes(items []item) int {\n\tn := 0\n\tfor _, v := range items {\n\t\tn += v.bytes\n\t}\n\treturn n\n}\n"
+  }
+]
