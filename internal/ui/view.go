@@ -4,6 +4,8 @@ import (
 	"strings"
 	"unicode"
 
+	"daily-vim/internal/i18n"
+
 	"github.com/charmbracelet/x/ansi"
 )
 
@@ -77,6 +79,9 @@ func (m *model) render(rows []row) string {
 
 func (m *model) footer() []row {
 	b := block{width: m.width}
+	if m.languageErr != nil {
+		b.add(m.lang.T("ui.language.error", i18n.LocalizeError(m.languageErr, m.lang)), warnStyle)
+	}
 	switch {
 	case m.confirmReset:
 		b.add(m.lang.T("ui.reset.prompt", m.state.Index+1), warnStyle)

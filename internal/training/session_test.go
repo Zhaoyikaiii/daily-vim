@@ -16,7 +16,7 @@ func TestWholeCourse(t *testing.T) {
 	lessons, lang := fixture(t)
 	var opened string
 	count := 0
-	open := func(path string, line, col int) error {
+	open := func(path string, line, col int, _ i18n.Bundle) error {
 		if line != lessons[count].Line || col != lessons[count].Column {
 			t.Fatalf("exercise %d: wrong cursor %d:%d", count+1, line, col)
 		}
@@ -62,7 +62,7 @@ func TestSwitchResumeRetryAndReset(t *testing.T) {
 	root := t.TempDir()
 	all, lang := fixture(t)
 	lessons := all[:3]
-	open := func(string, int, int) error { return nil }
+	open := func(string, int, int, i18n.Bundle) error { return nil }
 	s, err := New(root, lessons, open, lang)
 	if err != nil {
 		t.Fatal(err)
@@ -82,7 +82,7 @@ func TestSwitchResumeRetryAndReset(t *testing.T) {
 		t.Fatal(err)
 	}
 	write(t, s.path(2), lessons[2].Goal)
-	s.openFile = func(string, int, int) error { return errors.New("editor closed") }
+	s.openFile = func(string, int, int, i18n.Bundle) error { return errors.New("editor closed") }
 	if pass, finished, err := s.Check(); !pass || finished || err == nil {
 		t.Fatal("editor failure lost the pass or was not reported")
 	}
@@ -136,7 +136,7 @@ func TestInvalidProgressPreserved(t *testing.T) {
 
 func TestCheckIgnoresInactiveLesson(t *testing.T) {
 	lessons, lang := fixture(t)
-	s, err := New(t.TempDir(), lessons, func(string, int, int) error { return nil }, lang)
+	s, err := New(t.TempDir(), lessons, func(string, int, int, i18n.Bundle) error { return nil }, lang)
 	if err != nil {
 		t.Fatal(err)
 	}

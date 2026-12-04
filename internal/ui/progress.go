@@ -3,6 +3,8 @@ package ui
 import (
 	"strings"
 
+	"daily-vim/internal/i18n"
+
 	"github.com/charmbracelet/x/ansi"
 )
 
@@ -55,18 +57,18 @@ func (m *model) stage() string {
 
 func (m *model) practiceStatus() row {
 	switch {
-	case m.problem != "":
-		return row{m.problem, warnStyle}
-	case m.checkErr != "":
-		return row{m.checkErr, warnStyle}
+	case m.problem != nil:
+		return row{i18n.LocalizeError(m.problem, m.lang), warnStyle}
+	case m.checkErr != nil:
+		return row{i18n.LocalizeError(m.checkErr, m.lang), warnStyle}
 	case m.feedback != "":
 		return row{m.lang.T("ui.status.mismatch", m.feedback), warnStyle}
 	case m.state.Done[m.state.Index] && m.completed() == len(m.lessons):
 		return row{m.lang.T("ui.status.finished"), okStyle}
 	case m.state.Done[m.state.Index]:
 		return row{m.lang.T("ui.practice.replay"), okStyle}
-	case m.notice != "":
-		return row{m.notice, okStyle}
+	case m.notice.key != "":
+		return row{m.lang.T(m.notice.key, m.notice.args...), okStyle}
 	case m.width < 55:
 		return row{m.lang.T("ui.status.waitingShort"), mutedStyle}
 	default:

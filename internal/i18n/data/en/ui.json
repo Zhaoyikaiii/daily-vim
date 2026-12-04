@@ -1,5 +1,6 @@
 {
   "ui.error.progress": "Cannot open the course. The saved progress does not match the lesson catalog.",
+  "ui.language.error": "Could not switch language · %s",
   "ui.header.practice": "Daily Vim",
   "ui.header.catalog": "Daily Vim / Lessons",
   "ui.status.reset": "Starting code restored · Waiting for a save",
@@ -7,13 +8,13 @@
   "ui.status.finished": "✓ Course complete · Press r to repeat this lesson.",
   "ui.status.opened": "Lesson opened in Zed · Waiting for a save",
   "ui.reset.prompt": "Reset lesson %03d? This overwrites your practice file and clears its completion record.",
-  "ui.reset.keys": "y confirm   any other key cancel",
+  "ui.reset.keys": "L 中文   y confirm   any other key cancel",
   "ui.list.jump": "Go to #%s  (1–%d)",
-  "ui.list.navigation": "0–9 jump   j/k select   PgUp/PgDn page",
+  "ui.list.navigation": "L 中文   0–9 jump   j/k select   PgUp/PgDn page",
   "ui.list.actions": "Enter open   Esc back   q quit",
   "ui.list.current": "current",
   "ui.practice.details": "h hint   a keys   j/k scroll",
-  "ui.practice.actions": "l lessons   e open in Zed   r reset   q quit",
+  "ui.practice.actions": "L 中文   l lessons   e open in Zed   r reset   q quit",
   "ui.practice.hint": "Hint",
   "ui.practice.answer": "One possible key sequence",
   "ui.practice.replay": "Passed. Press r to try again from the starting code.",
@@ -24,5 +25,5 @@
   "ui.practice.task": "What to do · %s",
   "ui.practice.tip": "Vim tip · %s",
   "ui.practice.stage": "Stage %d/%d · %s",
-  "ui.practice.compactKeys": "h hint  a keys  l list  q quit"
+  "ui.practice.compactKeys": "L 中文  h hint  a keys  l list  q quit"
 }

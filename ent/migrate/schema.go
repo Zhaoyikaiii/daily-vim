@@ -23,6 +23,7 @@ var (
 	SessionsColumns = []*schema.Column{
 		{Name: "id", Type: field.TypeInt, Increment: true},
 		{Name: "current_lesson", Type: field.TypeInt},
+		{Name: "locale", Type: field.TypeEnum, Enums: []string{"en", "zh"}, Default: "en"},
 	}
 	// SessionsTable holds the schema information for the "sessions" table.
 	SessionsTable = &schema.Table{

@@ -48,6 +48,20 @@ func (_u *SessionUpdate) AddCurrentLesson(v int) *SessionUpdate {
 	return _u
 }
 
+// SetLocale sets the "locale" field.
+func (_u *SessionUpdate) SetLocale(v session.Locale) *SessionUpdate {
+	_u.mutation.SetLocale(v)
+	return _u
+}
+
+// SetNillableLocale sets the "locale" field if the given value is not nil.
+func (_u *SessionUpdate) SetNillableLocale(v *session.Locale) *SessionUpdate {
+	if v != nil {
+		_u.SetLocale(*v)
+	}
+	return _u
+}
+
 // Mutation returns the SessionMutation object of the builder.
 func (_u *SessionUpdate) Mutation() *SessionMutation {
 	return _u.mutation
@@ -87,6 +101,11 @@ func (_u *SessionUpdate) check() error {
 			return &ValidationError{Name: "current_lesson", err: fmt.Errorf(`ent: validator failed for field "Session.current_lesson": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.Locale(); ok {
+		if err := session.LocaleValidator(v); err != nil {
+			return &ValidationError{Name: "locale", err: fmt.Errorf(`ent: validator failed for field "Session.locale": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -107,6 +126,9 @@ func (_u *SessionUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.AddedCurrentLesson(); ok {
 		_spec.AddField(session.FieldCurrentLesson, field.TypeInt, value)
+	}
+	if value, ok := _u.mutation.Locale(); ok {
+		_spec.SetField(session.FieldLocale, field.TypeEnum, value)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
@@ -146,6 +168,20 @@ func (_u *SessionUpdateOne) SetNillableCurrentLesson(v *int) *SessionUpdateOne {
 // AddCurrentLesson adds value to the "current_lesson" field.
 func (_u *SessionUpdateOne) AddCurrentLesson(v int) *SessionUpdateOne {
 	_u.mutation.AddCurrentLesson(v)
+	return _u
+}
+
+// SetLocale sets the "locale" field.
+func (_u *SessionUpdateOne) SetLocale(v session.Locale) *SessionUpdateOne {
+	_u.mutation.SetLocale(v)
+	return _u
+}
+
+// SetNillableLocale sets the "locale" field if the given value is not nil.
+func (_u *SessionUpdateOne) SetNillableLocale(v *session.Locale) *SessionUpdateOne {
+	if v != nil {
+		_u.SetLocale(*v)
+	}
 	return _u
 }
 
@@ -201,6 +237,11 @@ func (_u *SessionUpdateOne) check() error {
 			return &ValidationError{Name: "current_lesson", err: fmt.Errorf(`ent: validator failed for field "Session.current_lesson": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.Locale(); ok {
+		if err := session.LocaleValidator(v); err != nil {
+			return &ValidationError{Name: "locale", err: fmt.Errorf(`ent: validator failed for field "Session.locale": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -238,6 +279,9 @@ func (_u *SessionUpdateOne) sqlSave(ctx context.Context) (_node *Session, err er
 	}
 	if value, ok := _u.mutation.AddedCurrentLesson(); ok {
 		_spec.AddField(session.FieldCurrentLesson, field.TypeInt, value)
+	}
+	if value, ok := _u.mutation.Locale(); ok {
+		_spec.SetField(session.FieldLocale, field.TypeEnum, value)
 	}
 	_node = &Session{config: _u.config}
 	_spec.Assign = _node.assignValues

@@ -7,9 +7,12 @@ import (
 )
 
 func (m *model) handleKey(key string) tea.Cmd {
+	m.languageErr = nil
 	switch {
 	case key == "ctrl+c":
 		return tea.Quit
+	case key == "L":
+		m.switchLanguage()
 	case m.confirmReset:
 		m.confirmReset = false
 		if key == "y" || key == "Y" {
@@ -23,6 +26,21 @@ func (m *model) handleKey(key string) tea.Cmd {
 		m.practiceKey(key)
 	}
 	return nil
+}
+
+func (m *model) switchLanguage() {
+	next := "zh"
+	if m.lang.Locale == "zh" {
+		next = "en"
+	}
+	if err := m.backend.SetLanguage(next); err != nil {
+		m.languageErr = err
+		return
+	}
+	m.lang = m.backend.Language()
+	m.lessons = m.backend.Lessons()
+	m.feedback = m.backend.Feedback()
+	m.revealPanel = m.panel != taskOnly
 }
 
 func (m *model) practiceKey(key string) {

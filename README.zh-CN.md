@@ -8,7 +8,7 @@
 
 安装 Go 1.24 或更高版本和 Zed。如果尚未开启 Vim 模式，在 Zed 命令面板运行 `workspace: toggle vim mode`。[Zed Vim 模式文档](https://zed.dev/docs/vim)
 
-打开普通终端或 Zed 内置终端，进入仓库根目录。使用 GNU Make 时，运行 `make`（也可以用 `make run`）启动默认英文版，运行 `make run ARGS="-lang zh"` 启动中文版。如果没有 GNU Make，可用 `go run .` 或 `go run . -lang zh`。两种语言共用进度。
+在仓库根目录的终端运行 `make` 或 `go run .`。新练习目录默认使用英文。在 TUI 按大写 `L`（Shift+L）即可切换中英文。选择会存入 `.daily/progress.sqlite`，下次启动时沿用。也可以在启动时用 `make run ARGS="-lang zh"` 或 `go run . -lang en` 设置并保存语言。
 
 在 Windows 上，训练器先从 `PATH` 查找 `zed`，再到当前用户和系统的常规 Zed 安装目录查找 `bin\Zed.exe`。如果 Zed 装在其他位置，可在 PowerShell 运行 `go run . -zed "C:\path with spaces\Zed\bin\Zed.exe"`，把引号内的路径换成实际路径。如果旧版训练器仍在运行，在它的终端按 `q` 退出，再运行 `make`。
 
@@ -32,6 +32,7 @@
 | --- | --- |
 | `h` / `a` | 按 `h` 查看文字提示，按 `a` 查看一种参考按法。再按同一个键收起。 |
 | `l` 或 `Tab` | 打开或关闭题目列表，按回车打开选中的题。 |
+| 大写 `L`（Shift+L） | 在当前页面切换界面和题目的语言，自动保存选择。 |
 | 数字 + 回车 | 按编号跳题，在训练页也可以直接输入。 |
 | `j` / `k` 或上下键 | 滚动内容或移动选中项。`PgDn` / `PgUp` 用于翻页。 |
 | `e` | 在 Zed 中重新打开所选题目，并将光标放回起点。 |

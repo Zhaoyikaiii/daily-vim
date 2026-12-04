@@ -25,6 +25,20 @@ func (_c *SessionCreate) SetCurrentLesson(v int) *SessionCreate {
 	return _c
 }
 
+// SetLocale sets the "locale" field.
+func (_c *SessionCreate) SetLocale(v session.Locale) *SessionCreate {
+	_c.mutation.SetLocale(v)
+	return _c
+}
+
+// SetNillableLocale sets the "locale" field if the given value is not nil.
+func (_c *SessionCreate) SetNillableLocale(v *session.Locale) *SessionCreate {
+	if v != nil {
+		_c.SetLocale(*v)
+	}
+	return _c
+}
+
 // SetID sets the "id" field.
 func (_c *SessionCreate) SetID(v int) *SessionCreate {
 	_c.mutation.SetID(v)
@@ -38,6 +52,7 @@ func (_c *SessionCreate) Mutation() *SessionMutation {
 
 // Save creates the Session in the database.
 func (_c *SessionCreate) Save(ctx context.Context) (*Session, error) {
+	_c.defaults()
 	return withHooks(ctx, _c.sqlSave, _c.mutation, _c.hooks)
 }
 
@@ -63,6 +78,14 @@ func (_c *SessionCreate) ExecX(ctx context.Context) {
 	}
 }
 
+// defaults sets the default values of the builder before save.
+func (_c *SessionCreate) defaults() {
+	if _, ok := _c.mutation.Locale(); !ok {
+		v := session.DefaultLocale
+		_c.mutation.SetLocale(v)
+	}
+}
+
 // check runs all checks and user-defined validators on the builder.
 func (_c *SessionCreate) check() error {
 	if _, ok := _c.mutation.CurrentLesson(); !ok {
@@ -71,6 +94,14 @@ func (_c *SessionCreate) check() error {
 	if v, ok := _c.mutation.CurrentLesson(); ok {
 		if err := session.CurrentLessonValidator(v); err != nil {
 			return &ValidationError{Name: "current_lesson", err: fmt.Errorf(`ent: validator failed for field "Session.current_lesson": %w`, err)}
+		}
+	}
+	if _, ok := _c.mutation.Locale(); !ok {
+		return &ValidationError{Name: "locale", err: errors.New(`ent: missing required field "Session.locale"`)}
+	}
+	if v, ok := _c.mutation.Locale(); ok {
+		if err := session.LocaleValidator(v); err != nil {
+			return &ValidationError{Name: "locale", err: fmt.Errorf(`ent: validator failed for field "Session.locale": %w`, err)}
 		}
 	}
 	return nil
@@ -109,6 +140,10 @@ func (_c *SessionCreate) createSpec() (*Session, *sqlgraph.CreateSpec) {
 		_spec.SetField(session.FieldCurrentLesson, field.TypeInt, value)
 		_node.CurrentLesson = value
 	}
+	if value, ok := _c.mutation.Locale(); ok {
+		_spec.SetField(session.FieldLocale, field.TypeEnum, value)
+		_node.Locale = value
+	}
 	return _node, _spec
 }
 
@@ -130,6 +165,7 @@ func (_c *SessionCreateBulk) Save(ctx context.Context) ([]*Session, error) {
 	for i := range _c.builders {
 		func(i int, root context.Context) {
 			builder := _c.builders[i]
+			builder.defaults()
 			var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
 				mutation, ok := m.(*SessionMutation)
 				if !ok {

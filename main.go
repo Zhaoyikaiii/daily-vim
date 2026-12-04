@@ -29,13 +29,16 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
-	s, err := training.New(drafts, course, zedOpener(opts.zed, project, lang), lang)
+	s, err := training.New(drafts, course, zedOpener(opts.zed, project), lang)
 	if err != nil {
 		return err
 	}
 	defer s.Close()
+	if err := s.ConfigureLanguage(opts.locale); err != nil {
+		return err
+	}
 	initialErr := s.Open(s.State().Index)
-	return ui.Run(s, initialErr, lang)
+	return ui.Run(s, initialErr)
 }
 
 func main() {

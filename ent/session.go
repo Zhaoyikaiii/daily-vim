@@ -18,7 +18,9 @@ type Session struct {
 	ID int `json:"id,omitempty"`
 	// CurrentLesson holds the value of the "current_lesson" field.
 	CurrentLesson int `json:"current_lesson,omitempty"`
-	selectValues  sql.SelectValues
+	// Locale holds the value of the "locale" field.
+	Locale       session.Locale `json:"locale,omitempty"`
+	selectValues sql.SelectValues
 }
 
 // scanValues returns the types for scanning values from sql.Rows.
@@ -28,6 +30,8 @@ func (*Session) scanValues(columns []string) ([]any, error) {
 		switch columns[i] {
 		case session.FieldID, session.FieldCurrentLesson:
 			values[i] = new(sql.NullInt64)
+		case session.FieldLocale:
+			values[i] = new(sql.NullString)
 		default:
 			values[i] = new(sql.UnknownType)
 		}
@@ -54,6 +58,12 @@ func (_m *Session) assignValues(columns []string, values []any) error {
 				return fmt.Errorf("unexpected type %T for field current_lesson", values[i])
 			} else if value.Valid {
 				_m.CurrentLesson = int(value.Int64)
+			}
+		case session.FieldLocale:
+			if value, ok := values[i].(*sql.NullString); !ok {
+				return fmt.Errorf("unexpected type %T for field locale", values[i])
+			} else if value.Valid {
+				_m.Locale = session.Locale(value.String)
 			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
@@ -93,6 +103,9 @@ func (_m *Session) String() string {
 	builder.WriteString(fmt.Sprintf("id=%v, ", _m.ID))
 	builder.WriteString("current_lesson=")
 	builder.WriteString(fmt.Sprintf("%v", _m.CurrentLesson))
+	builder.WriteString(", ")
+	builder.WriteString("locale=")
+	builder.WriteString(fmt.Sprintf("%v", _m.Locale))
 	builder.WriteByte(')')
 	return builder.String()
 }

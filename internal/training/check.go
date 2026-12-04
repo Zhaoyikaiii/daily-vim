@@ -22,6 +22,13 @@ func firstDifference(got, want string) int {
 	return min(len(a), len(b)) + 1
 }
 
+func (s *Session) Feedback() string {
+	if s.differenceLine == 0 {
+		return ""
+	}
+	return s.lang.T("check.difference", s.differenceLine)
+}
+
 func (s *Session) Check() (passed, finished bool, err error) {
 	i := s.state.Index
 	if s.state.Done[i] {
@@ -34,9 +41,9 @@ func (s *Session) Check() (passed, finished bool, err error) {
 	lesson := s.lessons[i]
 	got, goal := normalized(string(data)), normalized(lesson.Goal)
 	if got != goal {
-		s.feedback = ""
+		s.differenceLine = 0
 		if got != normalized(lesson.Start) {
-			s.feedback = s.lang.T("check.difference", firstDifference(got, goal))
+			s.differenceLine = firstDifference(got, goal)
 		}
 		return false, false, nil
 	}
@@ -60,7 +67,7 @@ func (s *Session) advance() (passed, finished bool, err error) {
 	if err := s.save(next); err != nil {
 		return false, false, err
 	}
-	s.feedback = ""
+	s.differenceLine = 0
 	if !finished {
 		// The pass is durable even if the editor needs to be reopened.
 		err = s.focus()

@@ -5,6 +5,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"daily-vim/internal/i18n"
 )
 
 func TestImportLegacyProgressOnce(t *testing.T) {
@@ -14,7 +16,7 @@ func TestImportLegacyProgressOnce(t *testing.T) {
 	legacy := `{"current":2,"completed":[1]}`
 	write(t, path, legacy)
 
-	open := func(string, int, int) error { return nil }
+	open := func(string, int, int, i18n.Bundle) error { return nil }
 	s, err := New(root, lessons, open, lang)
 	if err != nil {
 		t.Fatal(err)
@@ -49,7 +51,7 @@ func TestImportLegacyProgressOnce(t *testing.T) {
 func TestSaveFailureDoesNotAdvanceOrEraseDraft(t *testing.T) {
 	lessons, lang := fixture(t)
 	focusCount := 0
-	s, err := New(t.TempDir(), lessons, func(string, int, int) error { focusCount++; return nil }, lang)
+	s, err := New(t.TempDir(), lessons, func(string, int, int, i18n.Bundle) error { focusCount++; return nil }, lang)
 	if err != nil {
 		t.Fatal(err)
 	}

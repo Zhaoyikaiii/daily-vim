@@ -369,6 +369,7 @@ type SessionMutation struct {
 	id                *int
 	current_lesson    *int
 	addcurrent_lesson *int
+	locale            *session.Locale
 	clearedFields     map[string]struct{}
 	done              bool
 	oldValue          func(context.Context) (*Session, error)
@@ -535,6 +536,42 @@ func (m *SessionMutation) ResetCurrentLesson() {
 	m.addcurrent_lesson = nil
 }
 
+// SetLocale sets the "locale" field.
+func (m *SessionMutation) SetLocale(s session.Locale) {
+	m.locale = &s
+}
+
+// Locale returns the value of the "locale" field in the mutation.
+func (m *SessionMutation) Locale() (r session.Locale, exists bool) {
+	v := m.locale
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldLocale returns the old "locale" field's value of the Session entity.
+// If the Session object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *SessionMutation) OldLocale(ctx context.Context) (v session.Locale, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldLocale is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldLocale requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldLocale: %w", err)
+	}
+	return oldValue.Locale, nil
+}
+
+// ResetLocale resets all changes to the "locale" field.
+func (m *SessionMutation) ResetLocale() {
+	m.locale = nil
+}
+
 // Where appends a list predicates to the SessionMutation builder.
 func (m *SessionMutation) Where(ps ...predicate.Session) {
 	m.predicates = append(m.predicates, ps...)
@@ -569,9 +606,12 @@ func (m *SessionMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *SessionMutation) Fields() []string {
-	fields := make([]string, 0, 1)
+	fields := make([]string, 0, 2)
 	if m.current_lesson != nil {
 		fields = append(fields, session.FieldCurrentLesson)
+	}
+	if m.locale != nil {
+		fields = append(fields, session.FieldLocale)
 	}
 	return fields
 }
@@ -583,6 +623,8 @@ func (m *SessionMutation) Field(name string) (ent.Value, bool) {
 	switch name {
 	case session.FieldCurrentLesson:
 		return m.CurrentLesson()
+	case session.FieldLocale:
+		return m.Locale()
 	}
 	return nil, false
 }
@@ -594,6 +636,8 @@ func (m *SessionMutation) OldField(ctx context.Context, name string) (ent.Value,
 	switch name {
 	case session.FieldCurrentLesson:
 		return m.OldCurrentLesson(ctx)
+	case session.FieldLocale:
+		return m.OldLocale(ctx)
 	}
 	return nil, fmt.Errorf("unknown Session field %s", name)
 }
@@ -609,6 +653,13 @@ func (m *SessionMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetCurrentLesson(v)
+		return nil
+	case session.FieldLocale:
+		v, ok := value.(session.Locale)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetLocale(v)
 		return nil
 	}
 	return fmt.Errorf("unknown Session field %s", name)
@@ -676,6 +727,9 @@ func (m *SessionMutation) ResetField(name string) error {
 	switch name {
 	case session.FieldCurrentLesson:
 		m.ResetCurrentLesson()
+		return nil
+	case session.FieldLocale:
+		m.ResetLocale()
 		return nil
 	}
 	return fmt.Errorf("unknown Session field %s", name)

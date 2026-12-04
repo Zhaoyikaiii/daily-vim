@@ -2,7 +2,7 @@
   "lang.unsupported": "无法识别语言 %q。可用语言为 en 和 zh。",
   "cli.dir": "练习文件和进度数据库的存放目录",
   "cli.zed": "Zed CLI 命令名或完整路径",
-  "cli.lang": "课程和界面语言（en 或 zh）",
+  "cli.lang": "设置并记住课程和界面语言（en 或 zh）",
   "cli.usage": "用法：daily-vim [选项]",
   "cli.extra": "无法识别参数 %q。可用 -h 查看选项。",
   "zed.missing": "找不到 Zed 命令 %q。请将它加入 PATH，或用 -zed 指定路径。",

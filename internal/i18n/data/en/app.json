@@ -2,7 +2,7 @@
   "lang.unsupported": "Unknown language %q. Choose en or zh.",
   "cli.dir": "Directory for exercise files and the progress database",
   "cli.zed": "Zed CLI command or full path",
-  "cli.lang": "Course and interface language (en or zh)",
+  "cli.lang": "Set and remember the course and interface language (en or zh)",
   "cli.usage": "Usage: daily-vim [options]",
   "cli.extra": "Unexpected argument %q. Use -h to see the options.",
   "zed.missing": "Cannot find the Zed CLI %q. Add it to PATH or pass its path with -zed.",

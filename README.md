@@ -8,7 +8,7 @@ Learn Vim in Zed with 100 Go editing exercises. The terminal gives you a task. E
 
 Install Go 1.24 or later and Zed. In Zed's command palette, run `workspace: toggle vim mode` if Vim mode is off. [Zed Vim mode guide](https://zed.dev/docs/vim)
 
-Open a regular terminal or Zed’s integrated terminal at the repository root. With GNU Make, run `make` (or `make run`) to start in English, or `make run ARGS="-lang zh"` for Chinese. Without GNU Make, use `go run .` or `go run . -lang zh`. Both languages share your progress.
+Open a terminal at the repository root and run `make` (or `go run .`). A new workspace starts in English. Press uppercase `L` (Shift+L) in the TUI to switch between English and Chinese. The trainer remembers your choice in `.daily/progress.sqlite` and uses it the next time you start. You can also set the saved language at startup with `make run ARGS="-lang zh"` or `go run . -lang en`.
 
 On Windows, the trainer looks for `zed` on `PATH` first, then for `bin\Zed.exe` under standard per-user and system-wide Zed installations. For a custom install, run `go run . -zed "C:\path with spaces\Zed\bin\Zed.exe"` in PowerShell, using your actual path. If an older trainer is running, press `q` in its terminal and restart it with `make`.
 
@@ -32,6 +32,7 @@ Focus the terminal for these keys. Focus the Go file for Vim commands.
 | --- | --- |
 | `h` / `a` | Show a written hint (`h`) or a suggested key sequence (`a`). Press the same key again to hide it. |
 | `l` or `Tab` | Open or close the lesson list. Press `Enter` to open its selection. |
+| `L` (Shift+L) | Switch the course and interface language in place and save the preference. |
 | Number, then `Enter` | Go directly to a lesson, including from the practice screen. |
 | `j` / `k`, `↓` / `↑` | Scroll or move the selection. Use `PgDn` / `PgUp` to move by a page. |
 | `e` | Reopen the selected exercise in Zed at its starting cursor position. |

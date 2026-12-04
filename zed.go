@@ -16,15 +16,15 @@ import (
 
 // Establish one project root before opening a file. Include that root when
 // selecting each tab: an ignored draft alone cannot identify its workspace.
-func zedOpener(binary, project string, lang i18n.Bundle) training.OpenFile {
+func zedOpener(binary, project string) training.OpenFile {
 	projectReady := false
-	return func(path string, line, column int) error {
+	return func(path string, line, column int, lang i18n.Bundle) error {
 		cli, err := resolveZedCLI(binary)
 		if err != nil {
 			if errors.Is(err, exec.ErrNotFound) || errors.Is(err, os.ErrNotExist) {
-				return errors.New(lang.T("zed.missing", binary))
+				return lang.Error("zed.missing", binary)
 			}
-			return errors.New(lang.T("zed.failed", err))
+			return lang.Error("zed.failed", err)
 		}
 		if !projectReady {
 			if err := runZed(cli, lang, project); err != nil {
@@ -49,8 +49,8 @@ func runZed(binary string, lang i18n.Bundle, args ...string) error {
 	case err == nil:
 		return nil
 	case ctx.Err() != nil:
-		return errors.New(lang.T("zed.timeout"))
+		return lang.Error("zed.timeout")
 	default:
-		return errors.New(lang.T("zed.failed", strings.TrimSpace(err.Error()+" "+stderr.String())))
+		return lang.Error("zed.failed", strings.TrimSpace(err.Error()+" "+stderr.String()))
 	}
 }

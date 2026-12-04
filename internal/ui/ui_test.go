@@ -4,21 +4,52 @@ import (
 	"strings"
 	"testing"
 
+	"daily-vim/internal/catalog"
 	"daily-vim/internal/i18n"
 
 	tea "github.com/charmbracelet/bubbletea"
 )
 
 type testBackend struct {
-	state  State
-	checks int
-	resets int
+	state        State
+	lang         i18n.Bundle
+	lessons      []Lesson
+	switchErr    error
+	feedbackLine int
+	opens        int
+	checks       int
+	resets       int
 }
 
-func (b *testBackend) State() State      { return b.state }
-func (b *testBackend) Feedback() string  { return "" }
-func (b *testBackend) Lessons() []Lesson { return make([]Lesson, len(b.state.Done)) }
-func (b *testBackend) Open(i int) error  { b.state.Index = i; return nil }
+func (b *testBackend) State() State          { return b.state }
+func (b *testBackend) Language() i18n.Bundle { return b.lang }
+func (b *testBackend) SetLanguage(locale string) error {
+	if b.switchErr != nil {
+		return b.switchErr
+	}
+	lang, err := i18n.Load(locale)
+	if err != nil {
+		return err
+	}
+	lessons, err := catalog.Load(locale)
+	if err != nil {
+		return err
+	}
+	b.lang, b.lessons = lang, lessons[:len(b.state.Done)]
+	return nil
+}
+func (b *testBackend) Feedback() string {
+	if b.feedbackLine == 0 {
+		return ""
+	}
+	return b.lang.T("check.difference", b.feedbackLine)
+}
+func (b *testBackend) Lessons() []Lesson { return b.lessons }
+func (b *testBackend) Open(i int) error {
+	b.opens++
+	b.state.Index = i
+	return nil
+}
 func (b *testBackend) Reset() error {
 	b.resets++
 	b.state.Done[b.state.Index] = false
@@ -40,7 +71,7 @@ func newTestModel(t *testing.T, locale string, count int) (*model, *testBackend)
 	if err != nil {
 		t.Fatal(err)
 	}
-	b := &testBackend{state: State{Done: make([]bool, count)}}
+	b := &testBackend{lang: lang, lessons: make([]Lesson, count), state: State{Done: make([]bool, count)}}
 	m := &model{backend: b, state: b.state, lang: lang, lessons: b.Lessons(), width: 80, height: 20}
 	m.draw()
 	return m, b

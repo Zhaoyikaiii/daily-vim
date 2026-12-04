@@ -18,17 +18,17 @@ type State struct {
 	Done  []bool
 }
 
-type OpenFile func(path string, line, column int) error
+type OpenFile func(path string, line, column int, lang i18n.Bundle) error
 
 type Session struct {
-	root     string
-	lang     i18n.Bundle
-	lessons  []catalog.Lesson
-	state    State
-	openFile OpenFile
-	lock     *flock.Flock
-	store    *store.Store
-	feedback string
+	root           string
+	lang           i18n.Bundle
+	lessons        []catalog.Lesson
+	state          State
+	openFile       OpenFile
+	lock           *flock.Flock
+	store          *store.Store
+	differenceLine int
 }
 
 func New(root string, lessons []catalog.Lesson, openFile OpenFile, lang i18n.Bundle) (*Session, error) {
@@ -69,7 +69,6 @@ func lockWorkspace(root string, lang i18n.Bundle) (*flock.Flock, error) {
 
 func (s *Session) Close() error              { return errors.Join(s.store.Close(), s.lock.Close()) }
 func (s *Session) Lessons() []catalog.Lesson { return s.lessons }
-func (s *Session) Feedback() string          { return s.feedback }
 func (s *Session) State() State {
 	return State{Index: s.state.Index, Done: slices.Clone(s.state.Done)}
 }
@@ -77,7 +76,7 @@ func (s *Session) State() State {
 func (s *Session) focus() error {
 	i := s.state.Index
 	lesson := s.lessons[i]
-	return s.openFile(s.path(i), lesson.Line, lesson.Column)
+	return s.openFile(s.path(i), lesson.Line, lesson.Column, s.lang)
 }
 
 func (s *Session) Open(index int) error {
@@ -92,7 +91,7 @@ func (s *Session) Open(index int) error {
 	if err := s.save(next); err != nil {
 		return err
 	}
-	s.feedback = ""
+	s.differenceLine = 0
 	return s.focus()
 }
 
@@ -110,6 +109,6 @@ func (s *Session) Reset() error {
 	if err := writeAtomic(s.path(i), []byte(s.lessons[i].Start)); err != nil {
 		return errors.Join(err, s.save(prev))
 	}
-	s.feedback = ""
+	s.differenceLine = 0
 	return s.focus()
 }

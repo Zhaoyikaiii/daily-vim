@@ -3,6 +3,8 @@
 package session
 
 import (
+	"fmt"
+
 	"entgo.io/ent/dialect/sql"
 )
 
@@ -13,6 +15,8 @@ const (
 	FieldID = "id"
 	// FieldCurrentLesson holds the string denoting the current_lesson field in the database.
 	FieldCurrentLesson = "current_lesson"
+	// FieldLocale holds the string denoting the locale field in the database.
+	FieldLocale = "locale"
 	// Table holds the table name of the session in the database.
 	Table = "sessions"
 )
@@ -21,6 +25,7 @@ const (
 var Columns = []string{
 	FieldID,
 	FieldCurrentLesson,
+	FieldLocale,
 }
 
 // ValidColumn reports if the column name is valid (part of the table columns).
@@ -38,6 +43,32 @@ var (
 	CurrentLessonValidator func(int) error
 )
 
+// Locale defines the type for the "locale" enum field.
+type Locale string
+
+// LocaleEn is the default value of the Locale enum.
+const DefaultLocale = LocaleEn
+
+// Locale values.
+const (
+	LocaleEn Locale = "en"
+	LocaleZh Locale = "zh"
+)
+
+func (l Locale) String() string {
+	return string(l)
+}
+
+// LocaleValidator is a validator for the "locale" field enum values. It is called by the builders before save.
+func LocaleValidator(l Locale) error {
+	switch l {
+	case LocaleEn, LocaleZh:
+		return nil
+	default:
+		return fmt.Errorf("session: invalid enum value for locale field: %q", l)
+	}
+}
+
 // OrderOption defines the ordering options for the Session queries.
 type OrderOption func(*sql.Selector)
 
@@ -49,4 +80,9 @@ func ByID(opts ...sql.OrderTermOption) OrderOption {
 // ByCurrentLesson orders the results by the current_lesson field.
 func ByCurrentLesson(opts ...sql.OrderTermOption) OrderOption {
 	return sql.OrderByField(FieldCurrentLesson, opts...).ToFunc()
+}
+
+// ByLocale orders the results by the locale field.
+func ByLocale(opts ...sql.OrderTermOption) OrderOption {
+	return sql.OrderByField(FieldLocale, opts...).ToFunc()
 }

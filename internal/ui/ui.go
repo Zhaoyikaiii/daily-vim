@@ -18,6 +18,8 @@ type State = training.State
 
 type Backend interface {
 	Lessons() []Lesson
+	Language() i18n.Bundle
+	SetLanguage(locale string) error
 	State() State
 	Open(index int) error
 	Reset() error
@@ -52,23 +54,27 @@ type model struct {
 	pageSize      int
 	detailSize    int
 
-	notice   string
-	problem  string
-	checkErr string
-	feedback string
-	frame    string
+	notice      notice
+	problem     error
+	checkErr    error
+	languageErr error
+	feedback    string
+	frame       string
 }
 
-func Run(b Backend, initialErr error, lang i18n.Bundle) error {
-	m := &model{backend: b, lessons: b.Lessons(), state: b.State(), lang: lang, width: 80, height: 24}
+type notice struct {
+	key  string
+	args []any
+}
+
+func Run(b Backend, initialErr error) error {
+	lang := b.Language()
+	m := &model{backend: b, lessons: b.Lessons(), state: b.State(), lang: lang, problem: initialErr, width: 80, height: 24}
 	if m.state.Index < 0 || m.state.Index >= len(m.lessons) || len(m.state.Done) != len(m.lessons) {
 		return errors.New(lang.T("ui.error.progress"))
 	}
 	_, noColor := os.LookupEnv("NO_COLOR")
 	m.color = !noColor
-	if initialErr != nil {
-		m.problem = initialErr.Error()
-	}
 	m.draw()
 	_, err := tea.NewProgram(m, tea.WithAltScreen()).Run()
 	return err
@@ -109,40 +115,33 @@ func (m *model) check() bool {
 	feedback := m.backend.Feedback()
 	changed := passed || feedback != m.feedback
 	m.feedback = feedback
-	nextErr := ""
 	if passed {
 		m.recordPass(previous, finished)
+		// A failed launch needs an explicit retry even if later polls succeed.
+		m.problem, err = err, nil
 	}
-	if err != nil {
-		if passed {
-			// A failed launch needs an explicit retry even if later polls succeed.
-			m.problem = err.Error()
-		} else {
-			nextErr = err.Error()
-		}
+	if !changed && (m.checkErr != nil || err != nil) {
+		changed = i18n.LocalizeError(m.checkErr, m.lang) != i18n.LocalizeError(err, m.lang)
 	}
-	changed = changed || m.checkErr != nextErr
-	m.checkErr = nextErr
+	m.checkErr = err
 	return changed
 }
 
 func (m *model) recordPass(index int, finished bool) {
 	m.state = m.backend.State()
-	m.scroll, m.panel, m.problem = 0, taskOnly, ""
+	m.scroll, m.panel = 0, taskOnly
 	if finished {
-		m.notice = m.lang.T("ui.status.finished")
+		m.notice = notice{key: "ui.status.finished"}
 		return
 	}
-	m.notice = m.lang.T("ui.status.passed", index+1, m.state.Index+1)
+	m.notice = notice{key: "ui.status.passed", args: []any{index + 1, m.state.Index + 1}}
 }
 
 func (m *model) action(err error, successKey string) {
 	m.state = m.backend.State() // A launch error can occur after the lesson was switched on disk.
 	m.scroll, m.panel = 0, taskOnly
-	m.feedback, m.notice, m.problem, m.checkErr = m.backend.Feedback(), "", "", ""
-	if err != nil {
-		m.problem = err.Error()
-	} else {
-		m.notice = m.lang.T(successKey)
+	m.feedback, m.notice, m.problem, m.checkErr = m.backend.Feedback(), notice{}, err, nil
+	if err == nil {
+		m.notice = notice{key: successKey}
 	}
 }
