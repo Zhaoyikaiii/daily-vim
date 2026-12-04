@@ -47,6 +47,7 @@ type model struct {
 	detailSize    int
 
 	notice      notice
+	transition  *passTransition
 	problem     error
 	checkErr    error
 	languageErr error
@@ -84,10 +85,16 @@ func (m *model) View() string  { return m.frame }
 func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case checkTick:
-		if !m.state.Done[m.state.Index] && m.check() {
-			m.draw()
+		if !m.state.Done[m.state.Index] {
+			changed, animation := m.check()
+			if changed {
+				m.draw()
+			}
+			return m, tea.Batch(nextCheck(), animation)
 		}
 		return m, nextCheck()
+	case transitionTick:
+		return m, m.animatePass(msg)
 	case tea.WindowSizeMsg:
 		m.width, m.height = max(1, msg.Width), max(1, msg.Height)
 	case tea.KeyMsg:
@@ -101,14 +108,20 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
-func (m *model) check() bool {
+func (m *model) check() (bool, tea.Cmd) {
 	previous := m.state.Index
 	passed, finished, err := m.backend.Check()
 	feedback := m.backend.Feedback()
 	changed := passed || feedback != m.feedback
 	m.feedback = feedback
+	var animation tea.Cmd
 	if passed {
 		m.recordPass(previous, finished)
+		m.transition = nil
+		if err == nil {
+			m.transition = &passTransition{from: previous, to: m.state.Index, finished: finished}
+			animation = m.transition.nextTick()
+		}
 		// A failed launch needs an explicit retry even if later polls succeed.
 		m.problem, err = err, nil
 	}
@@ -116,7 +129,7 @@ func (m *model) check() bool {
 		changed = i18n.LocalizeError(m.checkErr, m.lang) != i18n.LocalizeError(err, m.lang)
 	}
 	m.checkErr = err
-	return changed
+	return changed, animation
 }
 
 func (m *model) recordPass(index int, finished bool) {
@@ -130,6 +143,7 @@ func (m *model) recordPass(index int, finished bool) {
 }
 
 func (m *model) action(err error, successKey string) {
+	m.transition = nil
 	m.state = m.backend.State() // A launch error can occur after the lesson was switched on disk.
 	m.scroll, m.jumpToHint = 0, false
 	m.feedback, m.notice, m.problem, m.checkErr = m.backend.Feedback(), notice{}, err, nil

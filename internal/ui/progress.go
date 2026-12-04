@@ -20,6 +20,9 @@ func (m *model) completed() int {
 
 func (m *model) header() row {
 	width := m.contentWidth()
+	if m.transition != nil {
+		return m.passHeader(width)
+	}
 	done, total := m.completed(), len(m.lessons)
 	title := m.lang.T("ui.header.practice")
 	if m.browsing {
