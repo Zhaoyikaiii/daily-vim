@@ -28,8 +28,8 @@
     "topic": "Word and line motions",
     "title": "Give a motion a count",
     "task": "In total, change width + margin to width + 2*margin.",
-    "practice": "Prefix w with a count to cross several words or operators at once.",
-    "hint": "w also stops on operators. Starting on width, 2w lands on margin."
+    "practice": "Uppercase W moves to the next whitespace-separated WORD. 2W makes two jumps.",
+    "hint": "Start on width in the return line. The first W lands on +, the second on margin. Press i, type 2*, then press Esc."
   },
   {
     "id": 15,

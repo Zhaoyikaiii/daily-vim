@@ -27,7 +27,7 @@
     "id": 14,
     "line": 4,
     "column": 9,
-    "keys": "2wi2*<Esc>",
+    "keys": "2Wi2*<Esc>",
     "start": "package practice\n\nfunc total(width, margin int) int {\n\treturn width + margin\n}\n",
     "goal": "package practice\n\nfunc total(width, margin int) int {\n\treturn width + 2*margin\n}\n"
   },

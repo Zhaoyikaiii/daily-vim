@@ -28,8 +28,8 @@
     "topic": "定位 · 词与行",
     "title": "给移动指定次数",
     "task": "在 total 中，把 width + margin 改为 width + 2*margin。",
-    "practice": "在 w 前加次数可以连续跳词，途中也会停在运算符上。",
-    "hint": "w 也会停在运算符上，从 width 按 2w 刚好到 margin。"
+    "practice": "大写 W 按空白分隔跳到下一段开头。2W 就是连续跳两次。",
+    "hint": "从 return 行的 width 出发，第一次 W 到 +，第二次到 margin。按 i，输入 2*，再按 Esc。"
   },
   {
     "id": 15,
