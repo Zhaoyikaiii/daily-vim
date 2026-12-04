@@ -1,8 +1,6 @@
 package ui
 
 import (
-	"strings"
-
 	"daily-vim/internal/zedkeys"
 
 	"github.com/charmbracelet/x/ansi"
@@ -39,17 +37,9 @@ func (m *model) addKeymapHints(b *block, lesson Lesson) {
 			continue
 		}
 		b.add(m.lang.T("ui.keys.override", key, m.lang.T("ui.action."+action)), warnStyle)
-		if check.Alternative != "" && m.alternativeAvailable(check.Alternative) {
+		if check.Alternative != "" && m.keymap.AlternativeAvailable(check.Alternative) {
 			b.add(m.lang.T("ui.keys.alternative"), keyStyle)
 			b.lines(ansi.Hardwrap(check.Alternative, b.width, true), keyStyle)
 		}
 	}
-}
-
-func (m *model) alternativeAvailable(keys string) bool {
-	if strings.HasPrefix(keys, "<Ctrl-q>") {
-		action, ok := m.keymap.Action("ctrl-q")
-		return !ok || action == "vim::ToggleVisualBlock"
-	}
-	return true
 }

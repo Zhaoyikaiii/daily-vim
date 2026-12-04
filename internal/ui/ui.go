@@ -6,11 +6,13 @@ import (
 	"os"
 	"time"
 
+	"daily-vim/internal/assistant"
 	"daily-vim/internal/catalog"
 	"daily-vim/internal/i18n"
 	"daily-vim/internal/training"
 	"daily-vim/internal/zedkeys"
 
+	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 )
 
@@ -34,6 +36,14 @@ type model struct {
 	state   State
 	lang    i18n.Bundle
 	keymap  zedkeys.Keymap
+	coach   *assistant.Coach
+	bridge  *assistant.Bridge
+
+	assistantOpen  bool
+	questionInput  textinput.Model
+	questionIndex  int
+	assistantError error
+	readReplies    map[int]bool
 
 	width, height int
 	color         bool
@@ -60,9 +70,10 @@ type notice struct {
 	args []any
 }
 
-func Run(b Backend, initialErr error) error {
+func Run(b Backend, initialErr error, coach *assistant.Coach, bridge *assistant.Bridge) error {
 	lang := b.Language()
-	m := &model{backend: b, lessons: b.Lessons(), state: b.State(), lang: lang, keymap: zedkeys.LoadUser(), problem: initialErr, width: 80, height: 24}
+	m := &model{backend: b, lessons: b.Lessons(), state: b.State(), lang: lang, keymap: coach.Keymap, coach: coach, bridge: bridge, problem: initialErr, width: 80, height: 24}
+	m.initAssistant()
 	if m.state.Index < 0 || m.state.Index >= len(m.lessons) || len(m.state.Done) != len(m.lessons) {
 		return errors.New(lang.T("ui.error.progress"))
 	}
@@ -79,11 +90,29 @@ func nextCheck() tea.Cmd {
 	return tea.Tick(400*time.Millisecond, func(time.Time) tea.Msg { return checkTick{} })
 }
 
-func (m *model) Init() tea.Cmd { return nextCheck() }
+func (m *model) Init() tea.Cmd { return tea.Batch(nextCheck(), m.nextAssistant()) }
 func (m *model) View() string  { return m.frame }
 
 func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
+	case *assistant.Request:
+		previous := m.state.Index
+		wasDone := m.state.Done[previous]
+		value, err := m.coach.Handle(msg)
+		m.state = m.backend.State()
+		if !wasDone && m.state.Done[previous] {
+			m.recordPass(previous, m.completed() == len(m.lessons))
+		}
+		if submission, ok := value.(assistant.Submission); ok && submission.Advanced {
+			m.problem = nil
+			if submission.OpenError != "" {
+				m.problem = errors.New(submission.OpenError)
+			}
+		}
+		m.feedback = m.backend.Feedback()
+		m.draw()
+		msg.Respond(value, err)
+		return m, m.nextAssistant()
 	case checkTick:
 		if !m.state.Done[m.state.Index] {
 			changed, animation := m.check()
@@ -98,10 +127,22 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		m.width, m.height = max(1, msg.Width), max(1, msg.Height)
 	case tea.KeyMsg:
+		if m.assistantOpen {
+			cmd := m.assistantKey(msg)
+			m.draw()
+			return m, cmd
+		}
 		if cmd := m.handleKey(msg.String()); cmd != nil {
+			m.draw()
 			return m, cmd
 		}
 	default:
+		if m.assistantOpen {
+			var cmd tea.Cmd
+			m.questionInput, cmd = m.questionInput.Update(msg)
+			m.draw()
+			return m, cmd
+		}
 		return m, nil
 	}
 	m.draw()

@@ -1,15 +1,20 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"flag"
 	"fmt"
 	"os"
+	"os/signal"
 	"path/filepath"
 
+	"daily-vim/internal/assistant"
 	"daily-vim/internal/catalog"
 	"daily-vim/internal/training"
 	"daily-vim/internal/ui"
+	"daily-vim/internal/vimmcp"
+	"daily-vim/internal/zedkeys"
 )
 
 func run(args []string) error {
@@ -25,6 +30,11 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
+	if opts.mcp {
+		ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
+		defer cancel()
+		return vimmcp.Run(ctx, drafts, os.Stdin, os.Stdout)
+	}
 	course, err := catalog.Load(lang.Locale)
 	if err != nil {
 		return err
@@ -37,8 +47,14 @@ func run(args []string) error {
 	if err := s.ConfigureLanguage(opts.locale); err != nil {
 		return err
 	}
+	coach := assistant.New(s, zedkeys.LoadUser())
+	bridge, err := assistant.Listen(drafts, coach.SessionID)
+	if err != nil {
+		return err
+	}
 	initialErr := s.Open(s.State().Index)
-	return ui.Run(s, initialErr)
+	err = ui.Run(s, initialErr, coach, bridge)
+	return errors.Join(err, bridge.Close())
 }
 
 func main() {

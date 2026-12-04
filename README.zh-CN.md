@@ -6,11 +6,13 @@
 
 ## 开始练习
 
-安装 Go 1.24 或更高版本和 Zed。如果尚未开启 Vim 模式，在 Zed 命令面板运行 `workspace: toggle vim mode`。[Zed Vim 模式文档](https://zed.dev/docs/vim)
+安装 Go 1.25 或更高版本和 Zed。如果尚未开启 Vim 模式，在 Zed 命令面板运行 `workspace: toggle vim mode`。[Zed Vim 模式文档](https://zed.dev/docs/vim)
 
 在仓库根目录的终端运行 `make` 或 `go run .`。新练习目录默认使用英文。在 TUI 按大写 `L`（Shift+L）即可切换中英文。选择会存入 `.daily/progress.sqlite`，下次启动时沿用。也可以在启动时用 `make run ARGS="-lang zh"` 或 `go run . -lang en` 设置并保存语言。
 
-在 Windows 上，训练器先从 `PATH` 查找 `zed`，再到当前用户和系统的常规 Zed 安装目录查找 `bin\Zed.exe`。如果 Zed 装在其他位置，可在 PowerShell 运行 `go run . -zed "C:\path with spaces\Zed\bin\Zed.exe"`，把引号内的路径换成实际路径。如果旧版训练器仍在运行，在它的终端按 `q` 退出，再运行 `make`。
+训练器优先从 `PATH` 查找 `zed`。在 macOS 上，还会自动查找 `/Applications/Zed.app` 和 `~/Applications/Zed.app` 内置的 CLI，无需另行将 CLI 加入 `PATH`。如果 Zed 装在其他位置，可运行 `go run . -zed "/path/to/Zed.app/Contents/MacOS/cli"`，把引号内的路径换成实际路径。[Zed macOS CLI 文档](https://zed.dev/docs/macos#installing-the-cli)
+
+在 Windows 上，还会到当前用户和系统的常规 Zed 安装目录查找 `bin\Zed.exe`。如果 Zed 装在其他位置，可在 PowerShell 运行 `go run . -zed "C:\path with spaces\Zed\bin\Zed.exe"`，把引号内的路径换成实际路径。如果旧版训练器仍在运行，在它的终端按 `q` 退出，再运行 `make`。
 
 进入题目就能看到编辑目标和完整参考按键。宽终端左侧是目标和按键，右侧是 Vim 用法和针对起始光标的提示。窄窗口按阅读顺序上下排列，可以用 `j/k` 滚动。在 Zed 中编辑并保存 Go 文件，达到目标后会自动进入下一题。
 
@@ -33,6 +35,7 @@
 | 按键 | 用途 |
 | --- | --- |
 | `h` | 在较矮的窗口中直接跳到本题提示。 |
+| `a` | 打开 Codex 指导面板，针对当前题目提问。 |
 | `n` / `N` | 在练习页或题库按 `n` 打开当前题的下一题，按 `N` 打开上一题。首尾循环，已通过和未完成的题都能进入。切题会保留已保存的草稿和通过记录。 |
 | `l` 或 `Tab` | 打开或关闭题目列表，按回车打开选中的题。 |
 | 大写 `L`（Shift+L） | 在当前页面切换界面和题目的语言，自动保存选择。 |
@@ -41,6 +44,32 @@
 | `e` | 在 Zed 中重新打开所选题目，并将光标放回起点。 |
 | `r` | 立即恢复当前题的起始代码，并清除本题的通过记录。 |
 | `q` | 退出，下次启动时从所选题目继续。 |
+
+## 通过 MCP 使用 Codex 指导
+
+在仓库根目录运行以下命令，构建程序并安装项目级 MCP：
+
+```sh
+make mcp
+codex mcp list
+```
+
+配置写入本项目的 `.codex/config.toml`，保留其他项目设置和 MCP 服务。该文件包含本机绝对路径，已加入 Git 忽略；更新源码或移动项目后重新运行 `make mcp`。Windows 使用已安装的 Make 运行同一命令，自动选择 `.exe` 文件。使用其他练习目录时，运行 `make mcp MCP_DIR="/absolute/path/to/practice"`，并让训练器的 `-dir` 指向同一目录。
+
+用 `make` 或 `go run .` 启动训练器；已经运行的旧版需要退出后重新启动。注册后重新连接 MCP，或新开一个 Codex 对话。在训练终端按 `a`，输入问题后按回车，再对 Codex 说：**读取 Daily Vim 当前问题，并把指导回复到训练器。** 收到回复时，终端会显示提醒。按 `a` 阅读，`Ctrl+P` / `Ctrl+N` 查看历史问题，`PgUp` / `PgDn` 滚动，`Esc` 返回练习。问题和指导保留到本次训练器退出。
+
+| MCP 接口 | 用途 |
+| --- | --- |
+| `daily_vim_get_context` | 读取最近尚未回复的问题或当前题目，包含已保存代码、内容版本、起始光标、适用快捷键和最近对话。传 `lesson_id` 读取当前保存内容，传 `request_id` 读取原问题快照。 |
+| `daily_vim_check_answer` | 比对保存内容与目标，返回首个差异行，保留当前进度。 |
+| `daily_vim_get_hint` | 按级别返回用法说明（1）、光标与操作提示（2）或完整参考按键（3），并记录本次会话已请求的提示。 |
+| `daily_vim_get_progress` | 读取完成题号和各主题的完成情况。 |
+| `daily_vim_reply` | 按原问题的 `session_id`、`request_id` 和 `revision` 发送指导。重复发送相同回复会返回同一回执。 |
+| `daily_vim_submit_attempt` | 检查指定内容版本，记录正确答案并打开下一道未完成的题目。必须提供 `session_id`、`lesson_id` 和 `revision`。 |
+
+训练器继续自动检查保存内容。检查特定答案时，使用上下文返回的 `lesson_id` 和 `revision`。延迟回复始终关联原问题；回复针对较早保存的内容或其他题目时，指导面板会显示说明。
+
+MCP 可以读取已保存文件和题目起始光标；未保存内容、实时光标、Vim 模式和实际按键尚未接入。训练器通过带凭据的本机回环连接共享会话，临时凭据位于 `.daily/.mcp-session.json`，退出时删除。MCP 进程使用标准输入输出，与训练终端共用现有会话。[Codex MCP 文档](https://developers.openai.com/codex/mcp/)
 
 ## 课程与进度
 

@@ -1,0 +1,12 @@
+{
+  "ui.assistant.title": "Daily Vim / Codex guidance",
+  "ui.assistant.intro": "Ask about the current lesson. Enter saves your question together with the saved exercise. In Codex, ask it to read the current Daily Vim question and send guidance back here.",
+  "ui.assistant.question": "Question #%d · Lesson %03d · %s",
+  "ui.assistant.pending": "Waiting for Codex · Ask Codex to answer the current Daily Vim question.",
+  "ui.assistant.reply": "Codex reply",
+  "ui.assistant.stale": "This reply refers to an earlier saved answer or another lesson. Check the question above.",
+  "ui.assistant.prompt": "Ask a question about the current lesson",
+  "ui.assistant.placeholder": "Type your question…",
+  "ui.assistant.keys": "Enter ask · Esc back · PgUp/PgDn scroll · Ctrl+P/N history",
+  "ui.assistant.unread": "Codex replied · Press a to read"
+}

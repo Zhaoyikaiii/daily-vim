@@ -9,13 +9,17 @@ import (
 	"daily-vim/internal/i18n"
 )
 
-type options struct{ dir, zed, locale string }
+type options struct {
+	dir, zed, locale string
+	mcp              bool
+}
 
 func optionSet(opts *options, lang i18n.Bundle) *flag.FlagSet {
 	f := flag.NewFlagSet("daily-vim", flag.ContinueOnError)
 	f.StringVar(&opts.dir, "dir", ".daily", lang.T("cli.dir"))
 	f.StringVar(&opts.zed, "zed", "zed", lang.T("cli.zed"))
 	f.StringVar(&opts.locale, "lang", "", lang.T("cli.lang"))
+	f.BoolVar(&opts.mcp, "mcp", false, lang.T("cli.mcp"))
 	f.Usage = func() {
 		fmt.Fprintln(f.Output(), lang.T("cli.usage"))
 		f.PrintDefaults()

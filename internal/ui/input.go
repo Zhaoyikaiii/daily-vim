@@ -19,6 +19,10 @@ func (m *model) handleKey(key string) tea.Cmd {
 		m.openLesson((m.state.Index + len(m.lessons) - 1) % len(m.lessons))
 	case key == "q":
 		return tea.Quit
+	case key == "a" && m.coach != nil:
+		m.assistantOpen, m.scroll = true, 0
+		m.questionIndex = len(m.coach.Questions()) - 1
+		return m.questionInput.Focus()
 	case m.browsing:
 		m.browseKey(key)
 	default:

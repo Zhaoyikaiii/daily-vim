@@ -60,7 +60,7 @@ func (m *model) draw() {
 	rows := []row{m.header()}
 	footer := m.footer(width)
 	var docked bool
-	if !m.browsing && m.roomy() {
+	if !m.browsing && !m.assistantOpen && m.roomy() {
 		if m.height >= 12 {
 			rule := row{strings.Repeat("─", width), mutedStyle}
 			rows = append(rows, rule)
@@ -76,13 +76,15 @@ func (m *model) draw() {
 	footer = footer[:min(len(footer), max(0, m.height-len(rows)-1))]
 	m.pageSize = max(1, m.height-len(rows)-len(footer))
 	var body []row
-	if m.browsing {
+	if m.assistantOpen {
+		body = m.assistantRows(width)
+	} else if m.browsing {
 		body = m.listRows()
 	} else {
 		body = m.practiceRows(width, docked)
 	}
 	free := max(0, m.pageSize-len(body))
-	if !m.browsing && m.roomy() {
+	if !m.browsing && !m.assistantOpen && m.roomy() {
 		rows = append(rows, make([]row, free/2)...)
 		free -= free / 2
 	}
@@ -118,6 +120,16 @@ func (m *model) render(rows []row) string {
 
 func (m *model) footer(width int) []row {
 	b := block{width: width}
+	if m.assistantOpen {
+		m.questionInput.Width = max(1, width-1)
+		m.questionInput.Placeholder = m.lang.T("ui.assistant.placeholder")
+		b.rows = append(b.rows, row{m.questionInput.View(), ""})
+		b.add(m.lang.T("ui.assistant.keys"), mutedStyle)
+		return b.rows
+	}
+	if m.hasUnreadReply() {
+		b.add(m.lang.T("ui.assistant.unread"), hintStyle)
+	}
 	if m.languageErr != nil {
 		b.add(m.lang.T("ui.language.error", i18n.LocalizeError(m.languageErr, m.lang)), warnStyle)
 	}

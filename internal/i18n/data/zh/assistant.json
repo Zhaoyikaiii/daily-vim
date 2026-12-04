@@ -1,0 +1,12 @@
+{
+  "ui.assistant.title": "Daily Vim / Codex 指导",
+  "ui.assistant.intro": "可以针对当前题目提问。按回车后，问题会与当时已保存的练习一起记录。随后在 Codex 中要求读取 Daily Vim 当前问题并将指导回复到这里。",
+  "ui.assistant.question": "问题 #%d · 第 %03d 题 · %s",
+  "ui.assistant.pending": "等待 Codex · 请在 Codex 中要求回答 Daily Vim 当前问题。",
+  "ui.assistant.reply": "Codex 回复",
+  "ui.assistant.stale": "这条回复针对较早保存的内容或其他题目，请结合上方原问题阅读。",
+  "ui.assistant.prompt": "针对当前题目输入问题",
+  "ui.assistant.placeholder": "输入你的问题…",
+  "ui.assistant.keys": "回车提问 · Esc 返回 · PgUp/PgDn 滚动 · Ctrl+P/N 查看历史",
+  "ui.assistant.unread": "Codex 已回复 · 按 a 阅读"
+}

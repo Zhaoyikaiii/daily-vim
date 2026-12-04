@@ -1,7 +1,7 @@
 package training
 
 import (
-	"os"
+	"errors"
 	"slices"
 	"strings"
 )
@@ -30,20 +30,30 @@ func (s *Session) Feedback() string {
 }
 
 func (s *Session) Check() (passed, finished bool, err error) {
+	return s.check("")
+}
+
+// Submit 在同一次读取中核对内容版本并验题，防止提交读取之后又发生变化的答案。
+func (s *Session) Submit(answerSHA256 string) (passed, finished bool, err error) {
+	return s.check(answerSHA256)
+}
+
+func (s *Session) check(answerSHA256 string) (passed, finished bool, err error) {
 	i := s.state.Index
 	if s.state.Done[i] {
 		return false, !slices.Contains(s.state.Done, false), nil
 	}
-	data, err := os.ReadFile(s.path(i))
+	result, err := s.Inspect(i)
 	if err != nil {
 		return false, false, err
 	}
-	lesson := s.lessons[i]
-	got, goal := normalized(string(data)), normalized(lesson.Goal)
-	if got != goal {
+	if answerSHA256 != "" && result.AnswerSHA256 != answerSHA256 {
+		return false, false, errors.New("the saved answer changed; inspect it again before submitting")
+	}
+	if !result.Passed {
 		s.differenceLine = 0
-		if got != normalized(lesson.Start) {
-			s.differenceLine = firstDifference(got, goal)
+		if !result.Unchanged {
+			s.differenceLine = result.DifferenceLine
 		}
 		return false, false, nil
 	}

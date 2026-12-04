@@ -31,7 +31,7 @@
   "ui.list.actions": "Enter 打开   n 下一题   N 上一题   Esc 返回   q 退出",
   "ui.list.current": "当前",
   "ui.practice.details": "n 下一题  N 上一题  h 定位提示  j/k 滚动",
-  "ui.practice.actions": "L English   l 题库   e 打开 Zed   r 重置   q 退出",
+  "ui.practice.actions": "L English   a Codex   l 题库   e 打开 Zed   r 重置   q 退出",
   "ui.practice.hint": "提示",
   "ui.practice.keys": "参考按键",
   "ui.practice.replay": "本题已通过。按 r 可从起始代码再练一次。",
