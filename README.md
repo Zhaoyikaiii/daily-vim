@@ -2,7 +2,7 @@
 
 [中文使用指南](README.zh-CN.md)
 
-Learn Vim in Zed with 110 Go editing exercises. The terminal gives you a task. Edit the file in Zed and save it. When the text matches the target, Zed opens the next unfinished lesson at its starting cursor position.
+Learn Vim in Zed with 120 Go editing exercises. The terminal gives you a task. Edit the file in Zed and save it. When the text matches the target, Zed opens the next unfinished lesson at its starting cursor position.
 
 ## Start training
 
@@ -83,6 +83,8 @@ New lessons appear immediately after the existing course. The tool returns their
 ## Lessons and progress
 
 The first 100 lessons cover modes, motions, text objects, search, line editing, visual blocks, substitutions, registers, macros and Go refactoring. Lessons 101–110 add practice with `gU`, `gu`, `g~`, linewise case changes, counted motions, `g_`, `gg`, `gJ` and `gv`.
+
+Lessons 111–120 build register fluency: explicitly put lines below or above with `"ap` / `"aP`, store a word in `b`, keep independent copies in `a` and `b`, retain a named yank across deletions, retrieve the last yank with `"0p`, protect copies with `"_dd` / `"_di"`, append with `"Ayy`, and combine counted cuts and cleanup. In the training terminal, type `111` and press `Enter` to start this set. Each reference sequence initializes its own registers and does not depend on text left by earlier lessons or copied from other applications. [Vim register reference](https://neovim.io/doc/user/change/#registers)
 
 The [embedded case files](internal/catalog/data/cases/) contain the starter, target, starting cursor and suggested keys. Each lesson has an [English](internal/catalog/data/en/) and a [Chinese](internal/catalog/data/zh/) description. To add a built-in lesson, append the next consecutive ID in all three sets and run `go test ./...` from the repository root. For local practice without rebuilding, use `daily_vim_add_lessons` instead.
 

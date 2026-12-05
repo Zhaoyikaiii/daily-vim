@@ -1,0 +1,82 @@
+[
+  {
+    "id": 111,
+    "line": 4,
+    "column": 2,
+    "keys": "\"ayyj\"ap",
+    "start": "package practice\n\nfunc stages() {\n\tprintln(\"start\")\n\tprintln(\"finish\")\n}\n",
+    "goal": "package practice\n\nfunc stages() {\n\tprintln(\"start\")\n\tprintln(\"finish\")\n\tprintln(\"start\")\n}\n"
+  },
+  {
+    "id": 112,
+    "line": 4,
+    "column": 2,
+    "keys": "\"ayyj\"aP",
+    "start": "package practice\n\nfunc prepare() {\n\tprintln(\"check\")\n\tprintln(\"run\")\n}\n",
+    "goal": "package practice\n\nfunc prepare() {\n\tprintln(\"check\")\n\tprintln(\"check\")\n\tprintln(\"run\")\n}\n"
+  },
+  {
+    "id": 113,
+    "line": 3,
+    "column": 9,
+    "keys": "\"byiwj^fMviw\"bp",
+    "start": "package practice\n\nconst bufferSize = 64\nfunc capacity() int { return MISSING }\n",
+    "goal": "package practice\n\nconst bufferSize = 64\nfunc capacity() int { return bufferSize }\n"
+  },
+  {
+    "id": 114,
+    "line": 3,
+    "column": 18,
+    "keys": "\"ayi\"j^f\"l\"byi\"j^f\"l\"aPj^f\"l\"bP",
+    "start": "package practice\n\nconst primary = \"north\"\nconst secondary = \"south\"\nconst first = \"\"\nconst second = \"\"\n",
+    "goal": "package practice\n\nconst primary = \"north\"\nconst secondary = \"south\"\nconst first = \"north\"\nconst second = \"south\"\n"
+  },
+  {
+    "id": 115,
+    "line": 4,
+    "column": 2,
+    "keys": "\"ayyjdd\"ap",
+    "start": "package practice\n\nfunc traceCopy() {\n\tprintln(\"keep\")\n\tprintln(\"remove\")\n\tprintln(\"tail\")\n}\n",
+    "goal": "package practice\n\nfunc traceCopy() {\n\tprintln(\"keep\")\n\tprintln(\"tail\")\n\tprintln(\"keep\")\n}\n"
+  },
+  {
+    "id": 116,
+    "line": 4,
+    "column": 2,
+    "keys": "yyjdd\"0p",
+    "start": "package practice\n\nfunc auditCopy() {\n\tprintln(\"audit\")\n\tprintln(\"debug\")\n\tprintln(\"commit\")\n}\n",
+    "goal": "package practice\n\nfunc auditCopy() {\n\tprintln(\"audit\")\n\tprintln(\"commit\")\n\tprintln(\"audit\")\n}\n"
+  },
+  {
+    "id": 117,
+    "line": 4,
+    "column": 2,
+    "keys": "yyj\"_ddp",
+    "start": "package practice\n\nfunc cleanCopy() {\n\tprintln(\"saved\")\n\tprintln(\"discard\")\n\tprintln(\"done\")\n}\n",
+    "goal": "package practice\n\nfunc cleanCopy() {\n\tprintln(\"saved\")\n\tprintln(\"done\")\n\tprintln(\"saved\")\n}\n"
+  },
+  {
+    "id": 118,
+    "line": 3,
+    "column": 17,
+    "keys": "yi\"j^f\"l\"_di\"Pj^f\"l\"_di\"P",
+    "start": "package practice\n\nconst source = \"stable\"\nconst first = \"old\"\nconst second = \"legacy\"\n",
+    "goal": "package practice\n\nconst source = \"stable\"\nconst first = \"stable\"\nconst second = \"stable\"\n"
+  },
+  {
+    "id": 119,
+    "line": 4,
+    "column": 2,
+    "keys": "\"ayy2j\"Ayyj\"ap",
+    "start": "package practice\n\nfunc collect() {\n\tprintln(\"read\")\n\tprintln(\"ignore\")\n\tprintln(\"write\")\n\tprintln(\"done\")\n}\n",
+    "goal": "package practice\n\nfunc collect() {\n\tprintln(\"read\")\n\tprintln(\"ignore\")\n\tprintln(\"write\")\n\tprintln(\"done\")\n\tprintln(\"read\")\n\tprintln(\"write\")\n}\n"
+  },
+  {
+    "id": 120,
+    "line": 4,
+    "column": 2,
+    "keys": "\"a2dd\"_2dd\"ap",
+    "start": "package practice\n\nfunc pipelineOrder() {\n\tprintln(\"run\")\n\tprintln(\"report\")\n\tprintln(\"obsolete\")\n\tprintln(\"obsolete\")\n\tprintln(\"ready\")\n}\n",
+    "goal": "package practice\n\nfunc pipelineOrder() {\n\tprintln(\"ready\")\n\tprintln(\"run\")\n\tprintln(\"report\")\n}\n"
+  }
+]

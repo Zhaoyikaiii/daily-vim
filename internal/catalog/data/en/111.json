@@ -1,0 +1,82 @@
+[
+  {
+    "id": 111,
+    "topic": "Registers: save, protect and reuse",
+    "title": "Put a named line below the cursor",
+    "task": "Keep both existing calls and add another start call after finish.",
+    "practice": "In Normal mode, \"a selects register a for the next command. \"ayy yanks a line into a; \"ap puts that line below the destination.",
+    "hint": "Press \"ayy, move down with j, then press \"ap. Type the keys in sequence; there is no closing quote."
+  },
+  {
+    "id": 112,
+    "topic": "Registers: save, protect and reuse",
+    "title": "Choose the side of a linewise put",
+    "task": "Keep the original check call and insert another check immediately before run.",
+    "practice": "The register prefix stays \"a. Lowercase p puts a copied line below the cursor; uppercase P puts it above.",
+    "hint": "Yank check with \"ayy, move onto run, and press \"aP using uppercase P."
+  },
+  {
+    "id": 113,
+    "topic": "Registers: save, protect and reuse",
+    "title": "Keep a whole identifier in register b",
+    "task": "Replace MISSING with bufferSize, preserving its declaration.",
+    "practice": "Any lowercase register name can hold text. \"byiw stores the whole identifier in b; viw\"bp replaces the selected placeholder with it.",
+    "hint": "The cursor is inside bufferSize. Press \"byiw, then j^fMviw\"bp to replace MISSING."
+  },
+  {
+    "id": 114,
+    "topic": "Registers: save, protect and reuse",
+    "title": "Keep two independent string copies",
+    "task": "Set first to north and second to south without changing primary or secondary.",
+    "practice": "\"ayi\" saves the contents inside quotes in a, and \"byi\" saves another string in b. Select a or b each time you put.",
+    "hint": "Store north in a and south in b. Move inside each empty string and use \"aP or \"bP to put before the closing quote."
+  },
+  {
+    "id": 115,
+    "topic": "Registers: save, protect and reuse",
+    "title": "Keep a named yank across a deletion",
+    "task": "Delete the remove call and add another keep call after tail.",
+    "practice": "A plain dd changes the unnamed register. A copy explicitly stored in a remains available through \"ap.",
+    "hint": "Use \"ayy on keep, jdd to remove the next line, then \"ap to reuse the protected copy."
+  },
+  {
+    "id": 116,
+    "topic": "Registers: save, protect and reuse",
+    "title": "Recover the last yank after deleting",
+    "task": "Delete debug and add another audit call after commit.",
+    "practice": "Register 0 holds the most recent yank made without an explicit register. A following dd does not replace that yank, so \"0p retrieves it.",
+    "hint": "Press yy on audit, jdd to delete debug, then \"0p. The register name is the digit zero."
+  },
+  {
+    "id": 117,
+    "topic": "Registers: save, protect and reuse",
+    "title": "Delete without replacing the unnamed copy",
+    "task": "Delete discard and add another saved call after done.",
+    "practice": "The black-hole register \"_ discards deleted text without replacing the ordinary yank or clipboard. After \"_dd, plain p can still use the saved line.",
+    "hint": "Yank saved with yy. Move down, delete with \"_dd, then press p on done."
+  },
+  {
+    "id": 118,
+    "topic": "Registers: save, protect and reuse",
+    "title": "Reuse one yank for two string replacements",
+    "task": "Change both old and legacy to stable while preserving source.",
+    "practice": "Yank the source once with yi\". Delete each destination with \"_di\" so the original yank survives both replacements; P puts the text inside the empty quotes.",
+    "hint": "For each destination, move inside its quotes with ^f\"l, use \"_di\", and put with P. Repeat without yanking again."
+  },
+  {
+    "id": 119,
+    "topic": "Registers: save, protect and reuse",
+    "title": "Append a second line to register a",
+    "task": "Keep the original calls and append read followed by write after done.",
+    "practice": "Lowercase \"a replaces register a when yanking. Uppercase \"A appends to the same register; it is not a separate storage slot. Read the combined text back with \"ap.",
+    "hint": "Yank read with \"ayy, move two lines to write, and append it with \"Ayy. Move to done and put with \"ap."
+  },
+  {
+    "id": 120,
+    "topic": "Registers: save, protect and reuse",
+    "title": "Combine a named cut, counts and black-hole cleanup",
+    "task": "Remove both obsolete calls and reorder the remaining calls to ready, run, report.",
+    "practice": "\"a2dd cuts two complete lines into a. \"_2dd discards the following two lines without touching a. \"ap puts the saved pair below ready in their original order.",
+    "hint": "Each register prefix applies only to the next operation: \"a2dd, then \"_2dd, then \"ap."
+  }
+]
