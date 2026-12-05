@@ -49,8 +49,12 @@ func (s *Session) localizedCourse(locale string) (i18n.Bundle, []catalog.Lesson,
 	if err != nil {
 		return i18n.Bundle{}, nil, err
 	}
-	if len(lessons) < len(s.lessons) {
+	if len(lessons) < s.baseCount {
 		return i18n.Bundle{}, nil, errors.New(s.lang.T("ui.error.progress"))
 	}
-	return lang, lessons[:len(s.lessons)], nil
+	lessons = lessons[:s.baseCount:s.baseCount]
+	for _, lesson := range s.extensions {
+		lessons = append(lessons, lesson.Lesson(lang.Locale))
+	}
+	return lang, lessons, nil
 }

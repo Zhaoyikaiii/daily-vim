@@ -85,3 +85,71 @@ func TestAssistantQuestionAndReplyInTheLiveUI(t *testing.T) {
 		})
 	}
 }
+
+func TestMCPAdditionRefreshesTheVisibleCourseWithoutSwitching(t *testing.T) {
+	lang, err := i18n.Load("zh")
+	if err != nil {
+		t.Fatal(err)
+	}
+	lessons, err := catalog.Load("zh")
+	if err != nil {
+		t.Fatal(err)
+	}
+	root := t.TempDir()
+	s, err := training.New(root, lessons[:2], func(string, int, int, i18n.Bundle) error { return nil }, lang)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	if err := s.Open(0); err != nil {
+		t.Fatal(err)
+	}
+	// Add practice after the original course has been completed. The new
+	// lesson notice must replace the old completed-course status.
+	for i, lesson := range s.Lessons() {
+		if err := s.Open(i); err != nil {
+			t.Fatal(err)
+		}
+		inspection, err := s.Inspect(i)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(inspection.Path, []byte(lesson.Goal), 0600); err != nil {
+			t.Fatal(err)
+		}
+		if passed, _, err := s.Check(); !passed || err != nil {
+			t.Fatal("could not finish original course", err)
+		}
+	}
+	coach := assistant.New(s, zedkeys.LoadUser())
+	bridge, err := assistant.Listen(root, coach.SessionID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer bridge.Close()
+	m := &model{backend: s, coach: coach, bridge: bridge, lessons: s.Lessons(), state: s.State(), lang: lang, keymap: coach.Keymap, width: 130, height: 24}
+	m.initAssistant()
+	m.draw()
+	text := catalog.LessonText{Title: "转成大写", Topic: "g 命令", Task: "把 ready 改成 READY。", Technique: "用 gUiw 转换整个词。", Hint: "光标在 ready 上。"}
+	input := assistant.AddLessonsInput{SessionID: coach.SessionID, Lessons: []catalog.Extension{{Key: "ui-uppercase", Start: "package practice\nconst mode = \"ready\"\n", Goal: "package practice\nconst mode = \"READY\"\n", Line: 2, Column: 15, Keys: "gUiw", EN: text, ZH: text}}}
+	client := assistant.NewClient(root)
+	var receipt assistant.AddLessonsResult
+	done := make(chan error, 1)
+	go func() { done <- client.Call(t.Context(), "add_lessons", input, &receipt) }()
+	m.Update(bridge.Next())
+	if err := <-done; err != nil || receipt.Added != 1 || len(m.lessons) != 3 || len(m.state.Done) != 3 || m.state.Index != 1 {
+		t.Fatal("MCP addition failed to refresh the UI", receipt, err)
+	}
+	if !strings.Contains(m.View(), "2/3") || !strings.Contains(m.View(), lang.T("ui.status.lessonsAdded", 1)) {
+		t.Fatal("new lesson count and notice are not visible", m.View())
+	}
+	press(m, '3')
+	if m.selection != 2 || !strings.Contains(m.View(), text.Title) {
+		t.Fatal("new lesson is absent from the list", m.View())
+	}
+	m.Update(tea.KeyMsg{Type: tea.KeyEnter})
+	context, err := coach.GetContext(assistant.Target{SessionID: coach.SessionID, LessonID: 3})
+	if err != nil || context.Answer.Answer != input.Lessons[0].Start || context.Title != text.Title || context.Answer.Passed {
+		t.Fatal("new lesson could not be opened and inspected", context, err)
+	}
+}

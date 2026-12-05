@@ -32,6 +32,8 @@ func (c *Coach) Handle(request *Request) (any, error) {
 		value, err = dispatch(request.Arguments, c.Reply)
 	case "submit_attempt":
 		value, err = dispatch(request.Arguments, c.Submit)
+	case "add_lessons":
+		value, err = dispatch(request.Arguments, c.AddLessons)
 	default:
 		err = fmt.Errorf("unknown operation %q", request.Operation)
 	}

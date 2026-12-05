@@ -26,6 +26,7 @@
   "ui.status.passed": "✓ 第 %03d 题已通过 → 当前第 %03d 题",
   "ui.status.finished": "✓ 全部课程已完成 · 按 r 可重练本题。",
   "ui.status.opened": "已在 Zed 打开题目 · 等待保存",
+  "ui.status.lessonsAdded": "已新增 %d 道练习 · 按 l 查看扩展后的题库。",
   "ui.list.jump": "跳至 #%s  （1–%d）",
   "ui.list.navigation": "L English   数字 定位   j/k 选择   PgUp/PgDn 翻页",
   "ui.list.actions": "Enter 打开   n 下一题   N 上一题   Esc 返回   q 退出",

@@ -2,6 +2,7 @@
 package assistant
 
 import (
+	"daily-vim/internal/catalog"
 	"daily-vim/internal/training"
 	"daily-vim/internal/zedkeys"
 )
@@ -33,6 +34,20 @@ type SubmitInput struct {
 	SessionID string `json:"session_id" jsonschema:"Session ID from a fresh get_context call."`
 	LessonID  int    `json:"lesson_id" jsonschema:"One-based active lesson number from get_context."`
 	Revision  string `json:"revision" jsonschema:"Exact saved-answer revision to submit."`
+}
+
+type AddLessonsInput struct {
+	SessionID string              `json:"session_id" jsonschema:"Session ID from get_context; a running trainer is required."`
+	Lessons   []catalog.Extension `json:"lessons" jsonschema:"Append 1–20 bilingual lessons, at most 512 KiB per batch. Stable keys deduplicate identical retries."`
+}
+
+type AddLessonsResult struct {
+	SessionID       string                 `json:"session_id"`
+	CurrentLessonID int                    `json:"current_lesson_id"`
+	Added           int                    `json:"added"`
+	Total           int                    `json:"total"`
+	CatalogPath     string                 `json:"catalog_path"`
+	Lessons         []training.AddedLesson `json:"lessons"`
 }
 
 type BindingOverride struct {

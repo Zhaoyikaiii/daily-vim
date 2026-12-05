@@ -1,0 +1,82 @@
+[
+  {
+    "id": 101,
+    "topic": "g commands and case operators",
+    "title": "Uppercase from inside a word",
+    "task": "Change ready to READY.",
+    "practice": "g starts a command; gU is the uppercase operator. iw selects the entire word even when the cursor is in its middle.",
+    "hint": "The cursor is on the a in ready. Press gUiw; press the keys in sequence."
+  },
+  {
+    "id": 102,
+    "topic": "g commands and case operators",
+    "title": "Lowercase from inside a word",
+    "task": "Change READY to ready.",
+    "practice": "gu is the lowercase operator. Combine it with the same iw text object used after gU.",
+    "hint": "The cursor is inside READY. Press guiw."
+  },
+  {
+    "id": 103,
+    "topic": "g commands and case operators",
+    "title": "Invert mixed letter cases",
+    "task": "Change rEaDy to ReAdY.",
+    "practice": "g~ toggles the case of each letter in a range rather than forcing one case.",
+    "hint": "Press g~iw to invert the case of the whole word."
+  },
+  {
+    "id": 104,
+    "topic": "g commands and case operators",
+    "title": "Uppercase one complete line",
+    "task": "Uppercase the whole comment while preserving the const declaration.",
+    "practice": "gUU applies uppercase to the current line. The second U supplies a linewise range.",
+    "hint": "The cursor is on the comment line. Press gUU, using uppercase U twice."
+  },
+  {
+    "id": 105,
+    "topic": "g commands and case operators",
+    "title": "Lowercase one complete line",
+    "task": "Lowercase the whole comment while preserving the const declaration.",
+    "practice": "guu is the linewise counterpart of gUU: the operator changes, while the range remains the current line.",
+    "hint": "Press guu on the comment line."
+  },
+  {
+    "id": 106,
+    "topic": "g commands and case operators",
+    "title": "Give the case operator a count",
+    "task": "Change only read only to READ ONLY.",
+    "practice": "gU takes a range just like d: 2w moves over two words, so gU2w uppercases that range.",
+    "hint": "The cursor is at the start of read. Leave Mode and access unchanged."
+  },
+  {
+    "id": 107,
+    "topic": "g commands and case operators",
+    "title": "Use a g motion as the range",
+    "task": "Uppercase ready for review at the end of the comment.",
+    "practice": "gU is an operator and g_ is a motion to the last nonblank character of the line. They combine as gUg_.",
+    "hint": "Start at ready and press gUg_. The prefix // Status is must stay unchanged."
+  },
+  {
+    "id": 108,
+    "topic": "g commands and case operators",
+    "title": "Jump to the first line before editing",
+    "task": "Change draft in the file header to DRAFT.",
+    "practice": "gg is a complete motion to the first line. Then w reaches draft and gUiw uppercases that word.",
+    "hint": "Start near the bottom. Press ggwgUiw to visit the header and edit it."
+  },
+  {
+    "id": 109,
+    "topic": "g commands and case operators",
+    "title": "Join without an inserted space",
+    "task": "Join the raw string lines so token contains abcd with no newline or space.",
+    "practice": "gJ joins lines without inserting a separator space. Plain J normally inserts a space.",
+    "hint": "Start on the line containing ab and press gJ."
+  },
+  {
+    "id": 110,
+    "topic": "g commands and case operators",
+    "title": "Reuse a selection for another operation",
+    "task": "Change rEaDy to ready. Practice uppercasing a selection, then reselecting it and lowercasing it.",
+    "practice": "viw selects a word and visual U uppercases it. gv restores that selection; visual u then lowercases the same range.",
+    "hint": "Press viwU, then gv, then u. gv is a complete command that restores a selection."
+  }
+]

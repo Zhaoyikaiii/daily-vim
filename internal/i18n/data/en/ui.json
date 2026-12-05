@@ -26,6 +26,7 @@
   "ui.status.passed": "✓ Lesson %03d passed → Now practicing %03d",
   "ui.status.finished": "✓ Course complete · Press r to repeat this lesson.",
   "ui.status.opened": "Lesson opened in Zed · Waiting for a save",
+  "ui.status.lessonsAdded": "%d new lessons added · Press l to browse the extended course.",
   "ui.list.jump": "Go to #%s  (1–%d)",
   "ui.list.navigation": "L 中文   0–9 jump   j/k select   PgUp/PgDn page",
   "ui.list.actions": "Enter open   n next   N prev   Esc back   q quit",

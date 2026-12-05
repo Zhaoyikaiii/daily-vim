@@ -24,6 +24,8 @@ type Session struct {
 	root           string
 	lang           i18n.Bundle
 	lessons        []catalog.Lesson
+	baseCount      int
+	extensions     []catalog.Extension
 	state          State
 	openFile       OpenFile
 	lock           *flock.Flock
@@ -44,7 +46,11 @@ func New(root string, lessons []catalog.Lesson, openFile OpenFile, lang i18n.Bun
 		lock.Close()
 		return nil, err
 	}
-	s := &Session{root: root, lessons: lessons, openFile: openFile, lock: lock, lang: lang, store: db}
+	s := &Session{root: root, lessons: slices.Clone(lessons), baseCount: len(lessons), openFile: openFile, lock: lock, lang: lang, store: db}
+	if err := s.loadExtensions(); err != nil {
+		s.Close()
+		return nil, err
+	}
 	if err := s.load(); err != nil {
 		s.Close()
 		return nil, err

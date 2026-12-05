@@ -99,6 +99,7 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		previous := m.state.Index
 		wasDone := m.state.Done[previous]
 		value, err := m.coach.Handle(msg)
+		m.lessons = m.backend.Lessons()
 		m.state = m.backend.State()
 		if !wasDone && m.state.Done[previous] {
 			m.recordPass(previous, m.completed() == len(m.lessons))
@@ -108,6 +109,10 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			if submission.OpenError != "" {
 				m.problem = errors.New(submission.OpenError)
 			}
+		}
+		if added, ok := value.(assistant.AddLessonsResult); ok && added.Added > 0 {
+			m.transition = nil
+			m.notice = notice{key: "ui.status.lessonsAdded", args: []any{added.Added}}
 		}
 		m.feedback = m.backend.Feedback()
 		m.draw()

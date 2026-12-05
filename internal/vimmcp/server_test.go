@@ -101,7 +101,7 @@ func TestMCPToolsUseTheLiveSessionOverStdio(t *testing.T) {
 	})
 	session := connectMCP(t, root)
 	tools, err := session.ListTools(t.Context(), nil)
-	if err != nil || len(tools.Tools) != 6 {
+	if err != nil || len(tools.Tools) != 7 {
 		t.Fatalf("MCP 工具发现失败：%+v, %v", tools, err)
 	}
 	for _, tool := range tools.Tools {
@@ -142,6 +142,23 @@ func TestMCPToolsUseTheLiveSessionOverStdio(t *testing.T) {
 	if receipt.Status != "delivered" || !receipt.Stale {
 		t.Fatal("延迟回复没有标明原题和旧内容", receipt)
 	}
+	extension := catalog.Extension{Key: "mcp-uppercase-word", Start: "package practice\nconst mode = \"ready\"\n", Goal: "package practice\nconst mode = \"READY\"\n", Line: 2, Column: 15, Keys: "gUiw",
+		EN: catalog.LessonText{Title: "Uppercase a word", Topic: "g commands", Task: "Change ready to READY.", Technique: "Use gUiw.", Hint: "The cursor is on ready."},
+		ZH: catalog.LessonText{Title: "转换整个词", Topic: "g 命令", Task: "把 ready 改成 READY。", Technique: "用 gUiw 转成大写。", Hint: "光标在 ready 上。"}}
+	var added assistant.AddLessonsResult
+	addition := assistant.AddLessonsInput{SessionID: coach.SessionID, Lessons: []catalog.Extension{extension}}
+	callTool(t, session, "add_lessons", addition, &added)
+	if added.Added != 1 || added.Total != 4 || added.CurrentLessonID != 2 || added.Lessons[0].LessonID != 4 {
+		t.Fatal("新增练习未进入当前会话或改变了当前题", added)
+	}
+	callTool(t, session, "add_lessons", addition, &added)
+	if added.Added != 0 || added.Total != 4 || added.Lessons[0].Created {
+		t.Fatal("重试新增练习产生了重复题目", added)
+	}
+	callTool(t, session, "get_progress", struct{}{}, &progress)
+	if progress.Total != 4 || progress.Completed != 1 {
+		t.Fatal("进度未反映扩展题库", progress)
+	}
 	for _, tc := range []struct {
 		name string
 		args any
@@ -149,6 +166,7 @@ func TestMCPToolsUseTheLiveSessionOverStdio(t *testing.T) {
 		{"get_hint", map[string]any{"level": 5}},
 		{"check_answer", assistant.CheckInput{Target: assistant.Target{LessonID: 1}, Revision: original.Revision}},
 		{"reply", assistant.ReplyInput{SessionID: "old-session", RequestID: 1, Revision: original.Revision, Text: "提示"}},
+		{"add_lessons", assistant.AddLessonsInput{SessionID: "old-session", Lessons: []catalog.Extension{extension}}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			result, err := session.CallTool(t.Context(), &mcp.CallToolParams{Name: "daily_vim_" + tc.name, Arguments: tc.args})
@@ -161,7 +179,7 @@ func TestMCPToolsUseTheLiveSessionOverStdio(t *testing.T) {
 
 func TestMCPListsToolsBeforeTrainerStarts(t *testing.T) {
 	session := connectMCP(t, t.TempDir())
-	if tools, err := session.ListTools(t.Context(), nil); err != nil || len(tools.Tools) != 6 {
+	if tools, err := session.ListTools(t.Context(), nil); err != nil || len(tools.Tools) != 7 {
 		t.Fatal("训练器未启动时仍应能发现工具", tools, err)
 	}
 	result, err := session.CallTool(t.Context(), &mcp.CallToolParams{Name: "daily_vim_get_context", Arguments: map[string]any{}})

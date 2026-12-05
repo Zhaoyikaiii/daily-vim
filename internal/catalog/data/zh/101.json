@@ -1,0 +1,82 @@
+[
+  {
+    "id": 101,
+    "topic": "g 命令与大小写操作符",
+    "title": "从词中间转换整个词",
+    "task": "把 ready 改成 READY。",
+    "practice": "g 是前缀，gU 才是转大写操作符；iw 指整个词，光标在词中间也能覆盖完整范围。",
+    "hint": "光标在 ready 的 a 上。依次按 g、Shift+u、i、w。"
+  },
+  {
+    "id": 102,
+    "topic": "g 命令与大小写操作符",
+    "title": "用相同范围转成小写",
+    "task": "把 READY 改成 ready。",
+    "practice": "gu 是转小写操作符；把操作从 gU 换成 gu，范围 iw 的含义保持不变。",
+    "hint": "光标在 READY 内。按 guiw 转换整个词。"
+  },
+  {
+    "id": 103,
+    "topic": "g 命令与大小写操作符",
+    "title": "反转混合大小写",
+    "task": "把 rEaDy 改成 ReAdY。",
+    "practice": "g~ 会逐个字母反转大小写；它与统一转大写的 gU、统一转小写的 gu 不同。",
+    "hint": "在 r 上按 g~iw，范围仍然是整个词。"
+  },
+  {
+    "id": 104,
+    "topic": "g 命令与大小写操作符",
+    "title": "整行说明转成大写",
+    "task": "把整条注释转成大写，保留下面的 const 声明。",
+    "practice": "gUU 把当前整行转成大写；第二个 U 表示按行操作。",
+    "hint": "光标在注释行。按 gUU，其中两个 U 都需要 Shift。"
+  },
+  {
+    "id": 105,
+    "topic": "g 命令与大小写操作符",
+    "title": "整行说明转成小写",
+    "task": "把整条注释转成小写，保留下面的 const 声明。",
+    "practice": "guu 与 gUU 都作用于当前整行，区别是转成小写或大写。",
+    "hint": "光标在注释中间。按 guu 转换整行。"
+  },
+  {
+    "id": 106,
+    "topic": "g 命令与大小写操作符",
+    "title": "给大小写操作加上计数",
+    "task": "只把 read only 改成 READ ONLY。",
+    "practice": "gU 与 d 一样接收范围；2w 表示向后两个词，因此 gU2w 转换这一段。",
+    "hint": "光标在 read 词首。保留 Mode 和 access 的大小写。"
+  },
+  {
+    "id": 107,
+    "topic": "g 命令与大小写操作符",
+    "title": "把 g 开头的移动交给操作符",
+    "task": "把注释末尾的 ready for review 改成 READY FOR REVIEW。",
+    "practice": "gU 是操作符，g_ 是移动到本行最后一个非空白字符的动作；两者组合成 gUg_。",
+    "hint": "从 ready 开始按 gUg_。保留前面的 // Status is。"
+  },
+  {
+    "id": 108,
+    "topic": "g 命令与大小写操作符",
+    "title": "先跳到文件开头再编辑",
+    "task": "把文件顶部注释中的 draft 改成 DRAFT。",
+    "practice": "gg 是完整的移动命令，跳到第一行；再用 w 到达 draft，最后按 gUiw 转大写。",
+    "hint": "光标在底部声明行。按 ggwgUiw 到达页首并修改。"
+  },
+  {
+    "id": 109,
+    "topic": "g 命令与大小写操作符",
+    "title": "合并两行而不插入空格",
+    "task": "把原始字符串的两行合并，使 token 的内容是 abcd，不含换行或空格。",
+    "practice": "gJ 合并行时不补分隔空格；普通 J 通常会补一个空格。",
+    "hint": "光标在包含 ab 的这一行。按 gJ 合并下一行。"
+  },
+  {
+    "id": 110,
+    "topic": "g 命令与大小写操作符",
+    "title": "重用上一次可视选区",
+    "task": "把 rEaDy 改成 ready；先练习选中转大写，再恢复同一选区转小写。",
+    "practice": "viw 选中整个词，可视模式 U 转大写后退出；gv 恢复上一次选区，再用可视模式 u 转小写。",
+    "hint": "依次按 viwU、gv、u。这里的 gv 是恢复选区的完整命令。"
+  }
+]

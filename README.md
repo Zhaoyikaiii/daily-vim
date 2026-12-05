@@ -2,7 +2,7 @@
 
 [中文使用指南](README.zh-CN.md)
 
-Learn Vim in Zed with 100 Go editing exercises. The terminal gives you a task. Edit the file in Zed and save it. When the text matches the target, Zed opens the next unfinished lesson at its starting cursor position.
+Learn Vim in Zed with 110 Go editing exercises. The terminal gives you a task. Edit the file in Zed and save it. When the text matches the target, Zed opens the next unfinished lesson at its starting cursor position.
 
 ## Start training
 
@@ -66,16 +66,25 @@ Start the trainer with `make` or `go run .`. Restart an older trainer to enable 
 | `daily_vim_get_progress` | Read completion counts and progress by topic. |
 | `daily_vim_reply` | Send guidance to a question using its `session_id`, `request_id` and `revision`. Repeated identical replies return the same receipt. |
 | `daily_vim_submit_attempt` | Check the specified revision, mark a correct answer complete and open the next unfinished lesson. Requires `session_id`, `lesson_id` and `revision`. |
+| `daily_vim_add_lessons` | Append 1–20 bilingual exercises to the live local course, with validation, persistent storage and retry deduplication. Requires the current `session_id`. |
 
 The TUI continues checking saves automatically. Pin checks to the `lesson_id` and `revision` returned by context when inspecting a particular answer. Delayed replies stay attached to their original question; the guidance panel labels answers that refer to an earlier saved file or another lesson.
 
 MCP reads saved files and the lesson's initial cursor. Unsaved editor buffers, the live cursor, Vim mode and actual keystrokes are unavailable. The trainer shares its session through an authenticated loopback connection; its temporary credentials are stored in `.daily/.mcp-session.json` and removed on exit. The MCP process uses stdin/stdout and does not open another training session. [Codex MCP documentation](https://developers.openai.com/codex/mcp/)
 
+## Add practice through MCP
+
+Ask Codex, for example: **Add five more exercises about gU, gu and text objects.** Codex reads the current context, then calls `daily_vim_add_lessons` with its `session_id` and a `lessons` array. Each lesson supplies a stable `key`, `starter_code`, `target_code`, one-based `line` and `column`, `suggested_keys`, and `en` / `zh` descriptions with `title`, `topic`, `task`, `technique` and `hint`. Optional `key_checks` use the same key/action/alternative format as the built-in conflict checks.
+
+The running trainer validates the entire batch before adding anything. It checks the cursor, nonempty descriptions, differing start and goal, and Go target syntax. It never executes submitted code or reference keys; authors must check that the suggested sequence reaches the target and fits the learner's keymap. Batches are limited to 20 lessons and 512 KiB. Identical retries with the same keys return existing lesson numbers; changed content requires a new key. Invalid or conflicting batches add nothing.
+
+New lessons appear immediately after the existing course. The tool returns their numbers, and you can type a number followed by `Enter` in the training terminal to open one. Adding practice leaves the current lesson, existing drafts and completion marks intact. Extensions persist in `.daily/custom-lessons.json` and participate in language switching, save checks and progress tracking after restart. This file records the base course size to keep lesson numbers stable: a different base course size is rejected rather than silently renumbering saved progress. Keep the matching course version or migrate the extensions and progress together before changing that size.
+
 ## Lessons and progress
 
-Every ten lessons introduces a new topic, from modes, motions and text objects through search, line editing, visual blocks, substitutions, registers and macros to Go refactoring.
+The first 100 lessons cover modes, motions, text objects, search, line editing, visual blocks, substitutions, registers, macros and Go refactoring. Lessons 101–110 add practice with `gU`, `gu`, `g~`, linewise case changes, counted motions, `g_`, `gg`, `gJ` and `gv`.
 
-The [embedded case files](internal/catalog/data/cases/) contain the starter, target, starting cursor and suggested keys. Each lesson has an [English](internal/catalog/data/en/) and a [Chinese](internal/catalog/data/zh/) description. To add a lesson, append the next consecutive ID in all three sets and run `go test ./...` from the repository root.
+The [embedded case files](internal/catalog/data/cases/) contain the starter, target, starting cursor and suggested keys. Each lesson has an [English](internal/catalog/data/en/) and a [Chinese](internal/catalog/data/zh/) description. To add a built-in lesson, append the next consecutive ID in all three sets and run `go test ./...` from the repository root. For local practice without rebuilding, use `daily_vim_add_lessons` instead.
 
 When `nvim` is available, the tests replay the standard keys and each recorded alternative on a temporary copy of the lesson and compare the resulting buffer with its goal.
 

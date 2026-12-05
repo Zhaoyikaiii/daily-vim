@@ -23,7 +23,9 @@ type Lesson struct {
 // KeyCheck describes a personal Zed binding that changes this lesson's solution.
 // The alternative is a complete sequence from the lesson's starting cursor.
 type KeyCheck struct {
-	Key, Action, Alternative string
+	Key         string `json:"key"`
+	Action      string `json:"action"`
+	Alternative string `json:"alternative,omitempty"`
 }
 
 type exercise struct {

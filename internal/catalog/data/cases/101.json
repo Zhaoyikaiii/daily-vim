@@ -1,0 +1,82 @@
+[
+  {
+    "id": 101,
+    "line": 3,
+    "column": 17,
+    "keys": "gUiw",
+    "start": "package practice\n\nconst mode = \"ready\"\n",
+    "goal": "package practice\n\nconst mode = \"READY\"\n"
+  },
+  {
+    "id": 102,
+    "line": 3,
+    "column": 19,
+    "keys": "guiw",
+    "start": "package practice\n\nconst status = \"READY\"\n",
+    "goal": "package practice\n\nconst status = \"ready\"\n"
+  },
+  {
+    "id": 103,
+    "line": 3,
+    "column": 16,
+    "keys": "g~iw",
+    "start": "package practice\n\nconst label = \"rEaDy\"\n",
+    "goal": "package practice\n\nconst label = \"ReAdY\"\n"
+  },
+  {
+    "id": 104,
+    "line": 3,
+    "column": 4,
+    "keys": "gUU",
+    "start": "package practice\n\n// access is read only.\nconst Access = 4\n",
+    "goal": "package practice\n\n// ACCESS IS READ ONLY.\nconst Access = 4\n"
+  },
+  {
+    "id": 105,
+    "line": 3,
+    "column": 10,
+    "keys": "guu",
+    "start": "package practice\n\n// CACHE IS READY.\nconst Cache = 8\n",
+    "goal": "package practice\n\n// cache is ready.\nconst Cache = 8\n"
+  },
+  {
+    "id": 106,
+    "line": 3,
+    "column": 16,
+    "keys": "gU2w",
+    "start": "package practice\n\n// Mode allows read only access.\nconst Mode = 4\n",
+    "goal": "package practice\n\n// Mode allows READ ONLY access.\nconst Mode = 4\n"
+  },
+  {
+    "id": 107,
+    "line": 3,
+    "column": 14,
+    "keys": "gUg_",
+    "start": "package practice\n\n// Status is ready for review\nconst Status = 1\n",
+    "goal": "package practice\n\n// Status is READY FOR REVIEW\nconst Status = 1\n"
+  },
+  {
+    "id": 108,
+    "line": 5,
+    "column": 1,
+    "keys": "ggwgUiw",
+    "start": "// draft header.\n\npackage practice\n\nconst Version = 1\n",
+    "goal": "// DRAFT header.\n\npackage practice\n\nconst Version = 1\n"
+  },
+  {
+    "id": 109,
+    "line": 3,
+    "column": 16,
+    "keys": "gJ",
+    "start": "package practice\n\nconst token = `ab\ncd`\n",
+    "goal": "package practice\n\nconst token = `abcd`\n"
+  },
+  {
+    "id": 110,
+    "line": 3,
+    "column": 15,
+    "keys": "viwUgvu",
+    "start": "package practice\n\nconst mode = \"rEaDy\"\n",
+    "goal": "package practice\n\nconst mode = \"ready\"\n"
+  }
+]

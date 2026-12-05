@@ -69,6 +69,8 @@ func (m *model) practiceStatus() row {
 		return row{i18n.LocalizeError(m.checkErr, m.lang), warnStyle}
 	case m.feedback != "":
 		return row{m.lang.T("ui.status.mismatch", m.feedback), warnStyle}
+	case m.notice.key == "ui.status.lessonsAdded":
+		return row{m.lang.T(m.notice.key, m.notice.args...), okStyle}
 	case m.state.Done[m.state.Index] && m.completed() == len(m.lessons):
 		return row{m.lang.T("ui.status.finished"), okStyle}
 	case m.state.Done[m.state.Index]:
