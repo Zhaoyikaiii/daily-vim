@@ -62,7 +62,7 @@ func (c *Coach) snapshot(index int) (Context, error) {
 		Title: lesson.Title, Topic: lesson.Topic, Task: lesson.Task, Technique: lesson.Practice,
 		StarterCode: lesson.Start, StartingCursor: Cursor{lesson.Line, lesson.Column},
 		SavedOnly: true, Answer: answer, Keymap: c.Keymap.Overview(), HintLevel: c.hints[index],
-		SeenHints: []string{}, History: []Message{}, TUIHintsVisible: true, hint: lesson.Hint, keys: lesson.Keys,
+		SeenHints: []string{}, History: []Message{}, TUIHintsVisible: true, FixedMode: c.session.State().Fixed, hint: lesson.Hint, keys: lesson.Keys,
 		Overrides: []BindingOverride{},
 	}
 	for _, check := range lesson.KeyChecks {
@@ -222,7 +222,7 @@ func (c *Coach) Reply(input ReplyInput) (Receipt, error) {
 
 func (c *Coach) Progress() Progress {
 	state := c.session.State()
-	result := Progress{SessionID: c.SessionID, CurrentLessonID: state.Index + 1, Total: len(state.Done), CompletedLessons: []int{}, Topics: []TopicProgress{}}
+	result := Progress{SessionID: c.SessionID, FixedMode: state.Fixed, CurrentLessonID: state.Index + 1, Total: len(state.Done), CompletedLessons: []int{}, Topics: []TopicProgress{}}
 	for i, lesson := range c.session.Lessons() {
 		if len(result.Topics) == 0 || result.Topics[len(result.Topics)-1].Topic != lesson.Topic {
 			result.Topics = append(result.Topics, TopicProgress{Topic: lesson.Topic})
@@ -248,7 +248,7 @@ func (c *Coach) Submit(input CheckInput) (Submission, error) {
 	}
 	state := c.session.State()
 	result := Submission{CheckResult: check, CurrentLessonID: state.Index + 1}
-	if state.Done[input.LessonID-1] {
+	if state.Done[input.LessonID-1] && (input.LessonID != state.Index+1 || !state.Fixed && !state.Repeating) {
 		result.Finished = c.Progress().Completed == len(state.Done)
 		return result, nil
 	}
@@ -258,10 +258,11 @@ func (c *Coach) Submit(input CheckInput) (Submission, error) {
 	if !check.Passed {
 		return result, nil
 	}
-	result.Advanced, result.Finished, err = c.session.Submit(check.AnswerSHA256)
+	passed, finished, err := c.session.Submit(check.AnswerSHA256)
+	result.Advanced, result.Repeated, result.Finished = passed && !state.Fixed, passed && state.Fixed, finished
 	result.CurrentLessonID = c.session.State().Index + 1
 	if err != nil {
-		if !result.Advanced {
+		if !passed {
 			return Submission{}, err
 		}
 		result.OpenError = err.Error()

@@ -36,6 +36,7 @@ The footer prefers your shortcut for focusing the terminal. For example, `Esc â†
 | --- | --- |
 | `h` | Jump to the lesson hint in a short pane. |
 | `a` | Open Codex guidance and ask about the current lesson. |
+| `f` | Toggle fixed practice. In the lesson list, start fixed practice on the highlighted lesson. Press again to release it. |
 | `n` / `N` | Open the next / previous lesson in Zed from either screen. Navigation wraps at both ends and includes completed and unfinished lessons. Your saved drafts and completion marks are preserved. |
 | `l` or `Tab` | Open or close the lesson list. Press `Enter` to open its selection. |
 | `L` (Shift+L) | Switch the course and interface language in place and save the preference. |
@@ -44,6 +45,8 @@ The footer prefers your shortcut for focusing the terminal. For example, `Esc â†
 | `e` | Reopen the selected exercise in Zed at its starting cursor position. |
 | `r` | Immediately restore the current lesson's starting code and clear its completion mark. |
 | `q` | Quit. On restart, resume the selected lesson. |
+
+Fixed practice keeps you on the same exercise: each correct save records its completion, restores its starting code and reopens it at the initial cursor. Further repetitions retain that completion mark. Press `f` again to resume automatic advancement when the current attempt is correct. Manual `n` / `N` and numbered jumps still work; fixed mode follows the newly selected lesson. The header and lesson list show the fixed state. This mode applies to the current trainer run; `r` still explicitly clears the current lesson's completion mark.
 
 ## Codex guidance through MCP
 
@@ -65,10 +68,12 @@ Start the trainer with `make` or `go run .`. Restart an older trainer to enable 
 | `daily_vim_get_hint` | Request technique (1), cursor/action guidance (2), or the complete suggested keys (3). Records the requested level in this session. |
 | `daily_vim_get_progress` | Read completion counts and progress by topic. |
 | `daily_vim_reply` | Send guidance to a question using its `session_id`, `request_id` and `revision`. Repeated identical replies return the same receipt. |
-| `daily_vim_submit_attempt` | Check the specified revision, mark a correct answer complete and open the next unfinished lesson. Requires `session_id`, `lesson_id` and `revision`. |
+| `daily_vim_submit_attempt` | Check the specified revision and record a correct answer. Normally opens the next unfinished lesson; in fixed mode restores the same starter and returns `repeated: true`. Requires `session_id`, `lesson_id` and `revision`. |
 | `daily_vim_add_lessons` | Append 1â€“20 bilingual exercises to the live local course, with validation, persistent storage and retry deduplication. Requires the current `session_id`. |
 
 The TUI continues checking saves automatically. Pin checks to the `lesson_id` and `revision` returned by context when inspecting a particular answer. Delayed replies stay attached to their original question; the guidance panel labels answers that refer to an earlier saved file or another lesson.
+
+Context and progress report `fixed_mode`. A fixed-mode submission returns `repeated: true` and `advanced: false`; inspect fresh context after the starter is restored before submitting another attempt.
 
 MCP reads saved files and the lesson's initial cursor. Unsaved editor buffers, the live cursor, Vim mode and actual keystrokes are unavailable. The trainer shares its session through an authenticated loopback connection; its temporary credentials are stored in `.daily/.mcp-session.json` and removed on exit. The MCP process uses stdin/stdout and does not open another training session. [Codex MCP documentation](https://developers.openai.com/codex/mcp/)
 

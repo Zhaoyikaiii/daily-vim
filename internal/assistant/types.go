@@ -90,6 +90,7 @@ type Context struct {
 	SeenHints       []string            `json:"requested_hints"`
 	History         []Message           `json:"history"`
 	TUIHintsVisible bool                `json:"tui_shows_suggested_keys"`
+	FixedMode       bool                `json:"fixed_mode"`
 
 	hint, keys string
 }
@@ -121,6 +122,7 @@ type TopicProgress struct {
 }
 
 type Progress struct {
+	FixedMode        bool            `json:"fixed_mode"`
 	SessionID        string          `json:"session_id"`
 	CurrentLessonID  int             `json:"current_lesson_id"`
 	Completed        int             `json:"completed"`
@@ -132,6 +134,7 @@ type Progress struct {
 type Submission struct {
 	CheckResult
 	Advanced        bool   `json:"advanced"`
+	Repeated        bool   `json:"repeated"`
 	Finished        bool   `json:"finished"`
 	CurrentLessonID int    `json:"current_lesson_id"`
 	OpenError       string `json:"open_error,omitempty"`

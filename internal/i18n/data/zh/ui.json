@@ -29,10 +29,10 @@
   "ui.status.lessonsAdded": "已新增 %d 道练习 · 按 l 查看扩展后的题库。",
   "ui.list.jump": "跳至 #%s  （1–%d）",
   "ui.list.navigation": "L English   数字 定位   j/k 选择   PgUp/PgDn 翻页",
-  "ui.list.actions": "Enter 打开   n 下一题   N 上一题   Esc 返回   q 退出",
+  "ui.list.actions": "Enter 打开   f 固定/取消   n 下一题   N 上一题   Esc 返回   q 退出",
   "ui.list.current": "当前",
   "ui.practice.details": "n 下一题  N 上一题  h 定位提示  j/k 滚动",
-  "ui.practice.actions": "L English   a Codex   l 题库   e 打开 Zed   r 重置   q 退出",
+  "ui.practice.actions": "L English   a Codex   f 固定   l 题库   e 打开   r 重置   q 退出",
   "ui.practice.hint": "提示",
   "ui.practice.keys": "参考按键",
   "ui.practice.replay": "本题已通过。按 r 可从起始代码再练一次。",
@@ -44,6 +44,11 @@
   "ui.practice.tip": "Vim 用法",
   "ui.practice.inline": "%s · %s",
   "ui.practice.stage": "第 %d/%d 阶段 · %s",
-  "ui.practice.compactKeys": "L English  n 下一题  N 上一题  j/k 滚动  l 题库  q 退出",
-  "ui.practice.tinyKeys": "L English  n→ N←  j/k↕ q"
+  "ui.practice.compactKeys": "L English  f 固定  n 下一题  N 上一题  j/k 滚动  l 题库  q 退出",
+  "ui.practice.tinyKeys": "L English  f 固定  n→ N←  j/k↕ q",
+  "ui.fixed.label": "固定 %03d",
+  "ui.fixed.enabled": "固定练习已开启 · 做对后重置本题继续练，按 f 取消固定。",
+  "ui.fixed.disabled": "已取消固定 · 做对后自动进入下一道未完成的题。",
+  "ui.fixed.repeated": "✓ 第 %03d 题已通过 · 已恢复起始代码，可再练一轮。",
+  "ui.list.fixed": "固定"
 }

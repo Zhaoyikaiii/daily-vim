@@ -44,12 +44,12 @@ func TestAssistantQuestionAndReplyInTheLiveUI(t *testing.T) {
 			m.initAssistant()
 			m.draw()
 			press(m, 'a')
-			const question = "怎样删除额外的字符？q 和 a 有什么区别？"
+			const question = "怎样删除额外的字符？q、a 和 f 有什么区别？"
 			for _, key := range question {
 				press(m, key)
 			}
 			m.Update(tea.KeyMsg{Type: tea.KeyEnter})
-			if !m.assistantOpen || len(coach.Questions()) != 1 || coach.Questions()[0].Snapshot.Question != question {
+			if !m.assistantOpen || m.state.Fixed || len(coach.Questions()) != 1 || coach.Questions()[0].Snapshot.Question != question {
 				t.Fatal("终端提问输入被练习快捷键截获", m.View())
 			}
 			m.Update(tea.KeyMsg{Type: tea.KeyEsc})

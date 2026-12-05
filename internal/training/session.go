@@ -14,8 +14,10 @@ import (
 )
 
 type State struct {
-	Index int
-	Done  []bool
+	Index     int
+	Done      []bool
+	Fixed     bool // Session-only: repeat the current lesson instead of advancing.
+	Repeating bool // A fresh retry is active even if this lesson is already complete.
 }
 
 type OpenFile func(path string, line, column int, lang i18n.Bundle) error
@@ -31,6 +33,7 @@ type Session struct {
 	lock           *flock.Flock
 	store          *store.Store
 	differenceLine int
+	repeatError    error
 }
 
 func New(root string, lessons []catalog.Lesson, openFile OpenFile, lang i18n.Bundle) (*Session, error) {
@@ -76,7 +79,16 @@ func lockWorkspace(root string, lang i18n.Bundle) (*flock.Flock, error) {
 func (s *Session) Close() error              { return errors.Join(s.store.Close(), s.lock.Close()) }
 func (s *Session) Lessons() []catalog.Lesson { return s.lessons }
 func (s *Session) State() State {
-	return State{Index: s.state.Index, Done: slices.Clone(s.state.Done)}
+	next := s.state
+	next.Done = slices.Clone(next.Done)
+	return next
+}
+
+// ToggleFixed changes only the session's automatic advancement mode.
+func (s *Session) ToggleFixed() {
+	s.state.Fixed = !s.state.Fixed
+	s.state.Repeating = true
+	s.repeatError = nil
 }
 
 func (s *Session) focus() error {
@@ -93,11 +105,15 @@ func (s *Session) Open(index int) error {
 		return err
 	}
 	next := s.State()
+	if index != next.Index {
+		next.Repeating = false
+	}
 	next.Index = index
 	if err := s.save(next); err != nil {
 		return err
 	}
 	s.differenceLine = 0
+	s.repeatError = nil
 	return s.focus()
 }
 
@@ -109,6 +125,7 @@ func (s *Session) Reset() error {
 	prev := s.State()
 	next := s.State()
 	next.Done[i] = false
+	next.Repeating = false
 	if err := s.save(next); err != nil {
 		return err
 	}
@@ -116,5 +133,6 @@ func (s *Session) Reset() error {
 		return errors.Join(err, s.save(prev))
 	}
 	s.differenceLine = 0
+	s.repeatError = nil
 	return s.focus()
 }

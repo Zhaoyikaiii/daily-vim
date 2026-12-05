@@ -40,7 +40,10 @@ func (s *Session) Submit(answerSHA256 string) (passed, finished bool, err error)
 
 func (s *Session) check(answerSHA256 string) (passed, finished bool, err error) {
 	i := s.state.Index
-	if s.state.Done[i] {
+	if s.repeatError != nil {
+		return false, false, s.repeatError
+	}
+	if s.state.Done[i] && !s.state.Fixed && !s.state.Repeating {
 		return false, !slices.Contains(s.state.Done, false), nil
 	}
 	result, err := s.Inspect(i)
@@ -58,11 +61,35 @@ func (s *Session) check(answerSHA256 string) (passed, finished bool, err error) 
 		return false, false, nil
 	}
 
+	if s.state.Fixed {
+		return s.repeat()
+	}
 	return s.advance()
+}
+
+// A successful fixed-mode attempt keeps its completion mark, then restores the
+// same draft and cursor. If restoration fails, do not count the unchanged goal
+// as another pass every poll; an explicit reopen/reset/mode toggle retries it.
+func (s *Session) repeat() (passed, finished bool, err error) {
+	next := s.State()
+	next.Done[next.Index] = true
+	next.Repeating = false
+	if err := s.save(next); err != nil {
+		return false, false, err
+	}
+	if err := writeAtomic(s.path(next.Index), []byte(s.lessons[next.Index].Start)); err != nil {
+		s.repeatError = err
+		return true, false, err
+	}
+	s.repeatError = nil
+	s.state.Repeating = true
+	s.differenceLine = 0
+	return true, false, s.focus()
 }
 
 func (s *Session) advance() (passed, finished bool, err error) {
 	next := s.State()
+	next.Repeating = false
 	next.Done[next.Index] = true
 	finished = !slices.Contains(next.Done, false)
 	if !finished {

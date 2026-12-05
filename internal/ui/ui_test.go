@@ -23,6 +23,10 @@ type testBackend struct {
 
 func (b *testBackend) State() State          { return b.state }
 func (b *testBackend) Language() i18n.Bundle { return b.lang }
+func (b *testBackend) ToggleFixed() {
+	b.state.Fixed = !b.state.Fixed
+	b.state.Repeating = true
+}
 func (b *testBackend) SetLanguage(locale string) error {
 	if b.switchErr != nil {
 		return b.switchErr
@@ -47,17 +51,26 @@ func (b *testBackend) Feedback() string {
 func (b *testBackend) Lessons() []Lesson { return b.lessons }
 func (b *testBackend) Open(i int) error {
 	b.opens++
+	if i != b.state.Index {
+		b.state.Repeating = false
+	}
 	b.state.Index = i
 	return nil
 }
 func (b *testBackend) Reset() error {
 	b.resets++
 	b.state.Done[b.state.Index] = false
+	b.state.Repeating = false
 	return nil
 }
 func (b *testBackend) Check() (bool, bool, error) {
 	b.checks++
 	b.state.Done[b.state.Index] = true
+	if b.state.Fixed {
+		b.state.Repeating = true
+		return true, false, nil
+	}
+	b.state.Repeating = false
 	if b.state.Index+1 == len(b.state.Done) {
 		return true, true, nil
 	}

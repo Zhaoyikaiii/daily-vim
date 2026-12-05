@@ -13,6 +13,8 @@ func (m *model) handleKey(key string) tea.Cmd {
 		return tea.Quit
 	case key == "L":
 		m.switchLanguage()
+	case key == "f":
+		m.toggleFixed()
 	case key == "n":
 		m.openLesson((m.state.Index + 1) % len(m.lessons))
 	case key == "N":
@@ -29,6 +31,33 @@ func (m *model) handleKey(key string) tea.Cmd {
 		m.practiceKey(key)
 	}
 	return nil
+}
+
+func (m *model) toggleFixed() {
+	if m.browsing && m.number != "" && !m.validNumber() {
+		return
+	}
+	// In the list, f starts fixed practice on the highlighted lesson. Moving
+	// an existing pin to another lesson keeps fixed mode enabled.
+	keepFixed := m.browsing && m.selection != m.state.Index && m.state.Fixed
+	if m.browsing {
+		index := m.selection
+		m.openLesson(index)
+		if m.state.Index != index || m.problem != nil {
+			return
+		}
+	}
+	if !keepFixed {
+		m.backend.ToggleFixed()
+	}
+	m.state = m.backend.State()
+	m.transition = nil
+	m.scroll, m.jumpToHint = 0, false
+	key := "ui.fixed.disabled"
+	if m.state.Fixed {
+		key = "ui.fixed.enabled"
+	}
+	m.notice = notice{key: key}
 }
 
 func (m *model) switchLanguage() {

@@ -29,10 +29,10 @@
   "ui.status.lessonsAdded": "%d new lessons added · Press l to browse the extended course.",
   "ui.list.jump": "Go to #%s  (1–%d)",
   "ui.list.navigation": "L 中文   0–9 jump   j/k select   PgUp/PgDn page",
-  "ui.list.actions": "Enter open   n next   N prev   Esc back   q quit",
+  "ui.list.actions": "Enter open   f fix/unfix   n next   N prev   Esc back   q quit",
   "ui.list.current": "current",
   "ui.practice.details": "n next  N prev  h to hint  j/k scroll",
-  "ui.practice.actions": "L 中文   a Codex   l lessons   e open in Zed   r reset   q quit",
+  "ui.practice.actions": "L 中文   a Codex   f fixed   l lessons   e open   r reset   q quit",
   "ui.practice.hint": "Hint",
   "ui.practice.keys": "Suggested keys",
   "ui.practice.replay": "Passed. Press r to try again from the starting code.",
@@ -44,6 +44,11 @@
   "ui.practice.tip": "Vim tip",
   "ui.practice.inline": "%s · %s",
   "ui.practice.stage": "Stage %d/%d · %s",
-  "ui.practice.compactKeys": "L 中文  n next  N prev  j/k scroll  l list  q quit",
-  "ui.practice.tinyKeys": "L 中文  n→ N←  j/k↕ q"
+  "ui.practice.compactKeys": "L 中文  f fixed  n next  N prev  j/k scroll  l list  q quit",
+  "ui.practice.tinyKeys": "L 中文  f fixed  n→ N←  j/k↕ q",
+  "ui.fixed.label": "Fixed %03d",
+  "ui.fixed.enabled": "Fixed practice on · Correct saves restart this lesson. Press f to release.",
+  "ui.fixed.disabled": "Fixed practice off · Correct saves advance to the next unfinished lesson.",
+  "ui.fixed.repeated": "✓ Lesson %03d passed · Starting code restored for another round.",
+  "ui.list.fixed": "fixed"
 }

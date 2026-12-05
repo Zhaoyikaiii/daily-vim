@@ -199,3 +199,37 @@ func TestCheckAndSubmitHaveSeparateEffects(t *testing.T) {
 		t.Fatal("提交后的进度统计错误", progress)
 	}
 }
+
+func TestFixedModeSubmissionsRepeatInsteadOfAdvancing(t *testing.T) {
+	c, s := newCoach(t)
+	s.ToggleFixed()
+	for i := 0; i < 2; i++ {
+		saveAnswer(t, s, 0, s.Lessons()[0].Goal)
+		context, err := c.GetContext(Target{LessonID: 1})
+		if err != nil || !context.FixedMode {
+			t.Fatal("fixed mode is absent from context", err)
+		}
+		input := CheckInput{Target: Target{SessionID: c.SessionID, LessonID: 1}, Revision: context.Revision}
+		result, err := c.Submit(input)
+		if err != nil || !result.Repeated || result.Advanced || result.Finished || result.CurrentLessonID != 1 {
+			t.Fatal("MCP submission advanced a fixed lesson", result, err)
+		}
+		progress := c.Progress()
+		if !progress.FixedMode || progress.Completed != 1 || progress.CurrentLessonID != 1 {
+			t.Fatal("fixed repeats changed completion counts", progress)
+		}
+		if _, err := c.Submit(input); err == nil {
+			t.Fatal("old submission was accepted after the starter was restored")
+		}
+	}
+	s.ToggleFixed()
+	saveAnswer(t, s, 0, s.Lessons()[0].Goal)
+	context, err := c.GetContext(Target{LessonID: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	result, err := c.Submit(CheckInput{Target: Target{SessionID: c.SessionID, LessonID: 1}, Revision: context.Revision})
+	if err != nil || !result.Advanced || result.Repeated || result.CurrentLessonID != 2 || c.Progress().FixedMode {
+		t.Fatal("MCP could not resume after releasing fixed mode", result, err)
+	}
+}

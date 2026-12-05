@@ -20,6 +20,9 @@ func (m *model) listItem(index int) row {
 	}
 	if index == m.state.Index {
 		status += m.lang.T("ui.list.current")
+		if m.state.Fixed {
+			status += " · " + m.lang.T("ui.list.fixed")
+		}
 	}
 	cursor, style := " ", ""
 	if index == m.selection {

@@ -31,6 +31,13 @@ func (m *model) header() row {
 		title += "   /   " + m.stage()
 	}
 	count := m.lang.T("ui.header.count", done, total)
+	if m.state.Fixed {
+		label := m.lang.T("ui.fixed.label", m.state.Index+1)
+		count = label + " · " + count
+		if ansi.StringWidth(count) > width {
+			count = ansi.Truncate(label, width, "")
+		}
+	}
 	compact := title + "  " + count
 	if ansi.StringWidth(compact) > width {
 		return row{count, titleStyle}
@@ -71,6 +78,13 @@ func (m *model) practiceStatus() row {
 		return row{m.lang.T("ui.status.mismatch", m.feedback), warnStyle}
 	case m.notice.key == "ui.status.lessonsAdded":
 		return row{m.lang.T(m.notice.key, m.notice.args...), okStyle}
+	case m.notice.key == "ui.fixed.enabled" || m.notice.key == "ui.fixed.disabled" || m.notice.key == "ui.fixed.repeated":
+		return row{m.lang.T(m.notice.key, m.notice.args...), okStyle}
+	case m.state.Fixed:
+		if m.notice.key != "" && m.notice.key != "ui.status.finished" {
+			return row{m.lang.T(m.notice.key, m.notice.args...), okStyle}
+		}
+		return row{m.lang.T("ui.fixed.enabled"), okStyle}
 	case m.state.Done[m.state.Index] && m.completed() == len(m.lessons):
 		return row{m.lang.T("ui.status.finished"), okStyle}
 	case m.state.Done[m.state.Index]:

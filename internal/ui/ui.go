@@ -26,6 +26,7 @@ type Backend interface {
 	State() State
 	Open(index int) error
 	Reset() error
+	ToggleFixed()
 	Check() (passed bool, finished bool, err error)
 	Feedback() string
 }
@@ -101,10 +102,11 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		value, err := m.coach.Handle(msg)
 		m.lessons = m.backend.Lessons()
 		m.state = m.backend.State()
-		if !wasDone && m.state.Done[previous] {
+		submission, submitted := value.(assistant.Submission)
+		if !wasDone && m.state.Done[previous] || submitted && submission.Repeated {
 			m.recordPass(previous, m.completed() == len(m.lessons))
 		}
-		if submission, ok := value.(assistant.Submission); ok && submission.Advanced {
+		if submitted && (submission.Advanced || submission.Repeated) {
 			m.problem = nil
 			if submission.OpenError != "" {
 				m.problem = errors.New(submission.OpenError)
@@ -119,7 +121,7 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		msg.Respond(value, err)
 		return m, m.nextAssistant()
 	case checkTick:
-		if !m.state.Done[m.state.Index] {
+		if !m.state.Done[m.state.Index] || m.state.Fixed || m.state.Repeating {
 			changed, animation := m.check()
 			if changed {
 				m.draw()
@@ -164,7 +166,7 @@ func (m *model) check() (bool, tea.Cmd) {
 	if passed {
 		m.recordPass(previous, finished)
 		m.transition = nil
-		if err == nil {
+		if err == nil && !m.state.Fixed {
 			m.transition = &passTransition{from: previous, to: m.state.Index, finished: finished}
 			animation = m.transition.nextTick()
 		}
@@ -181,6 +183,10 @@ func (m *model) check() (bool, tea.Cmd) {
 func (m *model) recordPass(index int, finished bool) {
 	m.state = m.backend.State()
 	m.scroll, m.jumpToHint = 0, false
+	if m.state.Fixed {
+		m.notice = notice{key: "ui.fixed.repeated", args: []any{index + 1}}
+		return
+	}
 	if finished {
 		m.notice = notice{key: "ui.status.finished"}
 		return
